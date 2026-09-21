@@ -1,0 +1,15 @@
+{
+  "projectFileVersion": 4,
+  "projectName": "STL+ Dialogue",
+  "sourceFiles": [
+    "dialogue/**/*.yarn"
+  ],
+  "excludeFiles": [
+    "**/build/**"
+  ],
+  "baseLanguage": "en",
+  "compilerOptions": {
+    "requireVariableDeclarations": false,
+    "allowPreviewFeatures": false
+  }
+}
