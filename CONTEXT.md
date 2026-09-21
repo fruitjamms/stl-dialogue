@@ -1,0 +1,205 @@
+# STL+ Dialogue Context
+
+Use this as the shared reference for writing dialogue. Planning and production status stay in the Google Doc.
+
+## Core model
+
+- Every player has 1 of 12 jam types.
+- A jam type supplies six stats: charm, wit, intellect, empathy, creativity, and nerve.
+- Stats unlock dialogue options. They do not guarantee a positive reaction.
+- Character preferences determine whether an option increases affection, trust, or attraction.
+- Profile data belongs to the game; Yarn reads it through simple variables and functions.
+
+## Yarn structure
+
+Keep the existing conversation files:
+
+```text
+dialogue/<character>/chat-1.yarn
+dialogue/<character>/date-1.yarn
+```
+
+Use the scaffolded node as the public entry point. Add supporting nodes only when a branch becomes hard to scan:
+
+```text
+Allen_Date1
+Allen_Date1_Bookstore
+Allen_Date1_End
+```
+
+Use:
+
+- `->` for player choices.
+- `<<if ...>>` for conditions and short branches.
+- `<<jump Node>>` when control should not return.
+- `<<detour Node>>` for a reusable aside that returns.
+- `visited("Node")` for completed-node history.
+- `=>` and node groups only for repeatable variants such as barks or hangouts.
+
+## Naming
+
+Use lower snake case for variables and stable IDs.
+
+| State | Pattern | Example |
+| --- | --- | --- |
+| Jam type | `$player_jam_type` | `"<stable_jam_id>"` |
+| Player stat | `$player_<stat>` | `$player_charm` |
+| Profile scalar | `$profile_<field>` | `$profile_name` |
+| Relationship | `$<character>_<dimension>` | `$allen_trust` |
+| Memory | `$<character>_knows_<fact>` | `$allen_knows_player_writes` |
+| Global state | `$story_<fact>` | `$story_exclusive` |
+| Scene state | `$<character>_<scene>_<fact>` | `$allen_date1_ordered_tea` |
+
+Avoid vague names such as `$score`, `$route`, or `$good_choice`.
+
+## Jam types and stats
+
+The game should assign `$player_jam_type` and its six stats when the type is selected. Keep the canonical 12-type stat table in game data, not dialogue files.
+
+```yarn
+<<declare $player_jam_type = "">>
+<<declare $player_charm = 0>>
+<<declare $player_wit = 0>>
+<<declare $player_intellect = 0>>
+<<declare $player_empathy = 0>>
+<<declare $player_creativity = 0>>
+<<declare $player_nerve = 0>>
+```
+
+Recommended stat scale: **0-10**, with common checks at **3, 5, 7, and 9**.
+
+| Stat | Unlocks |
+| --- | --- |
+| Charm | Flirting, compliments, smooth recovery |
+| Wit | Banter, jokes, quick deflection |
+| Intellect | Analysis, debate, deep conversation |
+| Empathy | Emotional insight, comfort, validation |
+| Creativity | Artistic or imaginative responses |
+| Nerve | Bold, direct, or risky choices |
+
+Check stats for normal choices:
+
+```yarn
+-> Flirt confidently. <<if $player_charm >= 5>>
+    Player: I was hoping you'd notice me.
+```
+
+Check jam type only for identity-specific flavor:
+
+```yarn
+<<if $player_jam_type == "<stable_jam_id>">>
+    Allen: That answer is extremely on-brand for your jam type.
+<<endif>>
+```
+
+Do not write 12 copies of an ordinary option. Every important choice must include at least one option with no stat requirement.
+
+## Relationships
+
+Track three dimensions per character on a recommended **0-100** scale:
+
+| Dimension | Meaning |
+| --- | --- |
+| Affection | Fondness and enjoyment |
+| Trust | Safety, honesty, and vulnerability |
+| Attraction | Romantic or physical spark |
+
+Use small changes:
+
+- `+1`: pleasant or attentive
+- `+2`: strongly resonant
+- `+3`: major emotional or romantic beat
+- `-1` to `-3`: mismatch through serious betrayal
+
+Apply changes explicitly in each branch. A charming line should not work equally well on every character.
+
+Use booleans for consequential boundaries and route locks. Do not model consent as a score.
+
+## Profile data and memories
+
+Profile facts exist before a character learns them: name, pronouns, job, interests, lifestyle, dating intention, prompt answers, and boundaries.
+
+Keep complex profile data in the game. Expose pure Yarn functions using stable IDs:
+
+```yarn
+<<if has_interest("horror")>>
+    Allen: Practical effects or glossy CGI?
+<<endif>>
+
+<<if profile_answer_is("weekend", "museum")>>
+    Allen: You really do spend Saturdays in museums.
+<<endif>>
+```
+
+Use memories for facts learned during play:
+
+```yarn
+<<set $allen_knows_player_was_nervous to true>>
+```
+
+Only create a memory if a later scene or system will read it. Use `visited()` when you only need to know whether a node was completed.
+
+## Choice rules
+
+- Offer different intentions, not obvious good/neutral/bad choices.
+- Keep option labels honest about what the player will say.
+- Always provide a path that requires no stat.
+- Let high stats unlock distinctive wording or information, not just extra points.
+- Prefer fixed checks over random rolls in romance scenes.
+- Use tags where helpful: `#approach:wit`, `#tone:flirty`.
+- Decide globally whether unavailable options are hidden or shown as locked.
+
+Example:
+
+```yarn
+Allen: So this is officially a date?
+-> Flirt back. <<if $player_charm >= 5>> #approach:charm #tone:flirty
+    Player: Only if you're planning to impress me.
+    <<set $allen_attraction to $allen_attraction + 2>>
+-> Make it a bit. <<if $player_wit >= 5>> #approach:wit #tone:playful
+    Player: My calendar says "high-stakes beverage summit."
+    <<set $allen_affection to $allen_affection + 1>>
+-> Be honest. #approach:direct #tone:sincere
+    Player: I was hoping it was.
+    <<set $allen_trust to $allen_trust + 1>>
+```
+
+## Scene shape
+
+Major chats and dates should usually contain:
+
+1. Entry and continuity.
+2. Optional profile or memory callback.
+3. Choice of tone or approach.
+4. Character reveal.
+5. Higher-pressure choice.
+6. Explicit relationship or memory consequence.
+7. Exit that establishes the new relationship temperature.
+
+See [`examples/dialogue-template.yarn`](examples/dialogue-template.yarn) for a non-compiled example.
+
+## Before writing dialogue
+
+Solidify these first because they affect choice design and route structure:
+
+1. Stable IDs and stat distributions for all 12 jam types.
+2. Stat scale, common check thresholds, and whether stats can change.
+3. Whether unavailable options are hidden or shown as locked.
+4. Relationship thresholds and requirements for dates, routes, and endings.
+5. Rules for exclusivity, rejection, breakups, and dating multiple characters.
+6. Canonical profile fields, prompt IDs, and interest IDs available to Yarn.
+7. Character preferences, boundaries, dealbreakers, and route goals.
+8. Content boundaries, consent guidelines, and age rating.
+
+These can be finalized during production, but must be consistent before shipping:
+
+1. Save compatibility rules for renamed nodes or variables.
+2. Custom commands for portraits, expressions, locations, sound, and analytics.
+3. Localization and stable line-ID workflow.
+
+## References
+
+- [Yarn Spinner scripting](https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals)
+- [Variables](https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/logic-and-variables)
+- [Flow control](https://docs.yarnspinner.dev/write-yarn-scripts/scripting-fundamentals/flow-control)
+- [Tags and metadata](https://docs.yarnspinner.dev/write-yarn-scripts/advanced-scripting/tags-metadata)

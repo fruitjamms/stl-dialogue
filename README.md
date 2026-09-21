@@ -4,6 +4,8 @@ A Yarn Spinner 3 dialogue project for STL+.
 
 Planning metadata stays in the [stl+ all dialogue Google Doc](https://docs.google.com/document/d/1nYQLvUvIuFf3pU5WWNzt0KS-TnQmZeUWSrldrJ8aHOg/edit?usp=sharing). This repository contains only the Yarn project and dialogue scripts.
 
+Read [CONTEXT.md](CONTEXT.md) before implementing dialogue. It defines the project conventions for player stats, profile callbacks, relationship state, memories, naming, branching, and choice design. A non-compiled reference scene is available at [`examples/dialogue-template.yarn`](examples/dialogue-template.yarn).
+
 ## Getting started
 
 1. Open this repository as a folder in Visual Studio Code.
@@ -61,7 +63,7 @@ Allen: Hey. Have you seen anything good lately?
 ===
 ```
 
-Node titles use `<Character>_<Conversation>` and are unique across the project. Unlock requirements, status, choice targets, profiles, and other planning details are maintained only in the Google Doc.
+Node titles use `<Character>_<Conversation>` and are unique across the project. Schedules and planning status remain in the Google Doc; implementation conventions and the shared dialogue-state model live in `CONTEXT.md`.
 
 ## References
 
