@@ -1,0 +1,8 @@
+title: Shared_Profile
+---
+// profile stuff the game fills in
+<<declare $profile_name = "">>
+<<declare $profile_pronouns = "">>
+<<declare $profile_job = "">>
+<<stop>>
+===

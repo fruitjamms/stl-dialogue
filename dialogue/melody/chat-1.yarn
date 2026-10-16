@@ -1,5 +1,210 @@
 title: Melody_Chat1
 ---
-// TODO: Replace this placeholder with dialogue.
-<<stop>>
+<<declare $melody_knows_player_games = false>>
+<<declare $melody_chat1_genre = "">>
+<<declare $melody_chat1_said_yes = false>>
+
+Melody: hey {$profile_name}!!
+Melody: sorry, i'm really bad at openers!! haha
+
+Say something back to her! #prompt
+-> That was a pretty good opener, actually
+    // TODO: Melody's reply
+-> Hi Melody!
+    // TODO: Melody's reply
+-> Don't worry, I'm worse
+    // TODO: Melody's reply
+// TODO: options D and E
+
+Melody: how was your dayyy?
+
+Well? How was it? #prompt
+-> Quiet. I needed a quiet one
+    Melody: i'm jealous. i haven't had a quiet day in a while
+-> Better now.
+    Melody: okayyy that was smooth!! i'll allow it
+-> Long. I'm still unpacking.
+    Melody: ohh, you just moved here? welcome. it's a good city, mostly
+
+<<if has_interest("gaming")>>
+    Melody: waiiit i saw ur into games!
+    <<set $melody_knows_player_games to true>>
+<<else>>
+    Melody: random question, are you into games?
+
+    Do you like games? #prompt
+    -> A little, here and there
+        Melody: yay!
+        <<set $melody_knows_player_games to true>>
+    -> Not really, why?
+        Melody: no reason!! just curious.
+        <<set $melody_knows_player_games to false>>
+    -> I love gaming!
+        Melody: yay!
+        <<set $melody_knows_player_games to true>>
+<<endif>>
+
+<<if $melody_knows_player_games>>
+    <<detour Melody_Chat1_Genre>>
+<<endif>>
+
+Melody: i looooove games and play a lot of games
+Melody: so i figured i'd ask you about them! ^_^
+
+Quick! Pick a conversation topic. Don't let the convo die! #prompt
+-> So Melody… What do you do for work?
+    <<detour Melody_Chat1_Work>>
+-> Why did you message me first?
+    <<detour Melody_Chat1_WhyMe>>
+-> What do you do for fun besides games?
+    <<detour Melody_Chat1_Drawing>>
+
+Melody: anyway!
+Melody: i've been playing a lot of blooblets recently!!
+Melody: it's a card game with little creatures. have you played?
+
+Blooblets? What a stupid name… #prompt
+-> I'd beat you!
+    Melody: oh really? now we have to play!
+-> Never, but I learn fast.
+    Melody: i can teach you!! i'm a really great teacher
+    Melody: well. not that great. but i'll try!
+-> Isn't that the kids game?
+    Melody: hey!! it's for everyone.
+
+Melody: there's a nice bakery near me. bordeaux!
+Melody: would you want to meet there sometime? i'll bring my deck!
+
+She's waiting… #prompt
+-> Yes. I'd like that.
+    Melody: okay, great!! i'm a bit nervous haha
+    Melody: can't wait to meet you!
+    <<set $melody_chat1_said_yes to true>>
+-> Can I think about it?
+    Melody: oh, of course. no pressure, haha
+    <<set $melody_chat1_said_yes to false>>
+===
+
+title: Melody_Chat1_Genre
+---
+Melody: so what's your fav genre of games?
+
+Quick quick. Think about your favorite games. #prompt
+-> Cozy stuff! Farming, decorating, that kind of thing
+    Melody: omg do you play critter crossing?
+    Melody: i've had it for four years and i still owe the raccoon like two million berries
+    <<set $melody_chat1_genre to "cozy">>
+-> Anything that scares me
+    Melody: i'm scared just by your answer
+    <<set $melody_chat1_genre to "horror">>
+-> Competitive stuff. I like winning
+    <<set $melody_chat1_genre to "competitive">>
+    <<detour Melody_Chat1_Mic>>
+-> Hard games where you die a lot
+    Melody: like elderberry ring?
+    Melody: i got to the first boss and then just stopped playing
+    <<set $melody_chat1_genre to "hard">>
+-> Gacha games.
+    Melody: oh… ew. this might not work after all!
+    Melody: just kidding… HAHAHA
+    Melody: i play them too!
+    Melody: i'm at 80 pity on jamshin impact and i lost my last two 50/50s
+    <<set $melody_chat1_genre to "gacha">>
+-> Story games, I like when they make me cry!
+    Melody: wait same
+    Melody: i play them too!
+    <<set $melody_chat1_genre to "story">>
+-> Honestly, anything
+    Melody: what a nonanswer you fucking bum
+    <<set $melody_chat1_genre to "anything">>
+===
+
+title: Melody_Chat1_Mic
+---
+Melody: oh no
+Melody: are you nice on the mic? or are you one of those people
+
+Be honest. #prompt
+-> I'm nice!
+    Melody: that's what they all say.
+-> ...I'm one of those people
+    Melody: thank you for your honesty
+    Melody: i'm keeping an eye on you
+===
+
+title: Melody_Chat1_Work
+---
+Melody: hmmm
+Melody: what do YOU do for work?
+
+Is she deflecting? #prompt
+-> Still figuring it out
+    Melody: fair!
+-> I asked first!
+    Melody: yeahh..
+-> I actually don't know
+    Melody: ? LOL
+-> Actually, I work at {$profile_job} <<if $profile_job != "">>
+    Melody: oh nice!!
+
+Melody: well.. ok sooo
+Melody: about games…
+Melody: i play a lot of them!
+
+What does she mean? #prompt
+-> Like, professionally?
+    Melody: nonono hahah i'm not good enough for that
+-> That sounds made up
+    // TODO: own reply
+    Melody: yeahh..
+-> That lowkey sounds like the dream.
+    // TODO: own reply
+    Melody: ? LOL
+
+Melody: it's a little odd
+Melody: but i'd tell you more in person!!
+===
+
+title: Melody_Chat1_WhyMe
+---
+Melody: >.<
+Melody: honestly i really wasn't planning on it
+
+-> ?
+
+Melody: but recently with everything going on i was like,
+Melody: why wait? waiting feels especially silly
+Melody: especially since you're so cute ^_^
+
+Wow, she flirted with you. #prompt
+-> I'm glad you did!
+    Melody: hehe :D
+-> Why does waiting feel silly?
+    Melody: ya knoww >.> i just want to do stuff instead of just thinking about it
+-> Bold move.
+    Melody: i'm suuuper bold.
+    Melody: (im NOT!!!)
+===
+
+title: Melody_Chat1_Drawing
+---
+Melody: ooh hmm..
+Melody: i draw a lil!! >_<
+Melody: mostly tiny doodles of people, lately i've been trying to draw everyone i know
+Melody: like a collection! ^^
+
+She draws people? #prompt
+-> Why everyone?
+    Melody: hmmm >.>
+    Melody: i guess just for like, sentimental purposes
+-> Can you draw me?
+    Melody: hmmmm maybeee :3
+    Melody: you gotta earn it though!! i only draw ppl i like
+-> Can I see your art?
+    Melody: NOT yet!!!!! it's a lil embarrassing
+    Melody: maybe later if ur nice
+
+// keeps hehe out of the choice above
+<<wait 0.4>>
+-> hehe
 ===
