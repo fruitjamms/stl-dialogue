@@ -9,38 +9,67 @@ Melody: sorry, i'm really bad at openers!! haha
 
 Say something back to her! #prompt
 -> That was a pretty good opener, actually
-    // TODO: Melody's reply
+    Melody: you're just saying that!!
+    Melody: ...but thank u ^///^
 -> Hi Melody!
-    // TODO: Melody's reply
+    Melody: hiii!!
+    Melody: ^_^
 -> Don't worry, I'm worse
-    // TODO: Melody's reply
-// TODO: options D and E
+    Melody: impossible.
+    Melody: but thank u for making me feel better hehe
+-> hiii~ ^_^
+    Melody: omg a kaomoji user
+    Melody: okay ur safe ^_^
+-> So what's your second line?
+    Melody: i didn't plan that far!!!
+    Melody: okay okay. give me a sec
 
-Melody: how was your dayyy?
+Melody: wait one sec
+<<wait 10>>
+Melody: ok sorry i'm back!!
+Melody: i made tea. this felt like a tea convo ^^
+
+She made tea for this. #prompt
+-> What kind?
+    Melody: peach oolong! it's my comfort one
+-> I should've made some too.
+    Melody: go!! i'll wait
+    Melody: ...i'm not going anywhere hehe
+-> I'm honored.
+    Melody: you should be!! i don't make tea for just anyone
+    Melody: (i make tea for everyone. but still)
+
+Melody: anyway!! how was your dayyy?
 
 Well? How was it? #prompt
 -> Quiet. I needed a quiet one
     Melody: i'm jealous. i haven't had a quiet day in a while
+    Melody: i talked to sooo many people today. this is the first convo that feels relaxing
 -> Better now.
     Melody: okayyy that was smooth!! i'll allow it
+    Melody: mine too, for the record >///<
 -> Long. I'm still unpacking.
     Melody: ohh, you just moved here? welcome. it's a good city, mostly
+    Melody: i can tell you all the good spots! the quiet ones especially
 
 <<if has_interest("gaming")>>
     Melody: waiiit i saw ur into games!
+    Melody: i got so excited when i saw that on ur profile
     <<set $melody_knows_player_games to true>>
 <<else>>
     Melody: random question, are you into games?
 
     Do you like games? #prompt
     -> A little, here and there
-        Melody: yay!
+        Melody: yay! that counts!!
         <<set $melody_knows_player_games to true>>
     -> Not really, why?
         Melody: no reason!! just curious.
+        Melody: that's okay, i play enough for both of us haha
         <<set $melody_knows_player_games to false>>
     -> I love gaming!
         Melody: yay!
+        Melody: okay we're gonna get along
         <<set $melody_knows_player_games to true>>
 <<endif>>
 
@@ -48,8 +77,8 @@ Well? How was it? #prompt
     <<detour Melody_Chat1_Genre>>
 <<endif>>
 
-Melody: i looooove games and play a lot of games
-Melody: so i figured i'd ask you about them! ^_^
+Melody: i looooove games. like, a concerning amount
+Melody: they're kinda my comfort thing ^_^
 
 Quick! Pick a conversation topic. Don't let the convo die! #prompt
 -> So Melody… What do you do for work?
@@ -66,23 +95,34 @@ Melody: it's a card game with little creatures. have you played?
 Blooblets? What a stupid name… #prompt
 -> I'd beat you!
     Melody: oh really? now we have to play!
+    Melody: i have a deck with like 40 mushroom guys. you have been warned
 -> Never, but I learn fast.
     Melody: i can teach you!! i'm a really great teacher
     Melody: well. not that great. but i'll try!
 -> Isn't that the kids game?
     Melody: hey!! it's for everyone.
+    Melody: the little guys have feelings {$profile_name}
+
 
 Melody: there's a nice bakery near me. bordeaux!
+Melody: it's small and it's never crowded. the egg tarts are so good
 Melody: would you want to meet there sometime? i'll bring my deck!
 
 She's waiting… #prompt
 -> Yes. I'd like that.
     Melody: okay, great!! i'm a bit nervous haha
+    Melody: but like. the good kind of nervous
     Melody: can't wait to meet you!
+    Melody: i'll text you before so i don't chicken out >.<
     <<set $melody_chat1_said_yes to true>>
 -> Can I think about it?
     Melody: oh, of course. no pressure, haha
+    Melody: honestly i get it. i'm the queen of needing time
+    Melody: we can keep talking here for now. i like this too ^^
     <<set $melody_chat1_said_yes to false>>
+
+Melody: okay i should go before i say something weird
+Melody: this was really nice, {$profile_name}. talk soon? ^_^
 ===
 
 title: Melody_Chat1_Genre
@@ -140,12 +180,16 @@ Melody: what do YOU do for work?
 Is she deflecting? #prompt
 -> Still figuring it out
     Melody: fair!
+    Melody: that's allowed
+    Melody: i could say the same
 -> I asked first!
     Melody: yeahh..
+    Melody: you did >.>
 -> I actually don't know
     Melody: ? LOL
 -> Actually, I work at {$profile_job} <<if $profile_job != "">>
     Melody: oh nice!!
+    Melody: that sounds so cool, you have to tell me about it sometime
 
 Melody: well.. ok sooo
 Melody: about games…
@@ -154,15 +198,17 @@ Melody: i play a lot of them!
 What does she mean? #prompt
 -> Like, professionally?
     Melody: nonono hahah i'm not good enough for that
+    Melody: ...kind of. it's complicated >.<
 -> That sounds made up
-    // TODO: own reply
-    Melody: yeahh..
+    Melody: it's NOT!! i swear
+    Melody: okay it sounds a lil made up
 -> That lowkey sounds like the dream.
-    // TODO: own reply
-    Melody: ? LOL
+    Melody: it is! mostly!! ^^
+    Melody: some days, not so much
 
 Melody: it's a little odd
 Melody: but i'd tell you more in person!!
+Melody: i kinda want you to get to know me first. not the job thing
 ===
 
 title: Melody_Chat1_WhyMe
@@ -179,11 +225,15 @@ Melody: especially since you're so cute ^_^
 Wow, she flirted with you. #prompt
 -> I'm glad you did!
     Melody: hehe :D
+    Melody: me too
 -> Why does waiting feel silly?
     Melody: ya knoww >.> i just want to do stuff instead of just thinking about it
 -> Bold move.
     Melody: i'm suuuper bold.
     Melody: (im NOT!!!)
+
+Melody: also this way when we meet, i'll already know ur voice
+Melody: well. ur typing voice
 ===
 
 title: Melody_Chat1_Drawing
@@ -197,14 +247,15 @@ She draws people? #prompt
 -> Why everyone?
     Melody: hmmm >.>
     Melody: i guess just for like, sentimental purposes
+    Melody: it's how i remember people. the real them
 -> Can you draw me?
     Melody: hmmmm maybeee :3
     Melody: you gotta earn it though!! i only draw ppl i like
+    Melody: and ppl i know a little. so. keep talking to me
 -> Can I see your art?
     Melody: NOT yet!!!!! it's a lil embarrassing
     Melody: maybe later if ur nice
 
-// keeps hehe out of the choice above
 <<wait 0.4>>
 -> hehe
 ===
