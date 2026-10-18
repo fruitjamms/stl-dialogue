@@ -55,10 +55,10 @@ Well? How was it? #prompt
     -> Went on a long walk.
         Melody: ooh that must be nice!!
     -> Cleaned my whole place.
-        Melody: productive quiet!! i respect it
+        Melody: that's so nice!! ^_^
         Melody: my room is... not like that rn
     -> Napped. Twice.
-        Melody: a double nap day. legendary
+        Melody: a double nap day. huge W
 -> Better now.
     Melody: okayyy that was smooth!! i'll allow it
     Melody: mine too, for the record >\/\/\/<
@@ -81,7 +81,7 @@ Well? How was it? #prompt
         Melody: perfect. we're starting fresh then ^^
 -> Long. I'm still unpacking.
     Melody: ohh, you just moved here? welcome. it's a good city, mostly
-    Melody: i can tell you all the good spots! the quiet ones especially
+    Melody: i can show u all the best places! the quiet ones especially
     Melody: what's your least fav box to unpack
     What box is the most annoying? #prompt
     -> The kitchen box. So many forks.
@@ -174,9 +174,9 @@ Melody: it's a card game with little creatures. have you played?
 
 Blooblets? What a stupid name… #prompt
 -> I'd beat you!
-    Melody: oh really? now we have to play!
+    Melody: oh really?
 -> Never, but I learn fast.
-    Melody: omgomg i can teach you!! i'm a really great teacher
+    Melody: omgomg i can teach u!!
 -> Isn't that the kids game?
     Melody: hey!! it's for everyone.
     Melody: the little guys have feelings {$profile_name}
@@ -219,6 +219,7 @@ She's waiting… #prompt
     <<set $melody_chat1_said_yes to false>>
 -> Only if you let me win.
     Melody: absolutely not.
+    Melody: skill issue
     Melody: ...okay maybe one round
     Melody: it's a date!!
     <<set $melody_chat1_said_yes to true>>
@@ -367,7 +368,7 @@ Wow, she flirted with you. #prompt
     Melody: (im NOT!!!)
 -> You're cute too.
     Melody: ><
-    Melody: ok i'm putting my phone down for a sec
+    Melody: ok going afk for a sec
     <<wait 3>>
     Melody: ok i'm back
 -> Wait, I'm cute?
