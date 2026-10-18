@@ -49,8 +49,8 @@ Melody: anyway!! how was your dayyy?
 Well? How was it? #prompt
 -> Quiet. I needed a quiet one
     Melody: i'm jealous. i haven't had a quiet day in a while
-    Melody: i talked to sooo many people today. this is the first convo that feels relaxing
-    Melody: what did u do with it?
+    Melody: i talked to sooo many people today
+    Melody: what did u do with ur quiet day?
     What did you do with your quiet day? #prompt
     -> Nothing. Absolutely nothing.
         Melody: the dream. honestly
@@ -76,7 +76,6 @@ Well? How was it? #prompt
             Melody: i'm glad it's fine now ^^
         -> Tell me about yours instead.
             Melody: mine was just loud haha. nothing exciting
-            Melody: okay distraction mode activated
     -> Boring. Then you texted.
         Melody: STOP
         Melody: okay i'm screenshotting that
@@ -85,20 +84,23 @@ Well? How was it? #prompt
 -> Long. I'm still unpacking.
     Melody: ohh, you just moved here? welcome. it's a good city, mostly
     Melody: i can tell you all the good spots! the quiet ones especially
-    Melody: what's the worst box so far
-    Which box is winning? #prompt
+    Melody: what's your least fav box to unpack
+    What box is the most annoying? #prompt
     -> The kitchen box. So many forks.
         Melody: why does everyone own 40 forks
     -> I can't find my bed frame.
-        Melody: floor mattress era. it's a rite of passage
-    -> I haven't opened any. They're just vibing.
-        Melody: honestly the boxes live there now. they pay rent
+        Melody: so i guess ur on a floor mattress rn?
+        Melody: or air bed?
+        Melody: rite of passage for moving into a new place ^_^
+    -> I haven't opened any.
+        Melody: LOL fair!!
     -> The one labeled "misc."
         Melody: the misc box is where things go to disappear forever
 -> How was yours?
     Melody: mine was loud haha
-    Melody: a lot of talking. a lot of people
-    Melody: this is nice though. this is the quiet part ^^
+    Melody: a lot of talking and im soooo exhausted
+    <<wait 2>>
+    Melody: this is nice though ^^
 
 <<if has_interest("gaming")>>
     Melody: waiiit i saw ur into games!
@@ -142,7 +144,7 @@ Well? How was it? #prompt
 
 Melody: i looooove games. like, a concerning amount
 Melody: they're kinda my comfort thing ^_^
-
+<<wait 4>>
 Quick! Pick a conversation topic. Don't let the convo die! #prompt
 -> So Melody… What do you do for work?
     <<detour Melody_Chat1_Work>>
@@ -169,17 +171,16 @@ Keep it going. #prompt
 -> What have you been listening to lately? <<if !visited("Melody_Chat1_Music")>>
     <<detour Melody_Chat1_Music>>
 
-Melody: anyway!
+<<wait 5>>
+Melody: anyway!!!
 Melody: i've been playing a lot of blooblets recently!!
 Melody: it's a card game with little creatures. have you played?
 
 Blooblets? What a stupid name… #prompt
 -> I'd beat you!
     Melody: oh really? now we have to play!
-    Melody: i have a deck with like 40 mushroom guys. you have been warned
 -> Never, but I learn fast.
-    Melody: i can teach you!! i'm a really great teacher
-    Melody: well. not that great. but i'll try!
+    Melody: omgomg i can teach you!! i'm a really great teacher
 -> Isn't that the kids game?
     Melody: hey!! it's for everyone.
     Melody: the little guys have feelings {$profile_name}
@@ -197,15 +198,19 @@ Ask her something about it. #prompt
     Melody: hehe
 -> How many cards do you have?
     Melody: define "have"
-    Melody: like. in binders? or in total
+    Melody: like. in binders? or in total??
     Melody: don't answer that actually
 -> Why do you like it so much?
     Melody: the art is so cute. and every card has a lil story on the back
-    Melody: i read all of them. even the bad cards
+    Melody: it was also my fav show as a child!!!
 
-Melody: there's a nice bakery near me. bordeaux!
-Melody: it's small and it's never crowded. the egg tarts are so good
-Melody: would you want to meet there sometime? i'll bring my deck!
+<<wait 5>>
+Melody: anywhoooo
+Melody: there's a nice bakery near me called bordeaux!
+Melody: it's small and it's never crowded AND the egg tarts are so good
+Melody: would you want to meet there sometime? >.<
+<<wait 4>>
+Melody: i'll bring my blooblets deck & we can play!
 
 She's waiting… #prompt
 -> Yes. I'd like that.
@@ -232,7 +237,9 @@ She's waiting… #prompt
         Melody: a hangout! okay! still counts ^^
         <<set $melody_chat1_said_yes to true>>
 
-Melody: okay i should go before i say something weird
+<<wait 3>>
+Melody: i gtg now >.>
+Melody: but
 Melody: this was really nice, {$profile_name}. talk soon? ^_^
 
 Say bye. #prompt
@@ -317,7 +324,11 @@ Is she deflecting? #prompt
     Melody: oh nice!!
     Melody: that sounds so cool, you have to tell me about it sometime
 
-Melody: well.. ok sooo
+
+<<wait 2.4>>
+-> sooo what about u?
+
+Melody: as for my job,
 Melody: about games…
 Melody: i play a lot of them!
 
@@ -331,10 +342,6 @@ What does she mean? #prompt
 -> That lowkey sounds like the dream.
     Melody: it is! mostly!! ^^
     Melody: some days, not so much
--> Wait, do you stream or something?
-    Melody: WHAT
-    Melody: i mean. what makes u say that
-    Melody: ...anyway!!
 
 Melody: it's a little odd
 Melody: but i'd tell you more in person!!
@@ -455,6 +462,7 @@ Soft seams? #prompt
 -> I love that album!
     Melody: WAIT. no way
     Melody: ok fav song. no don't tell me. tell me in person
+    // TODO QUEST: find out who is softseams
 -> Never heard of them.
     Melody: oh u HAVE to. it sounds like a warm blanket
     Melody: i'll send u my fav one later
