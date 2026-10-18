@@ -77,8 +77,8 @@ Well? How was it? #prompt
         -> Tell me about yours instead.
             Melody: mine was just loud haha. nothing exciting
     -> Boring. Then you texted.
-        Melody: STOP
-        Melody: okay i'm screenshotting that
+        Melody: mmmm
+        Melody: okayyy flirtypants >.>
     -> Honestly? I already forgot.
         Melody: perfect. we're starting fresh then ^^
 -> Long. I'm still unpacking.
@@ -140,7 +140,7 @@ Well? How was it? #prompt
     <<detour Melody_Chat1_Genre>>
 <<endif>>
 
-Melody: i looooove games. like, a concerning amount
+Melody: i looooove games so much!!!
 Melody: they're kinda my comfort thing ^_^
 <<wait 4>>
 Quick! Pick a conversation topic. Don't let the convo die! #prompt
@@ -326,7 +326,8 @@ Is she deflecting? #prompt
 <<wait 2.4>>
 -> Sooo what about you?
 
-Melody: as for my job,
+Melody: >.> well
+<<wait 2.4>>
 Melody: about games…
 Melody: i play a lot of them!
 
@@ -343,7 +344,7 @@ What does she mean? #prompt
 
 Melody: it's a little odd
 Melody: but i'd tell you more in person!!
-Melody: i kinda want you to get to know me first. not the job thing
+Melody: i kinda want you to get to know me first
 ===
 
 title: Melody_Chat1_WhyMe
