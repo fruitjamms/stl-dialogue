@@ -42,7 +42,7 @@ She made tea for this. #prompt
 -> What makes it a tea convo?
     Melody: a good one. obviously ^^
 
-Melody: anyway!! how was your dayyy?
+Melody: anyway!! how was your dayyy, {$profile_name}?
 
 Well? How was it? #prompt
 -> Quiet. I needed a quiet one
@@ -65,7 +65,7 @@ Well? How was it? #prompt
     Melody: but wait. what was it before "now"
     What was it before? #prompt
     -> Kind of rough, honestly.
-        Melody: oh no :(
+        Melody: oh no {$profile_name} :(
         Melody: wanna talk about it? or not talk about it. both are okay
         -> Not talking about it sounds nice.
             Melody: okay!! distraction mode activated
@@ -152,7 +152,7 @@ Quick! Pick a conversation topic. Don't let the convo die! #prompt
     <<detour Melody_Chat1_Music>>
 
 Melody: wait
-Melody: idk anything about u yet!
+Melody: {$profile_name}!! idk anything about u yet!
 <<detour Melody_Chat1_AboutYou>>
 
 Melody: okay okay. ask me something else!!
@@ -249,7 +249,7 @@ Say bye. #prompt
 -> Bye bye ^_^
     Melody: omg u used one!! byeee ^_^
 -> Don't chicken out. <<if $melody_chat1_said_yes>>
-    Melody: i won't!!
+    Melody: i won't, {$profile_name}!!
     Melody: probably
 ===
 
@@ -305,7 +305,7 @@ Be honest. #prompt
 title: Melody_Chat1_Work
 ---
 Melody: hmmm
-Melody: what do YOU do for work?
+Melody: what do YOU do for work, {$profile_name}?
 
 Is she deflecting? #prompt
 -> Still figuring it out
@@ -447,7 +447,7 @@ What's something she wouldn't know? #prompt
 -> I'm actually kind of nervous right now.
     Melody: oh!!
     Melody: ...okay that makes me feel a lot better actually
-    Melody: ur doing really good, for the record ^^
+    Melody: ur doing really good, {$profile_name}. for the record ^^
 ===
 
 title: Melody_Chat1_Music
