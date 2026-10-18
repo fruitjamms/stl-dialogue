@@ -418,31 +418,31 @@ What's something she wouldn't know? #prompt
 -> I'm a night owl.
     Melody: me too!! what keeps u up
     -> Thinking about stuff.
-        Melody: the 3am thoughts. i know them well
+        Melody: ahhhh the late nite 3am thoughts. i get ut T_T
     -> My phone, honestly.
-        Melody: same. we should both go to bed earlier
-        Melody: we won't though
+        Melody: same T_T i gotta get off my phone before bed
     -> You, right now.
-        Melody: OKAY wow. ok
+        Melody: oh WOW. ok
+        Melody: 0_0
         Melody: i'm going to bed now. (i'm not)
 -> I can't whistle.
     Melody: wait try rn
     -> I'm trying. Nothing's happening.
         Melody: HAHAHA
-        Melody: i'm imagining it and it's very cute
+        Melody: i'm imagining it and it's very cute ^_^
     -> I refuse.
-        Melody: ok fair. i'll make u do it in person
+        Melody: ok fair. i'll make u do it in person ^_^
     -> Does humming count?
-        Melody: humming counts!! hum me something sometime
+        Melody: HAHAHAH no.. ^_^
 -> I talk to my plants.
     Melody: what do u say to them??
     -> Mostly encouragement.
-        Melody: that's so sweet. they're lucky
+        Melody: awww that's so sweet!! T_T
     -> I tell them about my day.
         Melody: so they know more about u than i do. rude!!
         Melody: i'm gonna catch up. watch
     -> Gossip, mostly.
-        Melody: the plants know too much
+        Melody: u know what. real!!!! i should do the same
 -> I'm really good at parallel parking.
     Melody: wait that's actually a huge flex
     Melody: i'm putting that on ur profile in my head
@@ -455,17 +455,18 @@ What's something she wouldn't know? #prompt
 title: Melody_Chat1_Music
 ---
 Melody: ooh music!! okay
-Melody: i've had soft seams on repeat for like a month
-Melody: the whole album. start to finish. every day
+Melody: i've had soft seams' first album on repeat lately
+Melody: i love and miss them sm!!! theyre my fav artist
 
 Soft seams? #prompt
 -> I love that album!
     Melody: WAIT. no way
-    Melody: ok fav song. no don't tell me. tell me in person
+    Melody: ok fav song? actually no don't tell me. tell me in person
     // TODO QUEST: find out who is softseams
 -> Never heard of them.
-    Melody: oh u HAVE to. it sounds like a warm blanket
+    Melody: oh u HAVE to.
     Melody: i'll send u my fav one later
+    // TODO: will she actually?
 -> What does it sound like?
     Melody: like... being inside on a rainy day
     Melody: with tea. obviously
@@ -473,16 +474,18 @@ Soft seams? #prompt
     Melody: ooh which ones?
     Melody: wait don't tell me if it's true crime. i'll get scared
 
-Melody: what about u? what's ur song rn?
+Melody: what about u? what have u been listening to lately?
 
 What's your song right now? #prompt
--> Something sad, always.
-    Melody: a fellow sad song enjoyer
--> Whatever's on jam radio.
+// TODO: maybe add something that ereferences the album they made in thier profile
+-> Whatever's on the radio.
     Melody: that's so real actually
 -> It's embarrassing.
     Melody: now u HAVE to tell me
     Melody: i won't judge. out loud
+    // TODO: do we want to make them actually say the song lol
 -> I'll send it to you later.
     Melody: okay! i'm holding u to that ^^
+    // do we make the user actually send it to her?
+    // it'll be a photo of the album cover
 ===
