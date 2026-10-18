@@ -18,11 +18,9 @@ Say something back to her! #prompt
     Melody: impossible.
     Melody: but thank u for making me feel better hehe
 -> hiii~ ^_^
-    Melody: omg a kaomoji user
-    Melody: okay ur safe ^_^
+    Melody: ^_^
 -> So what's your second line?
     Melody: i didn't plan that far!!!
-    Melody: okay okay. give me a sec
 
 Melody: wait one sec
 <<wait 10>>
@@ -242,7 +240,7 @@ Melody: this was really nice, {$profile_name}. talk soon? ^_^
 
 Say bye. #prompt
 -> Talk soon, Melody.
-    Melody: talk soon!! ^_^
+    Melody: ty for hanging out!! see u next time ^_^
 -> Enjoy your tea.
     Melody: it's cold now lol
 -> Goodnight!
@@ -300,7 +298,7 @@ Be honest. #prompt
     Melody: that's somehow worse
 -> ...I'm one of those people
     Melody: thank you for your honesty
-    Melody: i'm keeping an eye on you
+    Melody: ur on timeout
 ===
 
 title: Melody_Chat1_Work
@@ -368,7 +366,7 @@ Wow, she flirted with you. #prompt
     Melody: i'm suuuper bold.
     Melody: (im NOT!!!)
 -> You're cute too.
-    Melody: STOPPP
+    Melody: ><
     Melody: ok i'm putting my phone down for a sec
     <<wait 3>>
     Melody: ok i'm back
@@ -443,7 +441,7 @@ What's something she wouldn't know? #prompt
     -> Gossip, mostly.
         Melody: u know what. real!!!! i should do the same
 -> I'm really good at parallel parking.
-    Melody: wait that's actually a huge flex
+    Melody: chat that's actually a huge flex
     Melody: i'm putting that on ur profile in my head
 -> I'm actually kind of nervous right now.
     Melody: oh!!
@@ -466,11 +464,8 @@ Soft seams? #prompt
     Melody: oh u HAVE to.
     Melody: i'll send u my fav one later
     // TODO: will she actually?
--> What does it sound like?
-    Melody: like... being inside on a rainy day
-    Melody: with tea. obviously
 -> I mostly listen to podcasts.
-    Melody: ooh which ones?
+    Melody: ooh which ones? u gotta tell me irl
     Melody: wait don't tell me if it's true crime. i'll get scared
 
 Melody: what about u? what have u been listening to lately?
@@ -481,10 +476,10 @@ What's your song right now? #prompt
     Melody: that's so real actually
 -> It's embarrassing.
     Melody: now u HAVE to tell me
-    Melody: i won't judge. out loud
+    Melody: i won't judge :3
     // TODO: do we want to make them actually say the song lol
 -> I'll send it to you later.
-    Melody: okay! i'm holding u to that ^^
+    Melody: okay! drop it in chat ^^
     // do we make the user actually send it to her?
     // it'll be a photo of the album cover
 ===
