@@ -1,5 +1,204 @@
 title: Iris_Chat1
 ---
-// TODO: Replace this placeholder with dialogue.
-<<stop>>
+<<declare $iris_chat1_surprise_drink = "">>
+<<declare $iris_knows_player_doesnt_drink = false>>
+<<declare $iris_knows_player_likes_records = false>>
+<<declare $iris_chat1_said_yes = false>>
+
+Iris: hey. sorry, it's late
+Iris: it’s raining so nobody’s out. i’m bored and your profile came up
+Iris: you're new here, right? i'd remember you
+
+Say hi back. #prompt
+-> Yeah, I just moved here.
+    Iris: thought so
+    Iris: welcome. it's quiet here, but it grows on you
+-> Is it that obvious?
+    Iris: it's not the biggest town
+    Iris: i know most of the faces
+-> No, I've been here a while.
+    // TODO: would be cool if u could just lie sometimes LMFAOOO and then it haunts u later
+    Iris: huh. then i'm worse at faces than i thought
+    Iris: i see too many of them
+
+Iris: one sec
+<<wait 5>>
+Iris: back. i'm at work. i bartend at the grapevine
+Iris: a guy just snapped his fingers at me to get my attention
+Iris: he's getting his drink last. i'm very professional
+
+What do you say? #prompt
+-> What's the Grapevine like?
+    Iris: small and dark and a little sticky. i love it
+    Iris: it's by the old cinema
+    // TODO: adjust when we draw jamtopolistopia city map
+    Iris: there's a piano my friend plays sometimes
+-> Do you know everyone's order?
+    Iris: the regulars, yeah
+    Iris: if you come in twice i start making yours before you sit down
+    Iris: you'd be surprised how much that means to people
+    Iris: some of them don't have much else going on
+-> Do you like it?
+    Iris: most nights
+    Iris: it pays rent. barely
+    Iris: you meet a lot of weird people. some of them are even interesting in a good way
+    Iris: the hours are bad but i have class in the mornings, so it kind of works
+
+<<if has_interest("vinyl")>>
+    Iris: hmm
+    Iris: you put vinyl on your profile
+    Iris: be honest. do you actually own a record player, or do you just think they look cool
+    <<detour Iris_Chat1_Records>>
+<<elseif has_interest("sketching")>>
+    Iris: hmm
+    Iris: you put sketching on your profile
+    Iris: what do you like to draw?
+    <<detour Iris_Chat1_Sketching>>
+<<endif>>
+
+Iris: now three girls want me to "surprise them"
+Iris: which means none of them know what they want and they'll send it back if i guess wrong
+Iris: you pick. soju or gin. i've made enough decisions tonight
+
+Pick one. #prompt
+-> Soju.
+    Iris: yogurt soju, then
+    Iris: everyone calls it a kid drink until they're on their third
+    <<set $iris_chat1_surprise_drink to "soju">>
+-> Gin.
+    Iris: gin it is. something with cucumber
+    Iris: looks expensive. isn't
+    <<set $iris_chat1_surprise_drink to "gin">>
+-> Whatever's strongest.
+    Iris: haha
+    Iris: make it strong enough and they stop being picky
+    <<set $iris_chat1_surprise_drink to "strong">>
+
+<<wait 6>>
+Iris: they liked it. nobody sent it back
+Iris: your turn. what do you drink
+Iris: hopefully something more interesting
+
+What would you order? #prompt
+-> Surprise me.
+    Iris: dangerous thing to say to a bartender
+    <<detour Iris_Chat1_YourDrink>>
+-> I don't really drink.
+    Iris: honestly, good. those are more fun to make
+    Iris: no alcohol to cover for you. it actually has to taste good
+    <<set $iris_knows_player_doesnt_drink to true>>
+-> Something sweet.
+    Iris: peach soju with sugar on the rim
+    Iris: your secret's safe with me
+
+Ask her something. #prompt
+-> What do you do when you're not working?
+    Iris: make stuff
+-> What do you drink after a shift?
+    Iris: sparkling water. i can't even look at alcohol by the end of the night
+    Iris: then i make stuff until i fall asleep
+-> Do you ever drink at work?
+    Iris: never. i've seen what it does to people
+    Iris: when i'm not here i make stuff
+
+Iris: i'm an art student at jisd. mostly jewelry
+Iris: rings, necklaces, charms on things that absolutely do not need charms
+Iris: when i get bored of something i made i take it apart and make something new out of it
+Iris: half my rings used to be other rings
+
+She takes them apart. #prompt
+-> Can I see what you're making now?
+    Iris: maybe
+    Iris: if you're still around when it's done
+-> Don't you miss the old ones?
+    Iris: no. the new one could still be perfect
+    Iris: the old one already isn't
+-> Is that what you do with people too?
+    Iris: only the boring ones
+
+<<wait 2>>
+Iris: there's a record store near my place
+Iris: everyone digs through the new stuff up front. the dollar bin in the back is where the good stuff ends up
+Iris: found something in there last week i'd been hunting for a year. a dollar. i almost cried
+<<if $iris_knows_player_likes_records>>
+    Iris: and you can prove you actually know your stuff
+<<endif>>
+Iris: you could come, if you want
+
+She's waiting. #prompt
+-> I'm in.
+    Iris: okay. good
+    Iris: i'll send you the address
+    <<set $iris_chat1_said_yes to true>>
+-> Can I come to the bar instead?
+    Iris: nope. i wouldn't be able to focus on you
+    Iris: i'd just be yelling "what" at you over the music
+    Iris: records first
+    <<set $iris_chat1_said_yes to true>>
+-> Are you going to judge my music taste?
+    Iris: yes. of course
+    Iris: come anyway
+    <<set $iris_chat1_said_yes to true>>
+-> Maybe. I'll let you know.
+    Iris: sure, whatever
+    Iris: offer stands
+
+<<wait 2>>
+Iris: birthday party just walked in. twelve of them
+Iris: wish me luck
+
+Say bye. #prompt
+-> Go, go.
+    Iris: i'm going
+-> Make them something good.
+    Iris: i always do
+-> Talk later?
+    Iris: maybe. i'm off at 2
+    Iris: we'll see how awake i am
+-> See you there. <<if $iris_chat1_said_yes>>
+    Iris: don't be late
+    Iris: i'll start digging without you
+===
+
+title: Iris_Chat1_Records
+---
+Be honest. #prompt
+-> Of course I do!
+    Iris: good. most people who put that are lying
+    <<set $iris_knows_player_likes_records to true>>
+-> They look cool.
+    Iris: they do
+    Iris: at least you're honest about it
+-> I own like three hundred records.
+    Iris: okay. now i'm jealous
+    Iris: where do you even keep them?
+    <<set $iris_knows_player_likes_records to true>>
+===
+
+title: Iris_Chat1_Sketching
+---
+What do you draw? #prompt
+-> People.
+    Iris: that's brave. people are hard
+    Iris: hands especially
+-> Whatever's in front of me.
+    Iris: that's a nonanswer
+    Iris: i'll get it out of you eventually
+-> Nothing good.
+    Iris: that's what people who are good say
+===
+
+title: Iris_Chat1_YourDrink
+---
+//TODO: more dinks
+<<if has_interest("coffee")>>
+    Iris: you like coffee, so an espresso martini
+    Iris: less sweet than everyone else makes them
+<<elseif $iris_knows_player_likes_records>>
+    Iris: records person. something you can drink slow while a whole side plays
+    Iris: hm. an old fashioned
+<<else>>
+    Iris: i can't tell from your profile
+    Iris: i'd have to meet you in person
+<<endif>>
 ===
