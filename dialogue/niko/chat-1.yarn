@@ -1,5 +1,240 @@
 title: Niko_Chat1
 ---
-// TODO: Replace this placeholder with dialogue.
-<<stop>>
+<<declare $niko_chat1_song = "">>
+<<declare $niko_chat1_date_spot = "">>
+<<declare $niko_chat1_said_yes = false>>
+<<declare $niko_knows_player_banned = false>>
+
+<<if has_interest("karaoke")>>
+    Niko: Heard you do karaoke
+    Niko: Ur profile snitched
+<<endif>>
+Niko: Ok. Thank u for applying to be my karaoke duet partner
+Niko: Interview's on my break. U have 15 minutes
+
+Applying? #prompt
+-> I didn't apply.
+    Niko: U matched with me. That's applying
+-> I'm ready.
+    Niko: Love the confidence. Doesn't affect ur score
+-> What's the pay?
+    Niko: Exposure
+    Niko: And I buy the first round
+-> I'll need to see some references. <<if $player_wit >= 5>> #approach:wit
+    Niko: HAHAHA
+    Niko: My mom says I'm a delight. Next
+
+Niko: Question one. What's ur song
+
+Pick your song. #prompt
+-> Something sad. A ballad.
+    Niko: girl.
+    Niko: It's karaoke. Not a funeral
+    Niko: Too many things happening anyway I dont wanna be sad
+    <<set $niko_chat1_song to "ballad">>
+-> A boy band classic.
+    Niko: Correct answer
+    Niko: I'll do the harmonies
+    <<set $niko_chat1_song to "boyband">>
+-> Rap.
+    Niko: Prove u can rap.
+    Niko: In person. Obviously
+    <<set $niko_chat1_song to "rap">>
+-> Whatever you pick for me.
+    Niko: Oh u should NOT have said that
+    Niko: I have a list
+    <<set $niko_chat1_song to "niko_picks">>
+
+Niko: Question two. Prior experience
+
+Any experience? #prompt
+-> I'm banned from a karaoke bar.
+    Niko: HAHAHAHAHAH WHAT?!?!
+    Niko: No. Don't tell me. Tell me in person
+    Niko: I need to see ur face when u say it
+    <<set $niko_knows_player_banned to true>>
+-> Only in the car.
+    Niko: Car karaoke is still karaoke
+    Niko: The car is the stage. The steering wheel is the mic
+-> Only when I'm forced.
+    Niko: Perfect. I'm very good at forcing people
+    Niko: Hm. That sounded bad
+    Niko: Leaving it
+-> None. I can't sing.
+    Niko: Nobody can sing. That's not the point
+    Niko: The point is to commit
+
+Niko: Ok question thr
+<<wait 8>>
+Niko: Sorry
+Niko: Guy in room 6 pressed the call button to ask what time it was
+Niko: There's a clock. On the wall. Facing his bed
+Niko: I told him anyway. Very professional
+Niko: Then he asked when his nurse was coming
+Niko: I've been his nurse since Monday
+
+Room 6? #prompt
+-> Wait, are you a doctor?
+    Niko: Nurse
+    Niko: We do all the work and nobody calls us doctor
+-> You're at work right now?
+    Niko: Night shift. Mon to Wed
+    Niko: Don't get sick on a Tuesday. It'll be me
+-> What time was it?
+    Niko: HAHAHA
+    Niko: 1:40. U could've just looked at a clock
+
+Niko: Jam City Hospital. Come visit. Don't come visit
+Niko: We're short staffed. Half the night shift went home
+Niko: Also I'm on my second energy drink and my nails are drying so if I typo that's why
+Niko: Where were we
+
+Where were you? #prompt
+-> Question three.
+    Niko: Right. Very serious one
+-> My turn. I'm interviewing you now.
+    <<detour Niko_Chat1_FlipIt>>
+    Niko: Ok. Back to me. Final question
+-> Is this your second energy drink tonight?
+    Niko: I'm a medical professional
+    Niko: Don't do what I do
+    Niko: Ok. Question three
+-> What color?
+    Niko: Red. Very red
+    Niko: Ok. Question three
+-> Painting your nails at work is so brave.
+    Niko: ...It's nail polish
+    Niko: Ok. Question three
+
+<<detour Niko_Chat1_AboutYou>>
+
+Niko: Ok. Thank u for ur time. We'll be in to
+<<wait 30>>
+Niko: Sorry. Got busy
+Niko: Everyone's alive
+<<wait 3>>
+Niko: Ok. Results are in
+Niko: Congratulations. U got the job
+<<if $niko_knows_player_banned>>
+    Niko: Despite the criminal record
+<<elseif $niko_chat1_song == "ballad">>
+    Niko: Despite the funeral song
+<<endif>>
+// TODO: confirm the grapevine has a karaoke night with iris's lore
+Niko: First shift is Thursday. The Grapevine. Karaoke night
+Niko: I'm off. U come. We sing something terrible
+<<if $niko_chat1_song == "niko_picks">>
+    Niko: I'm bringing the list
+<<endif>>
+
+Accept the position? #prompt
+-> I accept.
+    Niko: YES ok
+    Niko: Warm up ur voice. Or don't. Funnier if u don't
+    <<set $niko_chat1_date_spot to "grapevine">>
+    <<set $niko_chat1_said_yes to true>>
+-> Only if you go first.
+    Niko: Obviously I go first. I always go first
+    Niko: Full choreography
+    <<set $niko_chat1_date_spot to "grapevine">>
+    <<set $niko_chat1_said_yes to true>>
+-> Can we do something quieter?
+    Niko: Quieter??
+    Niko: Ok. Why don't u come climbing instead?
+    Niko: POP! Rocks. Hard to talk much when ur hanging off a wall anyway
+    Climbing? #prompt
+    -> Climbing works.
+        Niko: Ok deal
+        Niko: Karaoke's still in ur contract though
+        <<set $niko_chat1_date_spot to "pop_rocks">>
+        <<set $niko_chat1_said_yes to true>>
+    -> Still a little much.
+        Niko: Ok fair
+        Niko: Asking again next week btw
+-> Let me think about it.
+    Niko: Take ur time
+    Niko: Position stays open. For now
+
+Niko: Ok break's been over for 10 minutes. Gotta go
+
+Say bye. #prompt
+-> Go save lives.
+    Niko: Mostly I refill water jugs. But yeah
+-> Tell room 6 what time it is.
+    Niko: HAHAHA he's pressing it again. I can hear it
+-> Night, Niko.
+    Niko: Night {$profile_name}
+-> See you at work. <<if $niko_chat1_said_yes>>
+    Niko: HAHAHA
+    Niko: Don't be late. I'll dock ur pay
+===
+
+title: Niko_Chat1_FlipIt
+---
+Niko: Oh. Ok. Bold
+Niko: Go ahead. I interview very well
+
+Ask him one thing. #prompt
+-> Why nursing?
+    Niko: The free scrubs
+    Niko: And the energy drinks are tax deductible
+    Niko: (They're not)
+    <<wait 3>>
+    Niko: Ok real answer
+    Niko: Lady last week was terrified before her surgery. Like shaking
+    Niko: So I did my Elvis impression while I put her IV in
+    Niko: She laughed so hard her monitor started beeping
+    Niko: She's fine. She asked for me on her way out
+    Niko: So. That
+    He did Elvis. #prompt
+    -> That's really sweet.
+        Niko: Ok don't make it weird
+        Niko: ...Thank u
+    -> Do the Elvis for me.
+        Niko: Thank u. Thank u very much
+        Niko: It's better in person. The lip does a thing
+-> What do you do on your nights off?
+    Niko: Thursdays and Sundays I'm free
+    Niko: Fridays and Saturdays I'm out. Like out out. Home when the sun's up
+    Out out. #prompt
+    -> Out where?
+        Niko: Wherever's loud
+        Niko: RAHHHHHH
+    -> When do you sleep?
+        Niko: Afternoons. Like a bat
+    -> Take me with you.
+        Niko: U can't handle it
+        Niko: Kidding. U can come. Ur dancing though
+-> What's your biggest weakness?
+    Niko: Ok. Last month I fell asleep in the break room
+    Niko: Someone drew a mustache on me
+    Niko: I didn't notice. I did a full round
+    Niko: Six patients. Nobody said anything
+    Niko: One of them said I looked "distinguished"
+    A mustache. #prompt
+    -> HAHAHA
+        Niko: Not funny
+        Niko: (It's very funny)
+    -> Did you get them back?
+        Niko: Idk who they r but.
+        Niko: Revenge is in progress.
+    -> You probably did look distinguished.
+        Niko: Thank u. Finally someone gets it
+===
+
+title: Niko_Chat1_AboutYou
+---
+Niko: What's ur deal, {$profile_name}
+
+Tell him something. #prompt
+-> I just moved here.
+    Niko: Oh ur NEW new
+-> Actually, I work at {$profile_job} <<if $profile_job != "">>
+    Niko: Ok cool
+    Niko: Do they give u free stuff. That's my only question
+-> I'm a night owl too.
+    Niko: Finally. Someone awake when I am
+-> I'm more of a listener.
+    Niko: Perfect. I'm more of a talker
+    Niko: This is gonna work out great
 ===
