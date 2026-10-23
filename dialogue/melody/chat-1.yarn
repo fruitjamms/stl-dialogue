@@ -11,15 +11,15 @@ Say something back to her! #prompt
 -> That was a pretty good opener, actually
     Melody: you're just saying that!!
     Melody: ...but thank u ^\/\/\/^
--> Hi Melody!
+-> Hi Melody! #sticker:happy
     Melody: hiii!!
     Melody: ^_^
 -> Don't worry, I'm worse
     Melody: impossible.
     Melody: but thank u for making me feel better hehe
--> hiii~ ^_^
+-> hiii~ ^_^ #sticker:happy
     Melody: ^_^
--> So what's your second line?
+-> So what's your second line? #sticker:heh
     Melody: i didn't plan that far!!!
 
 Melody: wait one sec
@@ -33,7 +33,7 @@ She made tea for this. #prompt
 -> I should've made some too.
     Melody: go!! i'll wait
     Melody: ...i'm not going anywhere hehe
--> I'm honored.
+-> I'm honored. #sticker:heh
     Melody: you should be!! i don't make tea for just anyone
     Melody: (i make tea for everyone. but still)
 -> Tea? At this hour?
@@ -74,7 +74,7 @@ Well? How was it? #prompt
             Melody: i'm glad it's fine now ^^
         -> Tell me about yours instead.
             Melody: mine was just loud haha. nothing exciting
-    -> Boring. Then you texted.
+    -> Boring. Then you texted. #sticker:heh
         Melody: mmmm
         Melody: okayyy flirtypants >.>
     -> Honestly? I already forgot.
@@ -124,7 +124,7 @@ Well? How was it? #prompt
             Melody: a hobby i deeply respect
         Melody: that's okay, i play enough for both of us haha
         <<set $melody_knows_player_games to false>>
-    -> I love gaming!
+    -> I love gaming! #sticker:nerd
         Melody: yay!
         Melody: okay we're gonna get along
         <<set $melody_knows_player_games to true>>
@@ -173,9 +173,9 @@ Melody: i've been playing a lot of blooblets recently!!
 Melody: it's a card game with little creatures. have you played?
 
 Blooblets? What a stupid name… #prompt
--> I'd beat you!
+-> I'd beat you! #sticker:heh
     Melody: oh really?
--> Never, but I learn fast.
+-> Never, but I learn fast. #sticker:nerd
     Melody: omgomg i can teach u!!
 -> Isn't that the kids game?
     Melody: hey!! it's for everyone.
@@ -209,7 +209,7 @@ Melody: would you want to meet there sometime? >.<
 Melody: i'll bring my blooblets deck & we can play!
 
 She's waiting… #prompt
--> Yes. I'd like that.
+-> Yes. I'd like that. #sticker:shy
     Melody: okay, great!! i'm a bit nervous haha
     Melody: can't wait to meet you!
     <<set $melody_chat1_said_yes to true>>
@@ -223,10 +223,10 @@ She's waiting… #prompt
     Melody: ...okay maybe one round
     Melody: it's a date!!
     <<set $melody_chat1_said_yes to true>>
--> Is this a date?
+-> Is this a date? #sticker:shy
     Melody: ...maybe??
     Melody: is that okay or are we going too fast >.<
-    -> It's more than okay.
+    -> It's more than okay. #sticker:happy
         Melody: okay!! good!! great
         Melody: i'm gonna be thinking about this all week
         <<set $melody_chat1_said_yes to true>>
@@ -240,15 +240,15 @@ Melody: but
 Melody: this was really nice, {$profile_name}. talk soon? ^_^
 
 Say bye. #prompt
--> Talk soon, Melody.
+-> Talk soon, Melody. #sticker:happy
     Melody: ty for hanging out!! see u next time ^_^
 -> Enjoy your tea.
     Melody: it's cold now lol
 -> Goodnight!
     Melody: night night {$profile_name} ^^
--> Bye bye ^_^
+-> Bye bye ^_^ #sticker:happy
     Melody: omg u used one!! byeee ^_^
--> Don't chicken out. <<if $melody_chat1_said_yes>>
+-> Don't chicken out. <<if $melody_chat1_said_yes>> #sticker:heh
     Melody: i won't, {$profile_name}!!
     Melody: probably
 ===
@@ -366,12 +366,12 @@ Wow, she flirted with you. #prompt
 -> Bold move.
     Melody: i'm suuuper bold.
     Melody: (im NOT!!!)
--> You're cute too.
+-> You're cute too. #sticker:shy
     Melody: ><
     Melody: ok going afk for a sec
     <<wait 3>>
     Melody: ok i'm back
--> Wait, I'm cute?
+-> Wait, I'm cute? #sticker:shy
     Melody: u know what u did with those profile pics
 
 Melody: also this way when we meet, i'll already know ur voice
@@ -419,7 +419,7 @@ What's something she wouldn't know? #prompt
         Melody: ahhhh the late nite 3am thoughts T_T
     -> My phone, honestly.
         Melody: same T_T i gotta get off my phone before bed
-    -> You, right now.
+    -> You, right now. #sticker:heh
         Melody: oh WOW. ok
         Melody: 0_0
         Melody: i'm going to bed now. (i'm not)
@@ -444,7 +444,7 @@ What's something she wouldn't know? #prompt
 -> I'm really good at parallel parking.
     Melody: chat that's actually a huge flex
     Melody: i'm putting that on ur profile in my head
--> I'm actually kind of nervous right now.
+-> I'm actually kind of nervous right now. #sticker:shy
     Melody: oh!!
     Melody: ...okay that makes me feel a lot better actually
     Melody: ur doing really good, {$profile_name}. for the record ^^
@@ -457,7 +457,7 @@ Melody: i've had soft seams' first album on repeat lately
 Melody: i love and miss them sm!!! theyre my fav artist
 
 Soft seams? #prompt
--> I love that album!
+-> I love that album! #sticker:happy
     Melody: WAIT. no way
     Melody: ok fav song? actually no don't tell me. tell me in person
     // TODO QUEST: find out who is softseams
@@ -475,7 +475,7 @@ What's your song right now? #prompt
 // TODO: maybe add something that ereferences the album they made in thier profile
 -> Whatever's on the radio.
     Melody: that's so real actually
--> It's embarrassing.
+-> It's embarrassing. #sticker:shy
     Melody: now u HAVE to tell me
     Melody: i won't judge :3
     // TODO: do we want to make them actually say the song lol
