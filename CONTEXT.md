@@ -164,6 +164,24 @@ Allen: So this is officially a date?
     <<set $allen_trust to $allen_trust + 1>>
 ```
 
+## Chat images
+
+In chats, a line tagged `#image:<character>/<name>` sends a picture instead of a text bubble. The text says what the picture shows. Players never see it, but it's what the game uses if the art is missing, and it tells artists what to draw. Anything the character says about the picture goes on its own line.
+
+```yarn
+Niko: Exhibit A
+Niko: a blurry pic of her cat mid-sneeze #image:niko/cat_sneeze
+Niko: That's my manager
+```
+
+Replies work the same way, so the player can send one:
+
+```yarn
+-> Send the selfie. #image:player/selfie
+```
+
+Names are lowercase with underscores, filed under the character who sends the picture. Each one needs a matching PNG in the game repo (see "Chat images" in its `DESIGN.md`). Until that exists, the chat shows the text as a placeholder.
+
 ## Scene shape
 
 Major chats and dates should usually contain:
