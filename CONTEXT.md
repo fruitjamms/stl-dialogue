@@ -166,12 +166,12 @@ Allen: So this is officially a date?
 
 ## Chat images
 
-In chats, a line tagged `#image:<character>/<name>` sends a picture instead of a text bubble. The text says what the picture shows. Players never see it, but it's what the game uses if the art is missing, and it tells artists what to draw. Anything the character says about the picture goes on its own line.
+In chats, a line tagged `#image:<character>/<name>` sends a picture with the line's text as its caption, both in one bubble. Write the caption the way the character would text it.
 
 ```yarn
 Niko: Exhibit A
-Niko: a blurry pic of her cat mid-sneeze #image:niko/cat_sneeze
-Niko: That's my manager
+Niko: my manager mid-sneeze #image:niko/cat_sneeze
+Niko: Don't tell him I sent this
 ```
 
 Replies work the same way, so the player can send one:
@@ -180,7 +180,7 @@ Replies work the same way, so the player can send one:
 -> Send the selfie. #image:player/selfie
 ```
 
-Names are lowercase with underscores, filed under the character who sends the picture. Each one needs a matching PNG in the game repo (see "Chat images" in its `DESIGN.md`). Until that exists, the chat shows the text as a placeholder.
+Names are lowercase with underscores, filed under the character who sends the picture. Each one needs a matching PNG in the game repo (see "Chat images" in its `DESIGN.md`). Until that exists, the chat sends just the caption.
 
 ## Scene shape
 

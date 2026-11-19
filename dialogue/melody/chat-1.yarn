@@ -5,6 +5,7 @@ title: Melody_Chat1
 <<declare $melody_chat1_said_yes = false>>
 
 Melody: hey {$profile_name}!!
+Melody: a doodle of me waving #image:melody/test
 Melody: sorry, i'm really bad at openers!! haha
 
 Say something back to her! #prompt
