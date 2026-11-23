@@ -266,10 +266,13 @@ What are you weirdly good at? #prompt
     Allen: i can't sleep right
 -> Finding the best seat on the bus.
     Allen: ah
-    Allen: doesn't that depend on which way the bus is going
-    Allen: i like the side next to the water
+    Allen: but doesn't that depend on the direction the bus is going?
+    Allen: i like sitting on the right side when i go from my apartment to work in the morning
+    Allen: but i like sitting on the left side on the way back
     <<wait 2>>
-    Allen: ...sorry
+    Allen: i like sitting on the side next to the water
+    <<wait 2>>
+    Allen: ...sorry for that
 -> Picking the ripest fruit.
     Allen: ..
     Allen: dont say that to a grocery guy unless u mean it
