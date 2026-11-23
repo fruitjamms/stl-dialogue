@@ -1,5 +1,135 @@
 title: Iris_Chat2
 ---
-// TODO: Replace this placeholder with dialogue.
-<<stop>>
+<<declare $iris_chat2_said_yes = false>>
+<<declare $iris_chat2_offer_closed = false>>
+<<set $iris_chat2_said_yes to false>>
+<<set $iris_chat2_offer_closed to false>>
+
+<<if $iris_grapevine_bluff == "bar">>
+    Iris: still can't picture you at my bar
+    -> I might've exaggerated how often I'm there.
+        Iris: down to how often, exactly
+        -> Never.
+            Iris: there we go. face like yours i would've remembered
+        -> Once. It was dark.
+            Iris: that i believe. half the bulbs are out
+    -> Maybe I'm just that forgettable.
+        Iris: i texted again didn't i
+<<elseif $iris_grapevine_bluff == "confessed">>
+    Iris: hey. i never did ask how long you've actually lived here
+    -> Yeah. Still getting my bearings.
+        Iris: could've led with that. i'm nicer to new people
+    -> Been here long enough that I should know better.
+        Iris: i'll give you that
+<<elseif $iris_thread == "sweater">>
+    Iris: wore the sweater again. tucked the loose end up my sleeve and pretended i fixed it
+    -> How long did that last?
+        Iris: until i put my coat on
+    -> Hey, if it works.
+        Iris: exactly. this is the level of support i'm looking for
+<<elseif $iris_thread == "studio">>
+    Iris: skipped out of studio early. you around?
+    -> Got bored?
+        Iris: finished what i came to do. also yes
+    -> You make anything good?
+        Iris: pair of hoops. wore them out so i'd stop fiddling with them
+<<elseif $iris_thread == "cinema">>
+    Iris: passed the cinema and thought of you. anything worth seeing this week?
+    -> Depends. Are we sitting together?
+        Iris: asked you for a film and you're already assigning seats
+    -> Couldn't tell you. What are you in the mood for?
+        Iris: something short. i always want to leave about twenty minutes before the end
+<<elseif $iris_thread == "pick" || $iris_thread == "music">>
+    Iris: hey. got a music question for you
+    Iris: how long do you give a song before you skip it?
+    -> Until I hear the voice.
+        Iris: same. i can forgive a lot of things but i do have to listen to this person breathe
+    -> I let it finish.
+        Iris: the whole thing? god. couldn't share the aux with you
+    -> Depends who put it on.
+        Iris: honest. i'd give you longer than i'd give my shuffle
+<<elseif $iris_thread == "limes">>
+    Iris: cut the limes early today. thought i'd save you the trouble of asking
+    -> And yet here you are.
+        Iris: yeah yeah
+    -> Better things to do tonight?
+        Iris: currently? no. don't look too pleased
+<<else>>
+    Iris: hey {$profile_name}. what are you up to?
+    -> Got a few minutes. You?
+        Iris: same. thought i'd say hi
+    -> Was hoping you'd text.
+        Iris: you know it works in both directions
+<<endif>>
+
+-> What's your Saturday looking like?
+    Iris: work later. before that i usually go look at records
+    -> You always go to the same place?
+        Iris: yeah. i know where everything is. i can get bored and leave in ten minutes if i want
+    -> Are you any good at making plans?
+        Iris: for saturday? sure. it's people asking about next year i have trouble with
+-> How'd you end up bartending anyway?
+    Iris: needed evenings. had classes during the day
+    Iris: kept meaning to find something else but i like the hour after close. get to hear a whole song without somebody asking me what's in the gin and tonic
+    -> Gin? Tonic?
+        Iris: look at you. practically trained
+    -> What do you put on when they've all gone?
+        Iris: usually whatever i bought that week. nicer to hear it on the big speakers
+-> Are you easier to talk to in person?
+    Iris: easier when you can see my face. apparently i sound annoyed over text
+    -> Are you annoyed?
+        Iris: no. see what i mean
+    -> I figured you just liked giving me a hard time.
+        Iris: oh that part comes across fine then
+    -> A little annoyed looks good on you.
+        Iris: you're flirting with a picture. same face i had yesterday
+        -> Worked yesterday.
+            Iris: you're getting a lot of mileage out of one match
+        -> Okay, that one sounded better in my head.
+            Iris: should've left it there
+
+Iris: there's a record shop by the old cinema. found something in the dollar bin last week i'd been hunting for a year
+Iris: a dollar. i almost cried
+Iris: i'm going back saturday before work. you could come, if you want
+-> Is this a date?
+    Iris: yeah. do you want to go?
+    -> Yeah.
+        <<set $iris_chat2_said_yes to true>>
+        Iris: okay. meet you by the old cinema
+    -> Nah. I just wanted to hear you call it a date.
+        Iris: could've just taken the compliment
+        <<set $iris_chat2_offer_closed to true>>
+    -> Can I get back to you?
+        Iris: sure. i'll be there anyway
+-> Only if we pick something for each other.
+    <<set $iris_chat2_said_yes to true>>
+    Iris: deal. one dollar. don't go trying to impress me with two
+    Iris: meet you by the old cinema
+-> Sounds good. Where?
+    <<set $iris_chat2_said_yes to true>>
+    Iris: by the old cinema. i'll show you which door. looks like it's closed even when it's open
+-> Depends. Make me a better offer.
+    Iris: you're welcome to ask me somewhere yourself
+    -> Coffee after? My treat.
+        <<set $iris_chat2_said_yes to true>>
+        Iris: records then coffee. look at you making plans
+    -> I kinda liked you doing the asking.
+        Iris: yeah i noticed. once was plenty
+        <<set $iris_chat2_offer_closed to true>>
+-> I'm not sure yet.
+    Iris: that's fine. let me know
+-> I'll pass, but thanks for asking.
+    Iris: fair enough
+
+<<if $iris_chat2_offer_closed>>
+    Iris: anyway. night
+<<else>>
+    Iris: anyway. it's late. night {$profile_name}
+<<endif>>
+
+-> Goodnight, Iris.
+-> Sleep well.
+-> That came out mean. Sorry. <<if $iris_chat2_offer_closed>>
+    Iris: yeah. thanks for saying that
+-> See you Saturday. <<if $iris_chat2_said_yes>>
 ===
