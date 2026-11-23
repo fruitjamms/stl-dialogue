@@ -1,204 +1,211 @@
 title: Iris_Chat1
 ---
-<<declare $iris_chat1_surprise_drink = "">>
-<<declare $iris_knows_player_doesnt_drink = false>>
-<<declare $iris_knows_player_likes_records = false>>
-<<declare $iris_chat1_said_yes = false>>
+<<declare $iris_follow_up = false>>
+<<declare $iris_thread = "">>
+<<declare $iris_heard_jisd = false>>
+<<set $iris_heard_jisd to false>>
+<<declare $iris_grapevine_bluff = "">>
+<<set $iris_follow_up to true>>
+<<set $iris_thread to "">>
+<<set $iris_grapevine_bluff to "">>
 
-Iris: hey. sorry, it's late
-Iris: it’s raining so nobody’s out. i’m bored and your profile came up
-Iris: you're new here, right? i'd remember you
+Iris: hey {$profile_name}
+Iris: you work nights too or are you just up?
 
-Say hi back. #prompt
--> Yeah, I just moved here.
-    Iris: thought so
-    Iris: welcome. it's quiet here, but it grows on you
--> Is it that obvious?
-    Iris: it's not the biggest town
-    Iris: i know most of the faces
--> No, I've been here a while.
-    // TODO: would be cool if u could just lie sometimes LMFAOOO and then it haunts u later
-    Iris: huh. then i'm worse at faces than i thought
-    Iris: i see too many of them
+-> Just up. Where do you work?
+    Iris: the grapevine. i bartend
+-> Can't sleep. What's your excuse?
+    Iris: closing. i don't usually get out till two
+    Iris: i'm at the grapevine
+-> I was about to put my phone down and then you messaged.
+    Iris: so you were just gonna leave me sitting in your matches?
+    -> I was figuring out what to say.
+        Iris: take your time. i'm here till two
+    -> You got there first.
+        Iris: yeah. you're welcome
+    Iris: i'm closing at the grapevine
 
-Iris: one sec
-<<wait 5>>
-Iris: back. i'm at work. i bartend at the grapevine
-Iris: a guy just snapped his fingers at me to get my attention
-Iris: he's getting his drink last. i'm very professional
+Iris: by the old cinema. been in?
 
-What do you say? #prompt
--> What's the Grapevine like?
+-> No. What's it like?
     Iris: small and dark and a little sticky. i love it
-    Iris: it's by the old cinema
-    // TODO: adjust when we draw jamtopolistopia city map
-    Iris: there's a piano my friend plays sometimes
--> Do you know everyone's order?
-    Iris: the regulars, yeah
-    Iris: if you come in twice i start making yours before you sit down
-    Iris: you'd be surprised how much that means to people
-    Iris: some of them don't have much else going on
--> Do you like it?
-    Iris: most nights
-    Iris: it pays rent. barely
-    Iris: you meet a lot of weird people. some of them are even interesting in a good way
-    Iris: the hours are bad but i have class in the mornings, so it kind of works
+    -> Music any good?
+        Iris: there's a piano my friend plays sometimes. otherwise it's usually my phone
+    -> You go there on your days off?
+        Iris: sometimes. drinks are cheap when you know who's pouring
+-> Yeah, a few times.
+    Iris: really? thought i'd remember you. where do you sit?
+    -> Usually at the bar.
+        <<set $iris_grapevine_bluff to "bar">>
+        Iris: huh. next time say hi then
+    -> By the stage.
+        <<set $iris_grapevine_bluff to "stage">>
+        Iris: we don't have a stage
+        -> Okay, never been. I wanted it to sound like I go places.
+            <<set $iris_grapevine_bluff to "confessed">>
+            Iris: you could've just said no. i was gonna tell you about the place
+        -> Must've been somewhere else.
+            Iris: must've
+    -> Actually no. I walk past it a lot.
+        <<set $iris_grapevine_bluff to "confessed">>
+        Iris: big difference. walking past is free
+-> Why? Have you been looking for me?
+    Iris: looking at your picture, yeah. trying to work out if i've served you
+    -> And?
+        Iris: i'm still looking
+    -> Would you remember me?
+        Iris: if you come in twice i start making yours before you sit down
+    -> I'd remember.
+        Iris: you'd be surprised how many people tell me that twice
 
 <<if has_interest("vinyl")>>
-    Iris: hmm
-    Iris: you put vinyl on your profile
-    Iris: be honest. do you actually own a record player, or do you just think they look cool
-    <<detour Iris_Chat1_Records>>
-<<elseif has_interest("sketching")>>
-    Iris: hmm
-    Iris: you put sketching on your profile
-    Iris: what do you like to draw?
-    <<detour Iris_Chat1_Sketching>>
+    Iris: saw vinyl on your profile. what do you actually put on when somebody comes over?
+    -> Whatever was already on. Picking something feels too obvious.
+        <<set $iris_thread to "music">>
+        Iris: see i'd notice if you got up to change it
+        -> Maybe I'd want you to notice.
+            Iris: then i'd make you tell me what was wrong with the first one
+        -> This is why I leave it alone.
+            Iris: yeah. you've thought about this
+    -> I let them pick. I like seeing what they reach for.
+        <<set $iris_thread to "pick">>
+        Iris: i'd be there all night. i'm terrible at picking when somebody's watching
+    -> Honestly I mostly like the covers.
+        Iris: yeah some of mine could stand to stay in the sleeve
+<<elseif has_interest("thrifting") || has_interest("fashion") || has_interest("knitting")>>
+    <<if has_interest("knitting")>>
+        Iris: saw knitting on your profile. can i cut a loose thread off a sweater or will it get worse?
+    <<elseif has_interest("thrifting")>>
+        Iris: you thrift. do you actually fix the stuff you buy, or just tell yourself you will?
+    <<else>>
+        Iris: saw fashion on your profile. do you ever buy something that's already kind of falling apart?
+    <<endif>>
+    -> Depends. What did you buy?
+        <<set $iris_thread to "sweater">>
+        Iris: black knit sweater. there's a loose bit at the cuff i can't leave alone
+        -> Stop pulling on it, Iris.
+            Iris: wasn't pulling on it until you said that
+        -> How much sleeve have you got left?
+            Iris: plenty. ask me again after my shift
+    -> Send me a picture of the damage.
+        <<set $iris_thread to "sweater">>
+        Iris: it's the cuff of this knit sweater. hold on. every picture i take of it looks like a black square
+    -> I'd leave it alone.
+        Iris: sensible. unfortunately i already paid
+<<elseif has_interest("sketching") || has_interest("photography") || has_interest("pottery")>>
+    <<if has_interest("sketching")>>
+        Iris: do you ever let people see your sketchbook?
+    <<elseif has_interest("photography")>>
+        Iris: you take photos, right? can i see one?
+    <<else>>
+        Iris: you do pottery? can i see something you made?
+    <<endif>>
+    -> God no. I want people to think I'm good.
+        <<set $iris_thread to "studio">>
+        Iris: same. at jisd i used to clear my table every time somebody came over
+        Iris: looked like i never did any work
+        <<detour Iris_Chat1_JISD>>
+    -> Yeah. I'll even show you the messy stuff.
+        <<set $iris_thread to "studio">>
+        Iris: you'd love my kitchen. there's half a necklace on the table and the other half's anybody's guess
+    -> Maybe when I have something I like.
+        Iris: fair. i've taken things apart before anyone's had a chance to see them
+<<elseif has_interest("cinema")>>
+    Iris: you put cinema. do you actually go to the one by the bar?
+    -> By myself, usually.
+        <<set $iris_thread to "cinema">>
+        Iris: same. no one leaning over asking what they missed
+        -> Exactly. We can talk after.
+            Iris: right. let me watch it before we decide it was bad
+        -> I wouldn't mind if it was with you.
+            Iris: you can sit next to me. if you ask what you missed i'm making it up
+    -> Yeah. Pick something good and I'll see it.
+        <<set $iris_thread to "cinema">>
+        Iris: how about you pick. i spend half my shift answering "what's good here"
+    -> Haven't been yet.
+        Iris: go on a weekday. cheaper
+<<else>>
+    Iris: what've you been up to tonight?
+    -> Unpacking. Found my speakers before I found my sheets.
+        <<set $iris_thread to "music">>
+        Iris: yeah i'd have opened that box first too
+    -> Listening to music. How much say do you get in what plays there?
+        <<set $iris_thread to "pick">>
+        Iris: if i'm closing alone? all of it. sometimes that's the best part of the shift
+        -> So the last song's for you.
+            Iris: yeah. takes me about three songs to pick it though
+        -> I want that job.
+            Iris: sure. mop's yours too
+    -> Nothing much. What do you do when you get out?
+        Iris: straight home. i've got an early class at jisd
+        Iris: already slept through it once
+        <<detour Iris_Chat1_JISD>>
 <<endif>>
 
-Iris: now three girls want me to "surprise them"
-Iris: which means none of them know what they want and they'll send it back if i guess wrong
-Iris: you pick. soju or gin. i've made enough decisions tonight
-
-Pick one. #prompt
--> Soju.
-    Iris: yogurt soju, then
-    Iris: everyone calls it a kid drink until they're on their third
-    <<set $iris_chat1_surprise_drink to "soju">>
--> Gin.
-    Iris: gin it is. something with cucumber
-    Iris: looks expensive. isn't
-    <<set $iris_chat1_surprise_drink to "gin">>
--> Whatever's strongest.
-    Iris: haha
-    Iris: make it strong enough and they stop being picky
-    <<set $iris_chat1_surprise_drink to "strong">>
-
-<<wait 6>>
-Iris: they liked it. nobody sent it back
-Iris: your turn. what do you drink
-Iris: hopefully something more interesting
-
-What would you order? #prompt
--> Surprise me.
-    Iris: dangerous thing to say to a bartender
-    <<detour Iris_Chat1_YourDrink>>
--> I don't really drink.
-    Iris: honestly, good. those are more fun to make
-    Iris: no alcohol to cover for you. it actually has to taste good
-    <<set $iris_knows_player_doesnt_drink to true>>
--> Something sweet.
-    Iris: peach soju with sugar on the rim
-    Iris: your secret's safe with me
-
-Ask her something. #prompt
--> What do you do when you're not working?
-    Iris: make stuff
--> What do you drink after a shift?
-    Iris: sparkling water. i can't even look at alcohol by the end of the night
-    Iris: then i make stuff until i fall asleep
--> Do you ever drink at work?
-    Iris: never. i've seen what it does to people
-    Iris: when i'm not here i make stuff
-
-Iris: i'm an art student at jisd. mostly jewelry
-Iris: rings, necklaces, charms on things that absolutely do not need charms
-Iris: when i get bored of something i made i take it apart and make something new out of it
+<<if $iris_heard_jisd>>
+    Iris: jewelry, by the way. that's what i study
+<<else>>
+    Iris: i study jewelry at jisd
+    <<detour Iris_Chat1_JISD>>
+<<endif>>
+Iris: i take pieces apart when i get bored of them
 Iris: half my rings used to be other rings
-
-She takes them apart. #prompt
--> Can I see what you're making now?
-    Iris: maybe
-    Iris: if you're still around when it's done
 -> Don't you miss the old ones?
-    Iris: no. the new one could still be perfect
-    Iris: the old one already isn't
+    Iris: sometimes. probably should've taken pictures
 -> Is that what you do with people too?
     Iris: only the boring ones
 
 <<wait 2>>
-Iris: there's a record store near my place
-Iris: everyone digs through the new stuff up front. the dollar bin in the back is where the good stuff ends up
-Iris: found something in there last week i'd been hunting for a year. a dollar. i almost cried
-<<if $iris_knows_player_likes_records>>
-    Iris: and you can prove you actually know your stuff
+Iris: back. sorry, had to close a tab
+
+-> You're fine. How long are you stuck there?
+    Iris: half an hour if i get on with it
+    -> I'll let you work. Hope the last half hour goes quick.
+        Iris: thanks. it's usually the bit that drags
+    -> Be honest. Am I holding you up?
+        Iris: i know how to put my phone down
+        Iris: haven't yet, have i
+        <<if $iris_thread == "">>
+            <<set $iris_thread to "phone">>
+        <<endif>>
+-> Do you ever wear the stuff you make?
+    Iris: most of it. i made a ring too big for my thumb once. it's a keychain now
+    <<if $iris_thread == "">>
+        <<set $iris_thread to "studio">>
+    <<endif>>
+-> Do you usually text people from behind the bar?
+    Iris: usually get as far as hey and go back to cutting limes
+    -> How are the limes looking?
+        Iris: still whole
+        <<if $iris_thread == "">>
+            <<set $iris_thread to "limes">>
+        <<endif>>
+    -> So I get special treatment?
+        Iris: you get a reply. slow down
+-> Could come keep you company.
+    Iris: please don't. the place is empty. my manager would make me serve you
+    -> Fair. Off the clock's better anyway.
+        Iris: considerably
+    -> I'd tip well.
+        Iris: i get paid to be nice to people who tip. i don't think that's what you're after
+        <<set $iris_thread to "">>
+        <<set $iris_follow_up to false>>
+
+Iris: okay. putting the phone down for real. night {$profile_name}
+<<if $iris_grapevine_bluff == "stage">>
+    <<set $iris_follow_up to false>>
 <<endif>>
-Iris: you could come, if you want
 
-She's waiting. #prompt
--> I'm in.
-    Iris: okay. good
-    Iris: i'll send you the address
-    <<set $iris_chat1_said_yes to true>>
--> Can I come to the bar instead?
-    Iris: nope. i wouldn't be able to focus on you
-    Iris: i'd just be yelling "what" at you over the music
-    Iris: records first
-    <<set $iris_chat1_said_yes to true>>
--> Are you going to judge my music taste?
-    Iris: yes. of course
-    Iris: come anyway
-    <<set $iris_chat1_said_yes to true>>
--> Maybe. I'll let you know.
-    Iris: sure, whatever
-    Iris: offer stands
-
-<<wait 2>>
-Iris: birthday party just walked in. twelve of them
-Iris: wish me luck
-
-Say bye. #prompt
--> Go, go.
-    Iris: i'm going
--> Make them something good.
-    Iris: i always do
--> Talk later?
-    Iris: maybe. i'm off at 2
-    Iris: we'll see how awake i am
--> See you there. <<if $iris_chat1_said_yes>>
-    Iris: don't be late
-    Iris: i'll start digging without you
+-> Night, Iris.
+-> Hope you get out on time.
+-> Go cut your limes. <<if $iris_thread == "limes">>
+-> Get some sleep when you can.
 ===
 
-title: Iris_Chat1_Records
+title: Iris_Chat1_JISD
 ---
-Be honest. #prompt
--> Of course I do!
-    Iris: good. most people who put that are lying
-    <<set $iris_knows_player_likes_records to true>>
--> They look cool.
-    Iris: they do
-    Iris: at least you're honest about it
--> I own like three hundred records.
-    Iris: okay. now i'm jealous
-    Iris: where do you even keep them?
-    <<set $iris_knows_player_likes_records to true>>
-===
-
-title: Iris_Chat1_Sketching
----
-What do you draw? #prompt
--> People.
-    Iris: that's brave. people are hard
-    Iris: hands especially
--> Whatever's in front of me.
-    Iris: that's a nonanswer
-    Iris: i'll get it out of you eventually
--> Nothing good.
-    Iris: that's what people who are good say
-===
-
-title: Iris_Chat1_YourDrink
----
-//TODO: more dinks
-<<if has_interest("coffee")>>
-    Iris: you like coffee, so an espresso martini
-    Iris: less sweet than everyone else makes them
-<<elseif $iris_knows_player_likes_records>>
-    Iris: records person. something you can drink slow while a whole side plays
-    Iris: hm. an old fashioned
-<<else>>
-    Iris: i can't tell from your profile
-    Iris: i'd have to meet you in person
-<<endif>>
+<<set $iris_heard_jisd to true>>
+-> What's JISD?
+    Iris: jam island school of design
+-> Oh, okay.
 ===
