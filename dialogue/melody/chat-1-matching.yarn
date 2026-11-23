@@ -1,8 +1,8 @@
-title: Melody_Chat1
+title: Melody_Chat1Matching
 ---
 <<declare $melody_knows_player_games = false>>
 <<declare $melody_chat1_genre = "">>
-<<declare $melody_chat1_said_yes = false>>
+<<declare $melody_promised_song = false>>
 
 Melody: hey {$profile_name}!!
 Melody: a doodle of me waving #image:melody/test
@@ -37,28 +37,27 @@ She made tea for this. #prompt
 -> I'm honored. #sticker:heh
     Melody: you should be!! i don't make tea for just anyone
     Melody: (i make tea for everyone. but still)
--> Tea? At this hour?
-    Melody: it's decaf!!
-    Melody: ...i think
+-> Afternoon tea? Fancy.
+    Melody: i'm very fancy
+    Melody: (i'm in pajamas)
 -> What makes it a tea convo?
     Melody: a good one. obviously ^^
 
-Melody: anyway!! how was your dayyy, {$profile_name}?
+Melody: anyway!! how's your day going, {$profile_name}?
 
-Well? How was it? #prompt
+Well? How is it? #prompt
 -> Quiet. I needed a quiet one
-    Melody: i'm jealous. i haven't had a quiet day in a while
-    Melody: i talked to sooo many people today
-    Melody: what did u do with ur quiet day?
-    What did you do with your quiet day? #prompt
+    Melody: i'm jealous. mine never stay quiet for long
+    Melody: what are u doing with ur quiet day?
+    What are you doing with your quiet day? #prompt
     -> Nothing. Absolutely nothing.
         Melody: the dream. honestly
-    -> Went on a long walk.
+    -> Going on a long walk.
         Melody: ooh that must be nice!!
-    -> Cleaned my whole place.
+    -> Cleaning my whole place.
         Melody: that's so nice!! ^_^
         Melody: my room is... not like that rn
-    -> Napped. Twice.
+    -> Napping. Probably twice.
         Melody: a double nap day. huge W
 -> Better now.
     Melody: okayyy that was smooth!! i'll allow it
@@ -74,7 +73,7 @@ Well? How was it? #prompt
             Melody: work stuff is the worst stuff
             Melody: i'm glad it's fine now ^^
         -> Tell me about yours instead.
-            Melody: mine was just loud haha. nothing exciting
+            Melody: mine's been slow haha. i just woke up kinda
     -> Boring. Then you texted. #sticker:heh
         Melody: mmmm
         Melody: okayyy flirtypants >.>
@@ -93,9 +92,9 @@ Well? How was it? #prompt
         Melody: rite of passage for moving into a new place ^_^
     -> I haven't opened any.
         Melody: LOL fair!!
--> How was yours?
-    Melody: mine was loud haha
-    Melody: a lot of talking and im soooo exhausted
+-> How's yours?
+    Melody: slow so far haha
+    Melody: i just woke up kinda
     <<wait 2>>
     Melody: this is nice though ^^
 
@@ -117,7 +116,6 @@ Well? How was it? #prompt
             Melody: ooh!! ur gonna have to give me recs
         -> Cook, mostly.
             Melody: wait that's so cool
-            Melody: i can make toast. and cereal if i'm feeling brave
         -> I go out. Shows, bars, that kind of thing.
             Melody: ooh. that sounds fun
             Melody: u'll have to tell me what it's like hehe
@@ -136,125 +134,43 @@ Well? How was it? #prompt
 <<endif>>
 
 <<if $melody_knows_player_games>>
-    <<detour Melody_Chat1_Genre>>
+    <<detour Melody_Chat1Matching_Genre>>
 <<endif>>
 
 Melody: i looooove games so much!!!
 Melody: they're kinda my comfort thing ^_^
 <<wait 4>>
 Quick! Pick a conversation topic. Don't let the convo die! #prompt
--> So Melody… What do you do for work?
-    <<detour Melody_Chat1_Work>>
 -> Why did you message me first?
-    <<detour Melody_Chat1_WhyMe>>
+    <<detour Melody_Chat1Matching_WhyMe>>
 -> What do you do for fun besides games?
-    <<detour Melody_Chat1_Drawing>>
+    <<detour Melody_Chat1Matching_Drawing>>
 -> What have you been listening to lately?
-    <<detour Melody_Chat1_Music>>
+    <<detour Melody_Chat1Matching_Music>>
 
 Melody: wait
 Melody: {$profile_name}!! idk anything about u yet!
-<<detour Melody_Chat1_AboutYou>>
-
-Melody: okay okay. ask me something else!!
-
-Keep it going. #prompt
--> So Melody… What do you do for work? <<if !visited("Melody_Chat1_Work")>>
-    <<detour Melody_Chat1_Work>>
--> Why did you message me first? <<if !visited("Melody_Chat1_WhyMe")>>
-    <<detour Melody_Chat1_WhyMe>>
--> What do you do for fun besides games? <<if !visited("Melody_Chat1_Drawing")>>
-    <<detour Melody_Chat1_Drawing>>
--> What have you been listening to lately? <<if !visited("Melody_Chat1_Music")>>
-    <<detour Melody_Chat1_Music>>
-
-<<wait 5>>
-Melody: anyway!!!
-Melody: i've been playing a lot of blooblets recently!!
-Melody: it's a card game with little creatures. have you played?
-
-Blooblets? What a stupid name… #prompt
--> I'd beat you! #sticker:heh
-    Melody: oh really?
--> Never, but I learn fast. #sticker:nerd
-    Melody: omgomg i can teach u!!
--> Isn't that the kids game?
-    Melody: hey!! it's for everyone.
-    Melody: the little guys have feelings {$profile_name}
--> Who named it that?
-    Melody: a genius. that's who
-
-Ask her something about it. #prompt
--> What's your favorite one?
-    Melody: melooze!
-    Melody: imagine me as a little sea slug blooblet! :D
--> Is there one that looks like me?
-    Melody: hmm... let me think
-    <<wait 2>>
-    Melody: there's one called tuffluff. that's all i'll say
-    Melody: hehe
--> How many cards do you have?
-    Melody: define "have"
-    Melody: like. in binders? or in total??
-    Melody: don't answer that actually
--> Why do you like it so much?
-    Melody: the art is so cute. and every card has a lil story on the back
-    Melody: it was also my fav show as a child!!!
-
-<<wait 5>>
-Melody: anywhoooo
-Melody: there's a nice bakery near me called bordeaux!
-Melody: it's small and it's never crowded AND the egg tarts are so good
-Melody: would you want to meet there sometime? >.<
-<<wait 4>>
-Melody: i'll bring my blooblets deck & we can play!
-
-She's waiting… #prompt
--> Yes. I'd like that. #sticker:shy
-    Melody: okay, great!! i'm a bit nervous haha
-    Melody: can't wait to meet you!
-    <<set $melody_chat1_said_yes to true>>
--> Can I think about it?
-    Melody: oh, of course. no pressure, haha
-    Melody: we can keep talking here for now. i like this too ^^
-    <<set $melody_chat1_said_yes to false>>
--> Only if you let me win.
-    Melody: absolutely not.
-    Melody: skill issue
-    Melody: ...okay maybe one round
-    Melody: it's a date!!
-    <<set $melody_chat1_said_yes to true>>
--> Is this a date? #sticker:shy
-    Melody: ...maybe??
-    Melody: is that okay or are we going too fast >.<
-    -> It's more than okay. #sticker:happy
-        Melody: okay!! good!! great
-        Melody: i'm gonna be thinking about this all week
-        <<set $melody_chat1_said_yes to true>>
-    -> Let's call it a hangout for now.
-        Melody: a hangout! okay! still counts ^^
-        <<set $melody_chat1_said_yes to true>>
+<<detour Melody_Chat1Matching_AboutYou>>
 
 <<wait 3>>
-Melody: i gtg now >.>
-Melody: but
-Melody: this was really nice, {$profile_name}. talk soon? ^_^
+Melody: oh no i totally lost track of time!!
+Melody: i have an event at 5 and i'm still in my pajamas >.>
+Melody: but this was really nice, {$profile_name}. talk tmrw? ^_^
 
 Say bye. #prompt
--> Talk soon, Melody. #sticker:happy
+-> Talk tomorrow, Melody. #sticker:happy
     Melody: ty for hanging out!! see u next time ^_^
+-> What event?
+    Melody: a lil meetup thing!!
+    Melody: i'll tell u about it sometime ^^
+    Melody: byeee
 -> Enjoy your tea.
     Melody: it's cold now lol
--> Goodnight!
-    Melody: night night {$profile_name} ^^
 -> Bye bye ^_^ #sticker:happy
     Melody: omg u used one!! byeee ^_^
--> Don't chicken out. <<if $melody_chat1_said_yes>> #sticker:heh
-    Melody: i won't, {$profile_name}!!
-    Melody: probably
 ===
 
-title: Melody_Chat1_Genre
+title: Melody_Chat1Matching_Genre
 ---
 Melody: so what's your fav genre of games?
 
@@ -268,7 +184,7 @@ Quick quick. Think about your favorite games. #prompt
     <<set $melody_chat1_genre to "horror">>
 -> Competitive stuff. I like winning
     <<set $melody_chat1_genre to "competitive">>
-    <<detour Melody_Chat1_Mic>>
+    <<detour Melody_Chat1Matching_Mic>>
 -> Hard games where you die a lot
     Melody: like elderberry ring?
     Melody: i got to the first boss and then just stopped playing
@@ -288,7 +204,7 @@ Quick quick. Think about your favorite games. #prompt
     <<set $melody_chat1_genre to "anything">>
 ===
 
-title: Melody_Chat1_Mic
+title: Melody_Chat1Matching_Mic
 ---
 Melody: oh no
 Melody: are you nice on the mic? or are you one of those people
@@ -303,7 +219,7 @@ Be honest. #prompt
     Melody: ur on timeout
 ===
 
-title: Melody_Chat1_Work
+title: Melody_Chat1Matching_Work
 ---
 Melody: hmmm
 Melody: what do YOU do for work, {$profile_name}?
@@ -347,7 +263,7 @@ Melody: but i'd tell you more in person!!
 Melody: i kinda want you to get to know me first
 ===
 
-title: Melody_Chat1_WhyMe
+title: Melody_Chat1Matching_WhyMe
 ---
 Melody: >.<
 Melody: honestly i really wasn't planning on it
@@ -379,7 +295,7 @@ Melody: also this way when we meet, i'll already know ur voice
 Melody: well. ur typing voice
 ===
 
-title: Melody_Chat1_Drawing
+title: Melody_Chat1Matching_Drawing
 ---
 Melody: ooh hmm..
 Melody: i draw a lil!! >_<
@@ -403,13 +319,13 @@ She draws people? #prompt
     Melody: everyone looks happier that way
 -> I can't draw at all.
     Melody: everyone can draw!! stick figures count
-    Melody: i'll teach u. after blooblets
+    Melody: i'll teach u
 
 <<wait 0.4>>
 -> hehe
 ===
 
-title: Melody_Chat1_AboutYou
+title: Melody_Chat1Matching_AboutYou
 ---
 Melody: tell me something about u that's not on ur profile
 
@@ -423,7 +339,7 @@ What's something she wouldn't know? #prompt
     -> You, right now. #sticker:heh
         Melody: oh WOW. ok
         Melody: 0_0
-        Melody: i'm going to bed now. (i'm not)
+        Melody: it's not even dark out yet!!
 -> I can't whistle.
     Melody: wait try rn
     -> I'm trying. Nothing's happening.
@@ -451,24 +367,29 @@ What's something she wouldn't know? #prompt
     Melody: ur doing really good, {$profile_name}. for the record ^^
 ===
 
-title: Melody_Chat1_Music
+title: Melody_Chat1Matching_Music
 ---
 Melody: ooh music!! okay
-Melody: i've had soft seams' first album on repeat lately
-Melody: i love and miss them sm!!! theyre my fav artist
+<<if $melody_sent_song>>
+    Melody: still soft seams. that whole album is on repeat
+    Melody: the song i sent u is my fav one on it ^^
+<<else>>
+    Melody: i've had soft seams' first album on repeat lately
+    Melody: i love and miss them sm!!! theyre my fav artist
 
-Soft seams? #prompt
--> I love that album! #sticker:happy
-    Melody: WAIT. no way
-    Melody: ok fav song? actually no don't tell me. tell me in person
-    // TODO QUEST: find out who is softseams
--> Never heard of them.
-    Melody: oh u HAVE to.
-    Melody: i'll send u my fav one later
-    // TODO: will she actually?
--> I mostly listen to podcasts.
-    Melody: ooh which ones? u gotta tell me irl
-    Melody: wait don't tell me if it's true crime. i'll get scared
+    Soft seams? #prompt
+    -> I love that album! #sticker:happy
+        Melody: WAIT. no way
+        Melody: ok fav song? actually no don't tell me. tell me in person
+        // TODO QUEST: find out who is softseams
+    -> Never heard of them.
+        Melody: oh u HAVE to.
+        Melody: i'll send u my fav one later
+        <<set $melody_promised_song to true>>
+    -> I mostly listen to podcasts.
+        Melody: ooh which ones? u gotta tell me irl
+        Melody: wait don't tell me if it's true crime. i'll get scared
+<<endif>>
 
 Melody: what about u? what have u been listening to lately?
 

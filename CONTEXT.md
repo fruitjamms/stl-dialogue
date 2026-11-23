@@ -182,6 +182,36 @@ Replies work the same way, so the player can send one:
 
 Names are lowercase with underscores, filed under the character who sends the picture. Each one needs a matching PNG in the game repo (see "Chat images" in its `DESIGN.md`). Until that exists, the chat sends just the caption.
 
+## Chat songs
+
+A line tagged `#song:<character>/<name>` sends a song the player can play, with the line's text as its caption. The cover is the chat image with the same name.
+
+```yarn
+Melody: here is my fav soft seams song!! it's hype girl! #song:melody/hype_girl
+```
+
+Each song needs an audio file in the game repo (see "Chat songs" in its `DESIGN.md`). Until that exists, the chat sends just the caption.
+
+## Date invites
+
+`<<invite <character> "<title>" <place> <time of day>>>` sends a date invite card from the character. The player picks a day from the reply tray: up to three free days in that time slot, starting tomorrow. The pick goes on their calendar and shows up in Feta Maps.
+
+```yarn
+<<if $allen_chat1_said_yes>>
+    <<invite allen "Frown" cinema night>>
+    <<if $invite_day != "">>
+        Allen: ok. {$invite_day} it is
+    <<else>>
+        Allen: ok. we'll find a night
+    <<endif>>
+<<endif>>
+```
+
+- The place is a Feta Maps place id, like `bordeaux` or `cinema`. They're listed in `TownPlaces.cs` in the game repo.
+- The time of day is `morning`, `afternoon`, `evening` or `night`.
+- `$invite_day` is the picked weekday in lowercase, like `thursday`. It's empty when the player has no free day.
+- An optional last argument renames "Date" on the calendar: `<<invite melody "Egg tarts & blooblets" bordeaux afternoon "Hangout (date?)">>` shows "Hangout (date?) w/ Melody".
+
 ## Scene shape
 
 Major chats and dates should usually contain:

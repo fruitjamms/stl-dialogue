@@ -1,0 +1,282 @@
+title: Allen_Chat1Matching
+---
+<<declare $allen_chat1_player_movie = "">>
+<<declare $allen_chat1_theater = false>>
+<<declare $allen_chat1_loves_horror = false>>
+<<declare $allen_chat1_promised_ending = false>>
+<<declare $allen_chat1_asked_rec = false>>
+
+Allen: hi {$profile_name_lower}
+<<wait 2>>
+Allen: saw ur new in town
+
+Say hi! #prompt
+-> Yep, just moved here!
+    Allen: welcome
+-> How could you tell?
+    Allen: jam city's not that large
+    Allen: so new faces stick out
+
+Allen: i grew up here & i've been here my whole life
+<<wait 2>>
+Allen: except for college
+<<wait 3>>
+Allen: so if u ever need help or have q's about jam city
+Allen: hmu
+
+Say hi back. #prompt
+-> Why'd you come back?
+    Allen: long story
+    Allen: i'll tell u later. maybe
+-> Okay, where's the best food?
+    Allen: the dumpling place on 5th
+    Allen: ask for the chili oil they keep in the back
+    Allen: it's homemade
+
+<<wait 6>>
+Allen: sorry just paused my movie
+Allen: my focus is u now
+
+He paused his movie for you. #prompt
+-> What movie?
+    Allen: "the burrow"
+    Allen: its my comfort/sad movie
+    Allen: this is my ninth watch
+-> Your bio is just computer specs.
+    Allen: someone said i should like
+    Allen: say something real and be a lil quirky in my bio
+    Allen: and thats the oldest thing i own
+
+<<wait 3>>
+<<if has_interest("cinema")>>
+    Allen: wait u put cinema on ur profile
+    Allen: :-) i take that very seriously
+<<endif>>
+<<wait 1>>
+Allen: ok important question
+Allen: what's the last movie that stuck with u
+
+What stuck with you? #prompt
+-> A horror movie. I couldn't sleep.
+    Allen: mm good
+    Allen: that means it worked
+    <<set $allen_chat1_player_movie to "horror">>
+-> A rom-com. Don't judge.
+    Allen: i would never
+    Allen: the good ones are secretly sad
+    Allen: i'm a crier
+    <<set $allen_chat1_player_movie to "romcom">>
+-> An animated movie.
+    Allen: ohhhh
+    Allen: animated films always get me
+    Allen: god i love what the human mind can think up and execute
+    <<set $allen_chat1_player_movie to "animated">>
+-> I don't really watch movies.
+    Allen: oh
+    Allen: okay okay
+    <<wait 2>>
+    Allen: thats kind of interesting
+    Allen: ur a blank slate :-)
+    <<set $allen_chat1_player_movie to "none">>
+
+Allen: next one. do u stay for the credits at the end of every movie
+
+Credits? #prompt
+-> Always. It's respectful.
+    Allen: mm
+    Allen: i bet u thank bus drivers too
+    Allen: (compliment)
+-> Never. I'm out the door.
+    Allen: so u leave parties without saying bye
+    Allen: haha sorry jk
+-> Only if there's a scene after.
+    Allen: smart. no wasted time
+
+<<wait 2>>
+Allen: hooow about
+Allen: would u rather watch a movie in a theater or on the couch?
+
+Theater or couch? #prompt
+-> Theater. Big screen.
+    Allen: correct
+    Allen: there you also get a full experience
+    Allen: sometimes theres a group of friends who laugh really loud at the randomest scenes
+    Allen: or there's a dude by himself clapping right before the end credits show up
+    <<set $allen_chat1_theater to true>>
+-> Couch. Blanket. Snacks.
+    Allen: ok fair
+-> Depends who I'm with. <<if $player_charm >= 5>> #approach:charm #sticker:heh
+    Allen: ..
+    Allen: noted
+    Allen: very noted
+
+Your turn to ask. #prompt
+-> What kind of movies do you like?
+    <<detour Allen_Chat1Matching_Movies>>
+-> How would you answer all that?
+    Allen: 1. this one rat movie. 2. credits every time. 3. theater usually. if tired, then couch.
+    -> What do you usually watch?
+    <<detour Allen_Chat1Matching_Movies>>
+
+<<detour Allen_Chat1Matching_AboutYou>>
+
+Allen: me?
+<<wait 3>>
+Allen: err
+Allen: idk i like computers and movies and thinking about problems
+Allen: so, yknow. did the whole deal
+Allen: went to a good uni, interned at a good company, loooved what i did.
+
+What do you ask? #prompt
+-> Good company?
+    Allen: well. prestigious?
+    Allen: like. i made a lot of money for being an intern
+    Allen: and i was solving a lot of hard problems
+-> Which uni?
+    Allen: nit
+    Allen: everyone there was terrifying. i loved it
+-> Loooved?
+    Allen: yea, past tense
+
+Allen: i worked at feta the summer before i graduated
+
+Feta? #prompt
+-> Feta?? Like, THE Feta?
+    Allen: yea
+    Allen: they prob made the computer ur using rn
+-> Fancy.
+    Allen: ya it was
+    Allen: they had a ball pit and a slide in the office and everything
+    Allen: even a treehouse to take meetings in
+-> Oh no.
+    Allen: haha
+-> What's feta
+    Allen: cheese
+
+Allen: aaand they offered me a job after
+
+Let me guess. #prompt
+-> And you took it?
+    Allen: nope
+-> You said no.
+    Allen: yea
+
+Allen: didnt like what they were doing
+Allen: just feels so off to me
+Allen: even now
+Allen: god
+
+<<wait 1.5>>
+-> So what happened?
+
+Allen: figured someone else would hire me
+<<wait 3>>
+Allen: nobody else hired me
+Allen: so i came back here and now i shelve peaches
+<<wait 2>>
+
+He told you a lot. #prompt
+-> That's their loss.
+    Allen: mm maybe
+-> Do you regret saying no?
+    Allen: on rent day. a little
+    Allen: lately it doesn't feel like it matters much either way
+-> What were they building?
+    Allen: something i disagreed with
+    Allen: sorry i signed an nda
+    Allen: lets just say im not sure it does what they say it does
+-> That took guts. <<if $player_nerve >= 5>> #approach:nerve
+    Allen: ..
+    Allen: thanks
+    Allen: :-)
+-> That sounds lonely. <<if $player_empathy >= 5>> #approach:empathy
+    Allen: ..
+    Allen: a little
+    Allen: this helps though
+    Allen: :-)
+
+<<wait 4>>
+Allen: mm its getting late
+Allen: i dont want to keep you up
+Allen: and i'd like to finish my movie before it gets reaaally late
+
+He has to go. #prompt
+
+-> Tell me how it ends tomorrow.
+    Allen: deal
+    Allen: even tho its my ninth time
+    <<set $allen_chat1_promised_ending to true>>
+
+<<wait 2>>
+Allen: i'll text u tomorrow, {$profile_name_lower}
+
+Say goodnight. #prompt
+-> I'd like that. Night, Allen.
+    Allen: ok good
+    Allen: night {$profile_name_lower}
+-> Sleep well.
+    Allen: you too, {$profile_name_lower}
+    Allen: :-)
+===
+
+title: Allen_Chat1Matching_Movies
+---
+Allen: weird ones
+Allen: stuff that makes u feel a little wrong after
+Allen: it kinda ranges from psych horror to uncomfy romcoms haha
+<<if $allen_chat1_player_movie == "romcom">>
+    Allen: so we overlap a little :-)
+<<elseif $allen_chat1_player_movie == "none">>
+    Allen: if u do end up wanting to watch movies w me
+    Allen: i'll start u easy
+<<endif>>
+
+Weird ones? #prompt
+-> What's your favorite?
+    Allen: the one i paused for u. obviously
+-> Uncomfy rom-coms?
+    Allen: there's one where a woman falls in love with a vending machine
+    Allen: it doesn't love her back. it just gives her chips
+    Allen: its beautiful
+-> Recommend me one.
+    Allen: i have one in mind
+    Allen: ill tell u tomorrow
+    <<set $allen_chat1_asked_rec to true>>
+-> I love horror. #sticker:happy
+    Allen: oh wow
+    Allen: careful. ill remember that
+    <<set $allen_chat1_loves_horror to true>>
+===
+
+title: Allen_Chat1Matching_AboutYou
+---
+Allen: ok ur turn
+Allen: what's something ur weirdly good at that nobody pays u for
+
+What are you weirdly good at? #prompt
+-> Remembering everyone's birthday.
+    Allen: thats a lot of cake to keep track of
+    Allen: i'd forget mine if my mom didn't call
+-> Falling asleep anywhere.
+    Allen: plz teach me
+    Allen: i can't sleep right
+-> Finding the best seat on the bus.
+    Allen: ah
+    Allen: but doesn't that depend on the direction the bus is going?
+    Allen: i like sitting on the right side when i go from my apartment to work in the morning
+    Allen: but i like sitting on the left side on the way back
+    <<wait 2>>
+    Allen: i like sitting on the side next to the water
+    <<wait 2>>
+    Allen: ...sorry for that
+-> Picking the ripest fruit.
+    Allen: ..
+    Allen: dont say that to a grocery guy unless u mean it
+    Allen: ill quiz u
+-> My actual job, honestly. And they pay me. <<if $profile_job != "">>
+    Allen: {$profile_job}. huh
+    Allen: one of the lucky ones. hold onto that
+
+<<wait 2>>
+-> What about you?
+===

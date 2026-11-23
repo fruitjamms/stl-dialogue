@@ -2,7 +2,11 @@ title: Shared_Profile
 ---
 // profile stuff the game fills in
 <<declare $profile_name = "">>
+<<declare $profile_name_lower = "">>
+<<declare $invite_day = "">>
 <<declare $profile_pronouns = "">>
 <<declare $profile_job = "">>
+<<declare $profile_album_title = "">>
+<<declare $profile_album_artist = "">>
 <<stop>>
 ===

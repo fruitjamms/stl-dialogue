@@ -1,0 +1,204 @@
+title: Allen_Chat1AskOut
+---
+<<declare $allen_chat1_movie = "">>
+<<declare $allen_chat1_said_yes = false>>
+
+Allen: hi
+Allen: im on break
+Allen: a kid just called me the grumpy grocery guy. to my face
+Allen: and i just walked away
+Allen: cant believe i, a grown man, am getting bullied by a kid
+
+The grumpy grocery guy? #prompt
+-> Are you?
+    Allen: nope.
+    Allen: i'm a neutral grocery guy
+-> What did you do to him?
+    Allen: literally nothing
+    Allen: just told him we're out of candy
+    Allen: and that i don't have the ability to make more
+-> Kids are brutal.
+    Allen: mm yea
+    Allen: he wasn't that wrong though.
+-> You texted! #sticker:happy
+    Allen: i said i would
+    Allen: ..
+    Allen: i've been holding this kid story for an hour
+    Allen: you're the first person i'm telling
+
+<<if $allen_chat1_promised_ending>>
+    Allen: also. i finished the burrow
+    Allen: the rats won. like always
+<<endif>>
+
+Allen: weird night anyway
+Allen: a lady bought thirty cans of chickpeas
+Allen: thats the second time this week. i didn't ask
+<<wait 2>>
+Allen: makes sense tho
+<<wait 1>>
+Allen: not sure when stock's gonna run out anyway
+
+Rough shift. #prompt
+-> Where's everything going?
+    Allen: eh
+    Allen: ppl buying it
+-> Thirty cans? What for?
+    Allen: dont know
+    Allen: maybe a hummus party?
+-> How's the store otherwise?
+    Allen: quiet
+    Allen: i like it though
+    Allen: gives me time to contemplate my life
+    Allen: haha sorry jk
+
+
+<<wait 2>>
+Allen: ok. i've got six minutes. ask me something
+
+Ask him something. #prompt
+-> What's your boba order?
+    Allen: i like hokkaido
+    Allen: 50% sweetness and no boba
+    Allen: since I work next to a boba store that's my go-to
+
+-> What are you doing after work?
+    Allen: going home and putting on another movie
+    Allen: i finished last night's after we talked
+
+<<wait 3>>
+Allen: hey. so
+Allen: i get off at ten later this week
+<<wait 1>>
+Allen: vine st cinema does a late show
+<<if $allen_chat1_asked_rec>>
+    Allen: and u asked for a rec yesterday
+<<endif>>
+Allen: they're playing two things
+Allen: "frown". the remake. a girl and her pet frog
+Allen: and "love in aisle nine". a man falls in love with a forklift
+<<wait 1>>
+Allen: one of them is good
+<<if $allen_chat1_player_movie == "horror">>
+    Allen: you said horror keeps you up. frown will
+<<elseif $allen_chat1_loves_horror>>
+    Allen: you said you love horror. so. i remembered
+<<elseif $allen_chat1_player_movie == "romcom">>
+    Allen: you said rom-coms. so. the forklift is calling
+<<elseif $allen_chat1_player_movie == "none">>
+    Allen: you said you don't really watch movies. so this would be your first one. no pressure
+<<elseif $allen_chat1_theater>>
+    Allen: and you said theater. so. you're on the record
+<<endif>>
+Allen: i want to see something while the theater's still open
+Allen: u pick
+
+Pick a movie. #prompt
+-> Frown.
+    Allen: good pick
+    Allen: it's technically about grief
+    Allen: although i guess everything can be about grief
+    <<set $allen_chat1_movie to "frown">>
+-> Frown. I've seen the original.
+    Allen: oh. then you know
+    Allen: honestly the ending was a bit overrated
+    Allen: but i respect it
+    Allen: i want to see if the new one hits different
+    <<set $allen_chat1_movie to "frown">>
+-> Love in Aisle Nine.
+    Allen: oh no
+    Allen: ok its terrible. i've seen it twice
+    Allen: i cried both times
+    <<set $allen_chat1_movie to "forklift">>
+-> What's Frown like?
+    <<if has_interest("cinema")>>
+        Allen: you put cinema on your profile and you haven't heard of frown?
+        Allen: its ok. i get it
+    <<endif>>
+    Allen: ok so picture this
+    Allen: it's quiet. kind of off-putting. i don't want to spoil anything
+    Allen: the sound design is amazing though
+    Allen: not jump scary. you'll see
+
+    So which one? #prompt
+    -> Okay, Frown.
+        Allen: good pick
+        <<set $allen_chat1_movie to "frown">>
+    -> The forklift one.
+        Allen: oh no
+        Allen: ok. bring tissues
+        <<set $allen_chat1_movie to "forklift">>
+-> You pick.
+    Allen: frown then
+    Allen: i want to see if the remake hits different
+    <<set $allen_chat1_movie to "frown">>
+
+<<wait 1>>
+Allen: so. u want to come?
+
+He's asking you out. #prompt
+-> I'm in.
+    Allen: cool.
+    Allen: ..
+    Allen: cool. ok.
+    Allen: ill send u an invite
+    <<set $allen_chat1_said_yes to true>>
+-> Only if I can grab your arm at the scary parts. <<if $allen_chat1_movie == "frown">> #sticker:shy
+    Allen: ..
+    Allen: that can be arranged
+    <<set $allen_chat1_said_yes to true>>
+-> Only if I can cry on your shoulder. <<if $allen_chat1_movie == "forklift">> #sticker:shy
+    Allen: ..
+    Allen: that can be arranged
+    Allen: i'll probably be crying too
+    <<set $allen_chat1_said_yes to true>>
+-> Is this a date? <<if $player_nerve >= 5>> #approach:nerve
+    Allen: ..
+    Allen: i was hoping you wouldn't make me say it
+    Allen: yes.
+    Allen: it's a date
+    <<set $allen_chat1_said_yes to true>>
+-> Can I think about it?
+    Allen: yeah. of course
+    Allen: the movie will wait. probably
+    <<set $allen_chat1_said_yes to false>>
+
+<<if $allen_chat1_said_yes>>
+    <<if $allen_chat1_movie == "forklift">>
+        <<invite allen "Love in Aisle Nine" cinema night>>
+    <<else>>
+        <<invite allen "Frown" cinema night>>
+    <<endif>>
+    <<if $invite_day != "">>
+        Allen: ok. {$invite_day} it is
+    <<else>>
+        Allen: ok. we'll find a night
+    <<endif>>
+    <<wait 2>>
+    Allen: huh
+    Allen: im looking forward to something
+    Allen: thats new
+<<endif>>
+
+<<wait 3>>
+Allen: anyway
+Allen: my break's over
+Allen: the avocados need me
+
+Say bye. #prompt
+-> Go save the soft ones.
+    Allen: on it.
+-> Bye, grumpy grocery guy. #sticker:heh
+    Allen: neutral grocery guy.
+    Allen: bye {$profile_name_lower}
+-> Don't dream about frogs. <<if $allen_chat1_said_yes && $allen_chat1_movie == "frown">> #sticker:heh
+    Allen: i'm at work. i'll dream about frogs later
+-> Don't dream about forklifts. <<if $allen_chat1_said_yes && $allen_chat1_movie == "forklift">> #sticker:heh
+    Allen: too late
+-> Bye, Allen.
+    Allen: bye.
+
+<<if $allen_chat1_said_yes>>
+    Allen: :-)
+<<endif>>
+===
