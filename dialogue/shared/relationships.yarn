@@ -1,0 +1,29 @@
+title: Shared_Relationships
+---
+// relationship state the game also changes, like leaving a chat on read
+<<declare $melody_affection = 0>>
+<<declare $melody_left_on_read = false>>
+<<declare $niko_affection = 0>>
+<<declare $niko_left_on_read = false>>
+<<declare $iris_affection = 0>>
+<<declare $iris_left_on_read = false>>
+<<declare $allen_affection = 0>>
+<<declare $allen_left_on_read = false>>
+<<declare $ben_affection = 0>>
+<<declare $ben_left_on_read = false>>
+<<declare $cher_affection = 0>>
+<<declare $cher_left_on_read = false>>
+<<declare $jet_affection = 0>>
+<<declare $jet_left_on_read = false>>
+<<declare $milli_affection = 0>>
+<<declare $milli_left_on_read = false>>
+<<declare $oliver_affection = 0>>
+<<declare $oliver_left_on_read = false>>
+<<declare $stella_affection = 0>>
+<<declare $stella_left_on_read = false>>
+<<declare $taso_affection = 0>>
+<<declare $taso_left_on_read = false>>
+<<declare $thea_affection = 0>>
+<<declare $thea_left_on_read = false>>
+<<stop>>
+===

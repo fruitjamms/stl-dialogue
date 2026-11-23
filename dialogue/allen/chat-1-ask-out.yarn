@@ -4,6 +4,10 @@ title: Allen_Chat1AskOut
 <<declare $allen_chat1_said_yes = false>>
 
 Allen: hi
+<<if $allen_left_on_read>>
+    Allen: u kinda disappeared yesterday
+    Allen: thats ok. i get it
+<<endif>>
 Allen: im on break
 Allen: a kid just called me the grumpy grocery guy. to my face
 Allen: and i just walked away

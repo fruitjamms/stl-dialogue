@@ -5,6 +5,9 @@ title: Melody_Chat1AskOut
 <<declare $melody_chat1_hangout = false>>
 
 Melody: goood morning {$profile_name}!!
+<<if $melody_left_on_read>>
+    Melody: sorry if i was too much yesterday >.<
+<<endif>>
 Melody: sry if this woke u up
 <<wait 3>>
 Melody: i am so dead rn T_T

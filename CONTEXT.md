@@ -212,6 +212,22 @@ Each song needs an audio file in the game repo (see "Chat songs" in its `DESIGN.
 - `$invite_day` is the picked weekday in lowercase, like `thursday`. It's empty when the player has no free day.
 - An optional last argument renames "Date" on the calendar: `<<invite melody "Egg tarts & blooblets" bordeaux afternoon "Hangout (date?)">>` shows "Hangout (date?) w/ Melody".
 
+## Left on read
+
+The player can pass time while a chat waits on their reply. After one slot, characters with an ignore cost lose a little affection, and a character with a `<Name>_Nudge` node double-texts its lines. After a full day, the chat closes: the `<Name>_LeftOnRead` node's lines play, they lose more affection, and `$<id>_left_on_read` turns true for the next chat to react to.
+
+```yarn
+title: Melody_Nudge
+---
+Melody: hellooo?? >.<
+Melody: did i talk too much
+===
+```
+
+- Both nodes are optional. Skip `_Nudge` for characters who wouldn't double-text.
+- They're read as plain lines: no choices, commands or `{$variables}`.
+- Affection lives in `$<id>_affection` (declared in `shared/relationships.yarn`). The costs are per character in the game's profiles.
+
 ## Scene shape
 
 Major chats and dates should usually contain:
