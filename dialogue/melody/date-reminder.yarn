@@ -1,0 +1,17 @@
+title: Melody_DateReminder
+---
+Melody: egg tarts tomorrow morning!! still on?? ^^
+<<wait 2>>
+Melody: i packed my blooblets deck already
+Melody: twice
+
+Still on? #prompt
+-> Still on! #sticker:happy
+    Melody: YAY ok
+    Melody: see u at bordeaux ^_^
+-> Wouldn't miss it.
+    Melody: W
+    Melody: see u at bordeaux!!
+-> Go easy on me.
+    Melody: no promises. gg in advance ^^
+===

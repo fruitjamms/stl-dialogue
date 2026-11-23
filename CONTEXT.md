@@ -45,14 +45,17 @@ title: Iris_Chat2
 chat: 2
 slot: night
 requires: iris_follow_up
+otherwise: Iris_Chat2Otherwise
 ---
 ```
 
 - `chat:` is the chat's place in that character's chats. Number them 1, 2, 3... with no gaps. The node name doesn't matter, so `Melody_Chat1AskOut` can be chat 2.
 - `slot:` is when it's planned: `morning`, `afternoon`, `evening` or `night`. Each chat waits for the next free day in its slot.
-- `requires:` is optional. The chat is planned only when every listed bool is true (`requires: iris_follow_up melody_said_yes`). It's checked when the chat before it ends, so set the bool in that chat.
+- `requires:` is optional. The chat is planned only when everything listed holds. That can be a bool that must be true, or a number check with `>=`, `<=`, `>`, `<`, `==` or `!=`: `requires: iris_follow_up allen_affection >= 3`. It's checked when the chat before it ends, so set the variables in that chat.
+- `otherwise:` is optional and goes with `requires:`. When the checks fail, that node plays in the chat's place and slot, and it's the last chat that character sends. Without one, the character goes quiet.
 - Supporting nodes like `Melody_Chat1Matching_Work` get no headers.
-- The game's `EveryMatchHasOrderedChats` test checks the numbering, slots and `requires:` bools.
+- The game's `EveryMatchHasOrderedChats` test checks the numbering and slots. It also checks that each `requires:` variable is declared with the right type, and that each `otherwise:` node exists.
+- To balance, open the debug menu's Feelings tab (F1). It shows every match's scores with buttons to change them. It checks the next chat's `requires:` live, and logs each change with the reply that caused it.
 
 ## Per-character nodes
 
@@ -63,7 +66,10 @@ Every system keys off the character's name prefix (`Melody_`), so all of these w
 | `<Name>_Nudge` | Double-text after one slot of being left waiting (optional) |
 | `<Name>_LeftOnRead` | Their last lines after a full day of silence (optional) |
 | `<Name>_Overnight` | Next day's reply tray after the player slept on a night chat (optional) |
-| `$<id>_affection`, `$<id>_left_on_read` | Declared in `shared/relationships.yarn` |
+| `<Name>_DateReminder` | Texts first in the slot before each date, like "still on for tonight?" (optional) |
+| `$<id>_affection`, `$<id>_trust`, `$<id>_attraction`, `$<id>_left_on_read` | Declared in `shared/relationships.yarn` |
+| `$<id>_slept_on` | True from a slept-on night chat until their next chat ends |
+| `$<id>_invite_day` | The weekday picked on their last `<<invite>>`, empty with none |
 | `$woke_late`, `<<wait_until slot>>` | Shared by everyone |
 
 ## Naming
@@ -224,13 +230,13 @@ Each song needs an audio file in the game repo (see "Chat songs" in its `DESIGN.
 
 ## Date invites
 
-`<<invite <character> "<title>" <place> <time of day>>>` sends a date invite card from the character. The player picks a day from the reply tray: up to three free days in that time slot, starting tomorrow. The pick goes on their calendar and shows up in Feta Maps.
+`<<invite <character> "<title>" <place> <time of day>>>` sends a date invite card from the character. The player picks a day from the reply tray: up to three free days in that time slot, starting tomorrow. The pick goes on their calendar and shows up in Feta Maps. A day that already has a date with someone else is still offered. Picking it pops up "You already have a date with Allen on Thursday night." and the player picks again.
 
 ```yarn
-<<if $allen_chat1_said_yes>>
+<<if $allen_chat2_said_yes>>
     <<invite allen "Frown" cinema night>>
-    <<if $invite_day != "">>
-        Allen: ok. {$invite_day} it is
+    <<if $allen_invite_day != "">>
+        Allen: ok. {$allen_invite_day} it is
     <<else>>
         Allen: ok. we'll find a night
     <<endif>>
@@ -239,8 +245,10 @@ Each song needs an audio file in the game repo (see "Chat songs" in its `DESIGN.
 
 - The place is a Feta Maps place id, like `bordeaux` or `cinema`. They're listed in `TownPlaces.cs` in the game repo.
 - The time of day is `morning`, `afternoon`, `evening` or `night`.
-- `$invite_day` is the picked weekday in lowercase, like `thursday`. It's empty when the player has no free day.
-- An optional last argument renames "Date" on the calendar: `<<invite melody "Egg tarts & blooblets" bordeaux afternoon "Hangout (date?)">>` shows "Hangout (date?) w/ Melody".
+- `$<id>_invite_day` (`$allen_invite_day`) is the picked weekday in lowercase, like `thursday`. It's empty when the player has no free day. Each character has their own, so two invites never mix up days.
+- A weekday after the time of day fixes the day: `<<invite iris "Dollar bin" jam_city_jams afternoon saturday>>` offers only the next Saturday afternoon. If it's taken, the only reply is "I'm busy Saturday afternoon."
+- An optional last argument renames "Date" on the calendar: `<<invite melody "Egg tarts & blooblets" bordeaux morning "Hangout (date?)">>` shows "Hangout (date?) w/ Melody". It goes after the weekday when there is one.
+- In the slot before the date, the character's `<Name>_DateReminder` node texts first, if they have one.
 
 ## Left on read
 

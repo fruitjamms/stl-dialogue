@@ -2,8 +2,15 @@ title: Allen_Chat1AskOut
 chat: 2
 slot: evening
 ---
-<<declare $allen_chat1_movie = "">>
-<<declare $allen_chat1_said_yes = false>>
+<<declare $allen_chat2_movie = "">>
+<<declare $allen_chat2_said_yes = false>>
+<<declare $allen_chat2_asked_frown = false>>
+<<declare $allen_chat2_asked_wokening = false>>
+<<declare $allen_chat2_said_wow = false>>
+<<set $allen_chat2_movie to "">>
+<<set $allen_chat2_asked_frown to false>>
+<<set $allen_chat2_asked_wokening to false>>
+<<set $allen_chat2_said_wow to false>>
 
 Allen: hi
 <<if $allen_left_on_read>>
@@ -83,8 +90,7 @@ Ask him something. #prompt
     Allen: i work next to a boba place so
 
 -> What are you doing after work?
-    Allen: going home and putting on another movie
-    Allen: i finished last night's after we talked
+    Allen: probs just work on something personal
 
 <<wait 3>>
 Allen: hey. so
@@ -103,104 +109,71 @@ A late show? #prompt
     Allen: and u asked for a rec yesterday
 <<endif>>
 Allen: they're playing two things
-Allen: "frown". the remake. a girl and her pet frog
-Allen: and "love in aisle nine". a man falls in love with a forklift
+Allen: frown and the wokening
 
-Two movies. #prompt
--> A forklift??
-    Allen: a very handsome forklift
--> A frog remake?
-    Allen: the frog is cgi now. its upsetting
+<<detour Allen_Chat1AskOut_Movies>>
+<<detour Allen_Chat1AskOut_Movies>>
 
 <<wait 1>>
-Allen: one of them is good
-<<if $allen_chat1_player_movie == "horror">>
-    Allen: you said horror keeps you up. frown will
-<<elseif $allen_chat1_loves_horror>>
-    Allen: you said you love horror. so. i remembered
-<<elseif $allen_chat1_player_movie == "romcom">>
-    Allen: you said rom-coms. so. the forklift is calling
-<<elseif $allen_chat1_player_movie == "none">>
-    Allen: you said you don't really watch movies. so this would be your first one. no pressure
-<<elseif $allen_chat1_theater>>
-    Allen: and you said theater. so. you're on the record
-<<endif>>
 Allen: i want to see something while the theater's still open
-Allen: u pick
-
-Pick a movie. #prompt
--> Frown.
-    Allen: good pick
-    Allen: it's technically about grief. everything is i guess
-    <<set $allen_chat1_movie to "frown">>
--> Frown. I've seen the original.
-    Allen: oh. then you know
-    Allen: the ending was overrated. i want to see if the new one hits different
-    <<set $allen_chat1_movie to "frown">>
--> Love in Aisle Nine.
-    Allen: oh no
-    Allen: ok its terrible. i've seen it twice
-    Allen: i cried both times
-    <<set $allen_chat1_movie to "forklift">>
--> What's Frown like?
-    <<if has_interest("cinema")>>
-        Allen: you put cinema on your profile and you haven't heard of frown?
-        Allen: its ok. i get it
-    <<endif>>
-    Allen: it's quiet. kind of off-putting
-    Allen: the sound design is amazing
-    Allen: not jump scary. you'll see
-
-    So which one? #prompt
-    -> Okay, Frown.
-        Allen: good pick
-        <<set $allen_chat1_movie to "frown">>
-    -> The forklift one.
-        Allen: oh no
-        Allen: ok. bring tissues
-        <<set $allen_chat1_movie to "forklift">>
--> You pick.
-    Allen: frown then
-    Allen: i want to see if the remake hits different
-    <<set $allen_chat1_movie to "frown">>
-
-<<wait 1>>
-Allen: so. u want to come?
+Allen: wanna watch one of them with me?
 
 He's asking you out. #prompt
 -> I'm in.
     Allen: cool.
     Allen: ..
     Allen: cool. ok.
-    Allen: ill send u an invite
-    <<set $allen_chat1_said_yes to true>>
--> Only if I can grab your arm at the scary parts. <<if $allen_chat1_movie == "frown">> #sticker:shy
+    <<set $allen_chat2_said_yes to true>>
+-> Only if I can grab your arm at the scary parts. #sticker:shy
     Allen: ..
     Allen: that can be arranged
-    <<set $allen_chat1_said_yes to true>>
--> Only if I can cry on your shoulder. <<if $allen_chat1_movie == "forklift">> #sticker:shy
-    Allen: ..
-    Allen: that can be arranged
-    Allen: i'll probably be crying too
-    <<set $allen_chat1_said_yes to true>>
+    <<set $allen_chat2_said_yes to true>>
 -> Is this a date? <<if $player_nerve >= 5>> #approach:nerve
     Allen: ..
     Allen: i was hoping u wouldn't make me say it
     Allen: yes. it's a date
-    <<set $allen_chat1_said_yes to true>>
+    <<set $allen_chat2_said_yes to true>>
 -> Can I think about it?
     Allen: yeah. of course
-    Allen: the movie will wait. probably
-    <<set $allen_chat1_said_yes to false>>
+    Allen: the movies will wait. probably
+    <<set $allen_chat2_said_yes to false>>
 
-<<if $allen_chat1_said_yes>>
-    <<if $allen_chat1_movie == "forklift">>
-        <<invite allen "Love in Aisle Nine" cinema night>>
-    <<else>>
-        <<invite allen "Frown" cinema night>>
-    <<endif>>
-    <<if $invite_day != "">>
-        Allen: ok. {$invite_day} it is
+<<if $allen_chat2_said_yes>>
+    Allen: ill send u an invite
+    <<invite allen "Late show" cinema night>>
+    <<if $allen_invite_day != "">>
+        Allen: ok. {$allen_invite_day} it is
+        <<wait 1>>
+        <<if $allen_chat1_player_movie == "horror">>
+            Allen: u said horror keeps u up. frown will
+        <<elseif $allen_chat1_loves_horror>>
+            Allen: u said u love horror. so. i remembered
+        <<elseif $allen_chat1_player_movie == "romcom">>
+            Allen: u said rom-coms. the wokening's a comedy. close enough
+        <<elseif $allen_chat1_player_movie == "none">>
+            Allen: ur first movie. no pressure
+        <<elseif $allen_chat1_theater>>
+            Allen: and u said theater. so. ur on the record
+        <<endif>>
+        Allen: u pick. frown or the wokening?
+
+        Pick a movie. #prompt
+        -> Frown.
+            Allen: good pick
+            Allen: it's technically about grief. everything is i guess
+            <<set $allen_chat2_movie to "frown">>
+        -> Frown. I've seen the original.
+            Allen: oh. then you know
+            Allen: the ending was overrated. i want to see if the new one hits different
+            <<set $allen_chat2_movie to "frown">>
+        -> The Wokening.
+            Allen: ok
+            Allen: i have a feeling about this one
+            <<set $allen_chat2_movie to "wokening">>
+        -> You pick.
+            Allen: frown then
+            Allen: i want to see if the remake hits different
+            <<set $allen_chat2_movie to "frown">>
     <<else>>
         Allen: ok. we'll find a night
     <<endif>>
@@ -220,14 +193,41 @@ Say bye. #prompt
 -> Bye, grumpy grocery guy. #sticker:heh
     Allen: neutral grocery guy.
     Allen: bye {$profile_name_lower}
--> Don't dream about frogs. <<if $allen_chat1_said_yes && $allen_chat1_movie == "frown">> #sticker:heh
+-> Don't dream about frogs. <<if $allen_chat2_said_yes && $allen_chat2_movie == "frown">> #sticker:heh
     Allen: i'm at work. i'll dream about frogs later
--> Don't dream about forklifts. <<if $allen_chat1_said_yes && $allen_chat1_movie == "forklift">> #sticker:heh
+-> Don't dream about woks. <<if $allen_chat2_said_yes && $allen_chat2_movie == "wokening">> #sticker:heh
     Allen: too late
 -> Bye, Allen.
     Allen: bye.
 
-<<if $allen_chat1_said_yes>>
+<<if $allen_chat2_said_yes>>
     Allen: :-)
 <<endif>>
+===
+
+title: Allen_Chat1AskOut_Movies
+---
+<<if $allen_chat2_asked_frown || $allen_chat2_asked_wokening || $allen_chat2_said_wow>>
+    What else? #prompt
+<<else>>
+    Two movies. #prompt
+<<endif>>
+-> What's Frown? <<if !$allen_chat2_asked_frown>>
+    <<set $allen_chat2_asked_frown to true>>
+    Allen: u haven't heard of frown?
+    <<if has_interest("cinema")>>
+        Allen: u put cinema on ur profile
+    <<endif>>
+    Allen: its a remake of the emotional horror classic. frown
+    Allen: a girl and her pet frog
+    Allen: the frog is cgi now. its upsetting
+    Allen: but its quiet. kind of off-putting. the sound design is amazing
+-> What's The Wokening? <<if !$allen_chat2_asked_wokening>>
+    <<set $allen_chat2_asked_wokening to true>>
+    Allen: something about a wok and helicopters
+    Allen: technically an obscure comedy
+-> Oh wow. <<if !$allen_chat2_said_wow>>
+    <<set $allen_chat2_said_wow to true>>
+    Allen: ..
+    Allen: ill take that as excitement
 ===

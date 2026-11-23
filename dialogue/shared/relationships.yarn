@@ -1,29 +1,79 @@
 title: Shared_Relationships
 ---
-// relationship state the game also changes, like leaving a chat on read
+// relationship state the game also changes, like leaving a chat on read.
+// slept_on: their last chat was slept on, until their next one ends.
+// invite_day: the weekday picked on their last <<invite>>, empty with none
 <<declare $melody_affection = 0>>
+<<declare $melody_trust = 0>>
+<<declare $melody_attraction = 0>>
 <<declare $melody_left_on_read = false>>
+<<declare $melody_slept_on = false>>
+<<declare $melody_invite_day = "">>
 <<declare $niko_affection = 0>>
+<<declare $niko_trust = 0>>
+<<declare $niko_attraction = 0>>
 <<declare $niko_left_on_read = false>>
+<<declare $niko_slept_on = false>>
+<<declare $niko_invite_day = "">>
 <<declare $iris_affection = 0>>
+<<declare $iris_trust = 0>>
+<<declare $iris_attraction = 0>>
 <<declare $iris_left_on_read = false>>
+<<declare $iris_slept_on = false>>
+<<declare $iris_invite_day = "">>
 <<declare $allen_affection = 0>>
+<<declare $allen_trust = 0>>
+<<declare $allen_attraction = 0>>
 <<declare $allen_left_on_read = false>>
+<<declare $allen_slept_on = false>>
+<<declare $allen_invite_day = "">>
 <<declare $ben_affection = 0>>
+<<declare $ben_trust = 0>>
+<<declare $ben_attraction = 0>>
 <<declare $ben_left_on_read = false>>
+<<declare $ben_slept_on = false>>
+<<declare $ben_invite_day = "">>
 <<declare $cher_affection = 0>>
+<<declare $cher_trust = 0>>
+<<declare $cher_attraction = 0>>
 <<declare $cher_left_on_read = false>>
+<<declare $cher_slept_on = false>>
+<<declare $cher_invite_day = "">>
 <<declare $jet_affection = 0>>
+<<declare $jet_trust = 0>>
+<<declare $jet_attraction = 0>>
 <<declare $jet_left_on_read = false>>
+<<declare $jet_slept_on = false>>
+<<declare $jet_invite_day = "">>
 <<declare $milli_affection = 0>>
+<<declare $milli_trust = 0>>
+<<declare $milli_attraction = 0>>
 <<declare $milli_left_on_read = false>>
+<<declare $milli_slept_on = false>>
+<<declare $milli_invite_day = "">>
 <<declare $oliver_affection = 0>>
+<<declare $oliver_trust = 0>>
+<<declare $oliver_attraction = 0>>
 <<declare $oliver_left_on_read = false>>
+<<declare $oliver_slept_on = false>>
+<<declare $oliver_invite_day = "">>
 <<declare $stella_affection = 0>>
+<<declare $stella_trust = 0>>
+<<declare $stella_attraction = 0>>
 <<declare $stella_left_on_read = false>>
+<<declare $stella_slept_on = false>>
+<<declare $stella_invite_day = "">>
 <<declare $taso_affection = 0>>
+<<declare $taso_trust = 0>>
+<<declare $taso_attraction = 0>>
 <<declare $taso_left_on_read = false>>
+<<declare $taso_slept_on = false>>
+<<declare $taso_invite_day = "">>
 <<declare $thea_affection = 0>>
+<<declare $thea_trust = 0>>
+<<declare $thea_attraction = 0>>
 <<declare $thea_left_on_read = false>>
+<<declare $thea_slept_on = false>>
+<<declare $thea_invite_day = "">>
 <<stop>>
 ===

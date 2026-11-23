@@ -2,6 +2,7 @@ title: Iris_Chat2
 chat: 2
 slot: night
 requires: iris_follow_up
+otherwise: Iris_Chat2Otherwise
 ---
 <<declare $iris_chat2_said_yes = false>>
 <<declare $iris_chat2_offer_closed = false>>
@@ -124,6 +125,13 @@ Iris: i'm going back saturday before work. you could come, if you want
 -> I'll pass, but thanks for asking.
     Iris: fair enough
 
+<<if $iris_chat2_said_yes>>
+    <<invite iris "Dollar bin" jam_city_jams afternoon saturday>>
+    <<if $iris_invite_day == "">>
+        Iris: another saturday then. the bin's not going anywhere
+    <<endif>>
+<<endif>>
+
 <<if $iris_chat2_offer_closed>>
     Iris: anyway. night
 <<else>>
@@ -134,5 +142,23 @@ Iris: i'm going back saturday before work. you could come, if you want
 -> Sleep well.
 -> That came out mean. Sorry. <<if $iris_chat2_offer_closed>>
     Iris: yeah. thanks for saying that
--> See you Saturday. <<if $iris_chat2_said_yes>>
+-> See you Saturday. <<if $iris_chat2_said_yes && $iris_invite_day != "">>
+===
+
+title: Iris_Chat2Otherwise
+---
+<<if $iris_grapevine_bluff == "stage">>
+    Iris: hey. still thinking about the stage
+    Iris: you didn't have to make up a whole bar to talk to me
+<<else>>
+    Iris: hey. about the other night
+<<endif>>
+Iris: i don't think this is gonna be a thing
+Iris: no hard feelings. good luck out there
+
+-> Yeah. Fair enough.
+-> Sorry, Iris.
+    Iris: it's fine. take care of yourself
+-> Can I try again?
+    Iris: that's not really how it works. night {$profile_name}
 ===

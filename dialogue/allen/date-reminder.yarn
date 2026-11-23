@@ -1,0 +1,19 @@
+title: Allen_DateReminder
+---
+Allen: hey
+<<if $allen_chat2_movie == "wokening">>
+    Allen: the wokening. tonight. still good?
+<<elseif $allen_chat2_movie == "frown">>
+    Allen: frown. tonight. still good?
+<<else>>
+    Allen: late show. tonight. still good?
+<<endif>>
+
+Still on? #prompt
+-> Still good.
+    Allen: ok good
+    Allen: i got off early. been ready for an hour
+-> Can't wait.
+    Allen: ..
+    Allen: me neither :-)
+===

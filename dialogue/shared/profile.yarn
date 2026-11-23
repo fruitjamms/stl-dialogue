@@ -3,7 +3,6 @@ title: Shared_Profile
 // profile stuff the game fills in
 <<declare $profile_name = "">>
 <<declare $profile_name_lower = "">>
-<<declare $invite_day = "">>
 // true the day after passing out in twilight
 <<declare $woke_late = false>>
 <<declare $profile_pronouns = "">>

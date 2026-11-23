@@ -140,22 +140,16 @@ Accept the position? #prompt
     Niko: Full choreography
     <<set $niko_chat1_date_spot to "grapevine">>
     <<set $niko_chat1_said_yes to true>>
--> Can we do something quieter?
-    Niko: Quieter??
-    Niko: Ok. Why don't u come climbing instead?
-    Niko: POP! Rocks. Hard to talk much when ur hanging off a wall anyway
-    Climbing? #prompt
-    -> Climbing works.
-        Niko: Ok deal
-        Niko: Karaoke's still in ur contract though
-        <<set $niko_chat1_date_spot to "pop_rocks">>
-        <<set $niko_chat1_said_yes to true>>
-    -> Still a little much.
-        Niko: Ok fair
-        Niko: Asking again next week btw
 -> Let me think about it.
     Niko: Take ur time
     Niko: Position stays open. For now
+
+<<if $niko_chat1_said_yes>>
+    <<invite niko "Karaoke night" grapevine night thursday>>
+    <<if $niko_invite_day == "">>
+        Niko: Ok Thursday's out. I'll find u another shift
+    <<endif>>
+<<endif>>
 
 Niko: Ok break's been over for 10 minutes. Gotta go
 
@@ -166,7 +160,7 @@ Say bye. #prompt
     Niko: HAHAHA he's pressing it again. I can hear it
 -> Night, Niko.
     Niko: Night {$profile_name}
--> See you at work. <<if $niko_chat1_said_yes>>
+-> See you at work. <<if $niko_chat1_said_yes && $niko_invite_day != "">>
     Niko: HAHAHA
     Niko: Don't be late. I'll dock ur pay
 ===
