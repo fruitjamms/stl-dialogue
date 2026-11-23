@@ -228,6 +228,41 @@ Melody: did i talk too much
 - They're read as plain lines: no choices, commands or `{$variables}`.
 - Affection lives in `$<id>_affection` (declared in `shared/relationships.yarn`). The costs are per character in the game's profiles.
 
+## Sleeping on a night chat
+
+If the player goes to sleep while a Night chat is still going, the rest of that chat is dropped. It counts as done, with no affection cost. The next day, a character with a `<Name>_Overnight` node waits for the player to text first: the node opens on the player's replies, then the character answers.
+
+```yarn
+title: Iris_Overnight
+---
+You fell asleep on her. #prompt
+-> Sorry, I fell asleep!
+-> Omg, I passed out on you.
+<<wait_until afternoon>>
+Iris: it's fine. i figured
+Iris: sorry, i got work soon
+===
+```
+
+- The node is optional. Without one, the chat just ends.
+- Start it with a choice, so the player texts first. The player's reply gets the time it was sent, like "Day 2, Morning".
+- `<<wait_until afternoon>>` holds the character's answer until that slot. Lines after it get the new time. It takes `morning`, `afternoon`, `evening` or `night`.
+- The player doesn't have to reply. Their next planned chat replaces the open tray.
+
+## Waking up late
+
+If the player stays up past Night, they pass out and sleep through the next morning. Morning chats still send while they sleep: the character's lines arrive, and the chat stops at the first reply. The player reads it in the afternoon. There's no `_Nudge` and no cost: the character waits for the player to text. The player's reply gets the time it was sent, like "Day 2, Afternoon".
+
+- `$woke_late` is true for the whole day after passing out (declared in `shared/profile.yarn`). Any character can check it.
+- Write morning chats as sent that morning. Put the reaction to a late reply after the player's first choice.
+
+```yarn
+-> <first reply>
+    <<if $woke_late>>
+        Character: <reacts to the late reply>
+    <<endif>>
+```
+
 ## Scene shape
 
 Major chats and dates should usually contain:

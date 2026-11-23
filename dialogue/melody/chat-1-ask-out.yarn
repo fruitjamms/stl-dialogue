@@ -13,16 +13,37 @@ Melody: sry if this woke u up
 Melody: i am so dead rn T_T
 Melody: work went sooo late last night
 
+<<if $woke_late>>
+    You slept through her texts. #prompt
+    -> Omg sorry, I just woke up!
+        Melody: LOL so my text did NOT wake u up
+        Melody: good. one of us should sleep
+    -> Sorry!! I slept through the whole morning.
+        Melody: the WHOLE morning??
+        Melody: ok i'm so jealous T_T
+    -> Sorry, just woke up. Is it still morning?
+        Melody: it is NOT morning
+        Melody: welcome back to the land of the living
+    Melody: hiii sleepyhead ^^
+<<endif>>
+
 She sounds wrecked. #prompt
--> Good morning! Did you sleep at all? #sticker:happy
+-> Good morning! Did you sleep at all? <<if !$woke_late>> #sticker:happy
+    Melody: like 3 hours??
+    Melody: maybe 4 if u count the nap on my keyboard
+-> How late did you sleep? <<if $woke_late>>
     Melody: like 3 hours??
     Melody: maybe 4 if u count the nap on my keyboard
 -> Late? How late?
     Melody: i saw the sun come up >.>
     Melody: it was pretty at least
 -> Go back to bed!
-    Melody: i triedddd
-    Melody: my brain was still going a million miles an hour
+    <<if $woke_late>>
+        Melody: haha it's a bit too late for that
+    <<else>>
+        Melody: i triedddd
+        Melody: my brain was still going a million miles an hour
+    <<endif>>
 -> You texted me first thing? #sticker:heh
     Melody: ...maybe
     Melody: shush. i'm too tired to be embarrassed
