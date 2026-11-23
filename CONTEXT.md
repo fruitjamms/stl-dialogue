@@ -36,6 +36,36 @@ Use:
 - `visited("Node")` for completed-node history.
 - `=>` and node groups only for repeatable variants such as barks or hangouts.
 
+## Chat order and timing
+
+The game reads each match's texting chats from headers on their entry nodes. No game code or profile changes are needed to add, reorder or retime a chat.
+
+```yarn
+title: Iris_Chat2
+chat: 2
+slot: night
+requires: iris_follow_up
+---
+```
+
+- `chat:` is the chat's place in that character's chats. Number them 1, 2, 3... with no gaps. The node name doesn't matter, so `Melody_Chat1AskOut` can be chat 2.
+- `slot:` is when it's planned: `morning`, `afternoon`, `evening` or `night`. Each chat waits for the next free day in its slot.
+- `requires:` is optional. The chat is planned only when every listed bool is true (`requires: iris_follow_up melody_said_yes`). It's checked when the chat before it ends, so set the bool in that chat.
+- Supporting nodes like `Melody_Chat1Matching_Work` get no headers.
+- The game's `EveryMatchHasOrderedChats` test checks the numbering, slots and `requires:` bools.
+
+## Per-character nodes
+
+Every system keys off the character's name prefix (`Melody_`), so all of these work for any character:
+
+| Node or variable | What it does |
+| --- | --- |
+| `<Name>_Nudge` | Double-text after one slot of being left waiting (optional) |
+| `<Name>_LeftOnRead` | Their last lines after a full day of silence (optional) |
+| `<Name>_Overnight` | Next day's reply tray after the player slept on a night chat (optional) |
+| `$<id>_affection`, `$<id>_left_on_read` | Declared in `shared/relationships.yarn` |
+| `$woke_late`, `<<wait_until slot>>` | Shared by everyone |
+
 ## Naming
 
 Use lower snake case for variables and stable IDs.

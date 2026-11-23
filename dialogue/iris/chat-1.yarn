@@ -1,4 +1,6 @@
 title: Iris_Chat1
+chat: 1
+slot: night
 ---
 <<declare $iris_follow_up = false>>
 <<declare $iris_thread = "">>

@@ -1,4 +1,6 @@
 title: Melody_Chat1Matching
+chat: 1
+slot: afternoon
 ---
 <<declare $melody_knows_player_games = false>>
 <<declare $melody_chat1_genre = "">>

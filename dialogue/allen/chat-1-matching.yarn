@@ -1,4 +1,6 @@
 title: Allen_Chat1Matching
+chat: 1
+slot: night
 ---
 <<declare $allen_chat1_player_movie = "">>
 <<declare $allen_chat1_theater = false>>
@@ -17,12 +19,19 @@ Say hi! #prompt
     Allen: jam city's not that large
     Allen: so new faces stick out
 
-Allen: i grew up here & i've been here my whole life
-<<wait 2>>
+Allen: grew up here
 Allen: except for college
-<<wait 3>>
-Allen: so if u ever need help or have q's about jam city
-Allen: hmu
+
+A local. #prompt
+-> So you know all the secret spots.
+    Allen: some of them
+    Allen: the good ones r secret for a reason
+-> Did you miss it while you were gone?
+    Allen: ..
+    Allen: the dumplings. mostly
+
+<<wait 2>>
+Allen: so if u ever have q's about jam city, hmu
 
 Say hi back. #prompt
 -> Why'd you come back?
@@ -39,13 +48,11 @@ Allen: my focus is u now
 
 He paused his movie for you. #prompt
 -> What movie?
-    Allen: "the burrow"
-    Allen: its my comfort/sad movie
-    Allen: this is my ninth watch
+    Allen: "the burrow". comfort/sad movie
+    Allen: ninth watch
 -> Your bio is just computer specs.
-    Allen: someone said i should like
-    Allen: say something real and be a lil quirky in my bio
-    Allen: and thats the oldest thing i own
+    Allen: someone told me to put something real in my bio
+    Allen: thats the oldest thing i own
 
 <<wait 3>>
 <<if has_interest("cinema")>>
@@ -64,19 +71,15 @@ What stuck with you? #prompt
 -> A rom-com. Don't judge.
     Allen: i would never
     Allen: the good ones are secretly sad
-    Allen: i'm a crier
     <<set $allen_chat1_player_movie to "romcom">>
 -> An animated movie.
     Allen: ohhhh
-    Allen: animated films always get me
-    Allen: god i love what the human mind can think up and execute
+    Allen: animated ones always get me
     <<set $allen_chat1_player_movie to "animated">>
 -> I don't really watch movies.
     Allen: oh
-    Allen: okay okay
     <<wait 2>>
-    Allen: thats kind of interesting
-    Allen: ur a blank slate :-)
+    Allen: ok. ur a blank slate :-)
     <<set $allen_chat1_player_movie to "none">>
 
 Allen: next one. do u stay for the credits at the end of every movie
@@ -99,9 +102,7 @@ Allen: would u rather watch a movie in a theater or on the couch?
 Theater or couch? #prompt
 -> Theater. Big screen.
     Allen: correct
-    Allen: there you also get a full experience
-    Allen: sometimes theres a group of friends who laugh really loud at the randomest scenes
-    Allen: or there's a dude by himself clapping right before the end credits show up
+    Allen: u get the whole room. like the guy who claps alone before the credits
     <<set $allen_chat1_theater to true>>
 -> Couch. Blanket. Snacks.
     Allen: ok fair
@@ -122,16 +123,22 @@ Your turn to ask. #prompt
 
 Allen: me?
 <<wait 3>>
-Allen: err
 Allen: idk i like computers and movies and thinking about problems
-Allen: so, yknow. did the whole deal
-Allen: went to a good uni, interned at a good company, loooved what i did.
+
+Thinking about problems? #prompt
+-> What kind of problems?
+    Allen: the kind with an answer
+    Allen: those r rare
+-> That's a very you answer.
+    Allen: :-)
+    Allen: i'll take that
+
+Allen: so i did the whole deal. good uni, good company, loooved what i did
 
 What do you ask? #prompt
 -> Good company?
     Allen: well. prestigious?
-    Allen: like. i made a lot of money for being an intern
-    Allen: and i was solving a lot of hard problems
+    Allen: paid a lot for an intern
 -> Which uni?
     Allen: nit
     Allen: everyone there was terrifying. i loved it
@@ -145,9 +152,7 @@ Feta? #prompt
     Allen: yea
     Allen: they prob made the computer ur using rn
 -> Fancy.
-    Allen: ya it was
-    Allen: they had a ball pit and a slide in the office and everything
-    Allen: even a treehouse to take meetings in
+    Allen: they had a ball pit. and a treehouse for meetings
 -> Oh no.
     Allen: haha
 -> What's feta
@@ -162,12 +167,14 @@ Let me guess. #prompt
     Allen: yea
 
 Allen: didnt like what they were doing
-Allen: just feels so off to me
-Allen: even now
+Allen: still feels off
 Allen: god
 
 <<wait 1.5>>
 -> So what happened?
+-> You don't have to tell me.
+    Allen: its ok
+    Allen: i want to
 
 Allen: figured someone else would hire me
 <<wait 3>>
@@ -182,9 +189,8 @@ He told you a lot. #prompt
     Allen: on rent day. a little
     Allen: lately it doesn't feel like it matters much either way
 -> What were they building?
-    Allen: something i disagreed with
-    Allen: sorry i signed an nda
-    Allen: lets just say im not sure it does what they say it does
+    Allen: signed an nda. sorry
+    Allen: lets just say it doesn't do what they say it does
 -> That took guts. <<if $player_nerve >= 5>> #approach:nerve
     Allen: ..
     Allen: thanks
@@ -197,8 +203,7 @@ He told you a lot. #prompt
 
 <<wait 4>>
 Allen: mm its getting late
-Allen: i dont want to keep you up
-Allen: and i'd like to finish my movie before it gets reaaally late
+Allen: and i should finish my movie
 
 He has to go. #prompt
 
@@ -221,9 +226,8 @@ Say goodnight. #prompt
 
 title: Allen_Chat1Matching_Movies
 ---
-Allen: weird ones
-Allen: stuff that makes u feel a little wrong after
-Allen: it kinda ranges from psych horror to uncomfy romcoms haha
+Allen: weird ones. stuff that makes u feel a little wrong after
+Allen: psych horror, uncomfy romcoms
 <<if $allen_chat1_player_movie == "romcom">>
     Allen: so we overlap a little :-)
 <<elseif $allen_chat1_player_movie == "none">>
@@ -262,13 +266,10 @@ What are you weirdly good at? #prompt
     Allen: i can't sleep right
 -> Finding the best seat on the bus.
     Allen: ah
-    Allen: but doesn't that depend on the direction the bus is going?
-    Allen: i like sitting on the right side when i go from my apartment to work in the morning
-    Allen: but i like sitting on the left side on the way back
+    Allen: doesn't that depend on which way the bus is going
+    Allen: i like the side next to the water
     <<wait 2>>
-    Allen: i like sitting on the side next to the water
-    <<wait 2>>
-    Allen: ...sorry for that
+    Allen: ...sorry
 -> Picking the ripest fruit.
     Allen: ..
     Allen: dont say that to a grocery guy unless u mean it

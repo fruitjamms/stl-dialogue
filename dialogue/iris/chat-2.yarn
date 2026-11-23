@@ -1,4 +1,7 @@
 title: Iris_Chat2
+chat: 2
+slot: night
+requires: iris_follow_up
 ---
 <<declare $iris_chat2_said_yes = false>>
 <<declare $iris_chat2_offer_closed = false>>

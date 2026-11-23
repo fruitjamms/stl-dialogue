@@ -1,4 +1,6 @@
 title: Allen_Chat1AskOut
+chat: 2
+slot: evening
 ---
 <<declare $allen_chat1_movie = "">>
 <<declare $allen_chat1_said_yes = false>>
@@ -9,35 +11,51 @@ Allen: hi
     Allen: thats ok. i get it
 <<endif>>
 Allen: im on break
+
+He's on break. #prompt
+-> Hi! How's work?
+    Allen: eventful
+-> Hey you.
+    Allen: hey :-)
+
 Allen: a kid just called me the grumpy grocery guy. to my face
-Allen: and i just walked away
-Allen: cant believe i, a grown man, am getting bullied by a kid
+Allen: i, a grown man, am being bullied by a child
 
 The grumpy grocery guy? #prompt
 -> Are you?
     Allen: nope.
     Allen: i'm a neutral grocery guy
 -> What did you do to him?
-    Allen: literally nothing
-    Allen: just told him we're out of candy
-    Allen: and that i don't have the ability to make more
+    Allen: nothing. told him we're out of candy
+    Allen: and that i can't make more
 -> Kids are brutal.
     Allen: mm yea
     Allen: he wasn't that wrong though.
 -> You texted! #sticker:happy
     Allen: i said i would
-    Allen: ..
-    Allen: i've been holding this kid story for an hour
-    Allen: you're the first person i'm telling
+    Allen: ur the first person i'm telling
 
 <<if $allen_chat1_promised_ending>>
     Allen: also. i finished the burrow
     Allen: the rats won. like always
+
+    The rats won. #prompt
+    -> Good for the rats.
+        Allen: they earned it
+    -> Ninth time and you're still invested?
+        Allen: more every time
 <<endif>>
 
-Allen: weird night anyway
 Allen: a lady bought thirty cans of chickpeas
-Allen: thats the second time this week. i didn't ask
+Allen: second time this week
+
+Thirty cans. #prompt
+-> Was she okay?
+    Allen: seemed fine. in a hurry
+-> Did you help her carry them?
+    Allen: she had a wagon
+    Allen: came prepared
+
 <<wait 2>>
 Allen: makes sense tho
 <<wait 1>>
@@ -51,10 +69,9 @@ Rough shift. #prompt
     Allen: dont know
     Allen: maybe a hummus party?
 -> How's the store otherwise?
-    Allen: quiet
-    Allen: i like it though
+    Allen: quiet. i like it
     Allen: gives me time to contemplate my life
-    Allen: haha sorry jk
+    Allen: haha jk
 
 
 <<wait 2>>
@@ -62,9 +79,8 @@ Allen: ok. i've got six minutes. ask me something
 
 Ask him something. #prompt
 -> What's your boba order?
-    Allen: i like hokkaido
-    Allen: 50% sweetness and no boba
-    Allen: since I work next to a boba store that's my go-to
+    Allen: hokkaido. 50% sweet, no boba
+    Allen: i work next to a boba place so
 
 -> What are you doing after work?
     Allen: going home and putting on another movie
@@ -75,12 +91,27 @@ Allen: hey. so
 Allen: i get off at ten later this week
 <<wait 1>>
 Allen: vine st cinema does a late show
+
+A late show? #prompt
+-> Ooh, what's playing?
+    Allen: glad u asked
+-> Are you asking me something?
+    Allen: ..
+    Allen: let me finish
+
 <<if $allen_chat1_asked_rec>>
     Allen: and u asked for a rec yesterday
 <<endif>>
 Allen: they're playing two things
 Allen: "frown". the remake. a girl and her pet frog
 Allen: and "love in aisle nine". a man falls in love with a forklift
+
+Two movies. #prompt
+-> A forklift??
+    Allen: a very handsome forklift
+-> A frog remake?
+    Allen: the frog is cgi now. its upsetting
+
 <<wait 1>>
 Allen: one of them is good
 <<if $allen_chat1_player_movie == "horror">>
@@ -100,14 +131,11 @@ Allen: u pick
 Pick a movie. #prompt
 -> Frown.
     Allen: good pick
-    Allen: it's technically about grief
-    Allen: although i guess everything can be about grief
+    Allen: it's technically about grief. everything is i guess
     <<set $allen_chat1_movie to "frown">>
 -> Frown. I've seen the original.
     Allen: oh. then you know
-    Allen: honestly the ending was a bit overrated
-    Allen: but i respect it
-    Allen: i want to see if the new one hits different
+    Allen: the ending was overrated. i want to see if the new one hits different
     <<set $allen_chat1_movie to "frown">>
 -> Love in Aisle Nine.
     Allen: oh no
@@ -119,9 +147,8 @@ Pick a movie. #prompt
         Allen: you put cinema on your profile and you haven't heard of frown?
         Allen: its ok. i get it
     <<endif>>
-    Allen: ok so picture this
-    Allen: it's quiet. kind of off-putting. i don't want to spoil anything
-    Allen: the sound design is amazing though
+    Allen: it's quiet. kind of off-putting
+    Allen: the sound design is amazing
     Allen: not jump scary. you'll see
 
     So which one? #prompt
@@ -158,9 +185,8 @@ He's asking you out. #prompt
     <<set $allen_chat1_said_yes to true>>
 -> Is this a date? <<if $player_nerve >= 5>> #approach:nerve
     Allen: ..
-    Allen: i was hoping you wouldn't make me say it
-    Allen: yes.
-    Allen: it's a date
+    Allen: i was hoping u wouldn't make me say it
+    Allen: yes. it's a date
     <<set $allen_chat1_said_yes to true>>
 -> Can I think about it?
     Allen: yeah. of course
@@ -185,8 +211,7 @@ He's asking you out. #prompt
 <<endif>>
 
 <<wait 3>>
-Allen: anyway
-Allen: my break's over
+Allen: anyway. break's over
 Allen: the avocados need me
 
 Say bye. #prompt

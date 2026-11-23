@@ -1,4 +1,6 @@
 title: Ben_Chat2
+chat: 2
+slot: morning
 ---
 // TODO: Replace this placeholder with dialogue.
 <<stop>>

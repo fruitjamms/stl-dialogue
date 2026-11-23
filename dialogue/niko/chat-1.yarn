@@ -1,4 +1,6 @@
 title: Niko_Chat1
+chat: 1
+slot: evening
 ---
 <<declare $niko_chat1_song = "">>
 <<declare $niko_chat1_date_spot = "">>

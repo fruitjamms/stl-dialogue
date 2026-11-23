@@ -1,4 +1,6 @@
 title: Melody_Chat1AskOut
+chat: 2
+slot: morning
 ---
 <<declare $melody_chat1_said_yes = false>>
 <<declare $melody_sent_song = false>>
