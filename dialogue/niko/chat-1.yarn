@@ -140,9 +140,10 @@ Accept the position? #prompt
     Niko: Full choreography
     <<set $niko_chat1_date_spot to "grapevine">>
     <<set $niko_chat1_said_yes to true>>
--> Let me think about it.
-    Niko: Take ur time
-    Niko: Position stays open. For now
+-> No thanks. I'll pass.
+    Niko: Ok. Application withdrawn
+    Niko: Thanks for letting me know
+    <<set $niko_chat1_said_yes to false>>
 
 <<if $niko_chat1_said_yes>>
     <<invite niko "Karaoke night" grapevine night thursday>>

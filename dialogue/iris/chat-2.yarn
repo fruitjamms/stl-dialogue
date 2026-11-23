@@ -103,8 +103,9 @@ Iris: i'm going back saturday before work. you could come, if you want
     -> Nah. I just wanted to hear you call it a date.
         Iris: could've just taken the compliment
         <<set $iris_chat2_offer_closed to true>>
-    -> Can I get back to you?
-        Iris: sure. i'll be there anyway
+    -> No thanks.
+        Iris: okay. thanks for being upfront
+        <<set $iris_chat2_said_yes to false>>
 -> Only if we pick something for each other.
     <<set $iris_chat2_said_yes to true>>
     Iris: deal. one dollar. don't go trying to impress me with two
@@ -120,10 +121,9 @@ Iris: i'm going back saturday before work. you could come, if you want
     -> I kinda liked you doing the asking.
         Iris: yeah i noticed. once was plenty
         <<set $iris_chat2_offer_closed to true>>
--> I'm not sure yet.
-    Iris: that's fine. let me know
 -> I'll pass, but thanks for asking.
     Iris: fair enough
+    <<set $iris_chat2_said_yes to false>>
 
 <<if $iris_chat2_said_yes>>
     <<invite iris "Dollar bin" jam_city_jams afternoon saturday>>

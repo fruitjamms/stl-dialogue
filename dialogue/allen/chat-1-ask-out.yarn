@@ -133,9 +133,8 @@ He's asking you out. #prompt
     Allen: i was hoping u wouldn't make me say it
     Allen: yes. it's a date
     <<set $allen_chat2_said_yes to true>>
--> Can I think about it?
-    Allen: yeah. of course
-    Allen: the movies will wait. probably
+-> No thanks. I'll pass.
+    Allen: ok. thanks for being straight with me
     <<set $allen_chat2_said_yes to false>>
 
 <<if $allen_chat2_said_yes>>
