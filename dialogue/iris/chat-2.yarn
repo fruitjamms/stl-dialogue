@@ -85,7 +85,7 @@ otherwise: Iris_Chat2Otherwise
         Iris: no. see what i mean
     -> I figured you just liked giving me a hard time.
         Iris: oh that part comes across fine then
-    -> A little annoyed looks good on you.
+    -> A little annoyed looks good on you. #risky
         Iris: you're flirting with a picture. same face i had yesterday
         -> Worked yesterday.
             Iris: you're getting a lot of mileage out of one match
@@ -95,7 +95,7 @@ otherwise: Iris_Chat2Otherwise
 Iris: there's a record shop by the old cinema. found something in the dollar bin last week i'd been hunting for a year
 Iris: a dollar. i almost cried
 Iris: i'm going back saturday before work. you could come, if you want
--> Is this a date?
+-> Is this a date? #risky
     Iris: yeah. do you want to go?
     -> Yeah.
         <<set $iris_chat2_said_yes to true>>

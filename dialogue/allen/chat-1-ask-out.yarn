@@ -128,7 +128,7 @@ He's asking you out. #prompt
     Allen: ..
     Allen: that can be arranged
     <<set $allen_chat2_said_yes to true>>
--> Is this a date? <<if $player_nerve >= 5>> #approach:nerve
+-> Is this a date? <<if $player_nerve >= 5>> #approach:nerve #risky
     Allen: ..
     Allen: i was hoping u wouldn't make me say it
     Allen: yes. it's a date

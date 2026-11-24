@@ -168,7 +168,7 @@ She's waiting… #prompt
     Melody: ...okay maybe one round
     Melody: it's a date!!
     <<set $melody_chat2_said_yes to true>>
--> Is this a date? #sticker:shy
+-> Is this a date? #sticker:shy #risky
     Melody: ...maybe??
     Melody: is that okay or are we going too fast >.<
     -> It's more than okay. #sticker:happy

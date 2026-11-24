@@ -220,6 +220,8 @@ Names are lowercase with underscores, filed under the character who sends the pi
 
 ## Chat songs
 
+Add `#risky` to a player reply when the silence after sending it matters. The receipt changes to Read, then the match starts typing, stops, and tries again before their next text. Use it sparingly so ordinary exchanges keep moving.
+
 A line tagged `#song:<character>/<name>` sends a song the player can play, with the line's text as its caption. The cover is the chat image with the same name.
 
 ```yarn

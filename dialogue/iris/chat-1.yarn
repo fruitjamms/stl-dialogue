@@ -65,7 +65,7 @@ Iris: by the old cinema. been in?
     -> Whatever was already on. Picking something feels too obvious.
         <<set $iris_thread to "music">>
         Iris: see i'd notice if you got up to change it
-        -> Maybe I'd want you to notice.
+        -> Maybe I'd want you to notice. #risky
             Iris: then i'd make you tell me what was wrong with the first one
         -> This is why I leave it alone.
             Iris: yeah. you've thought about this
@@ -184,7 +184,7 @@ Iris: back. sorry, had to close a tab
         <<endif>>
     -> So I get special treatment?
         Iris: you get a reply. slow down
--> Could come keep you company.
+-> Could come keep you company. #risky
     Iris: please don't. the place is empty. my manager would make me serve you
     -> Fair. Off the clock's better anyway.
         Iris: considerably
