@@ -20,9 +20,11 @@ Applying? #prompt
 -> I'm ready.
     Niko: Love the confidence. Doesn't affect ur score
 -> What's the pay?
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Exposure
     Niko: And I buy the first round
 -> I'll need to see some references. <<if $player_wit >= 5>> #approach:wit
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: HAHAHA
     Niko: My mom says I'm a delight. Next
 
@@ -30,11 +32,13 @@ Niko: Question one. What's ur song
 
 Pick your song. #prompt
 -> Something sad. A ballad.
+    <<set $niko_affection to $niko_affection - 1>>
     Niko: girl.
     Niko: It's karaoke. Not a funeral
     Niko: Too many things happening anyway I dont wanna be sad
     <<set $niko_chat1_song to "ballad">>
 -> A boy band classic.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Correct answer
     Niko: I'll do the harmonies
     <<set $niko_chat1_song to "boyband">>
@@ -43,6 +47,7 @@ Pick your song. #prompt
     Niko: In person. Obviously
     <<set $niko_chat1_song to "rap">>
 -> Whatever you pick for me.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Oh u should NOT have said that
     Niko: I have a list
     <<set $niko_chat1_song to "niko_picks">>
@@ -51,11 +56,13 @@ Niko: Question two. Prior experience
 
 Any experience? #prompt
 -> I'm banned from a karaoke bar.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: HAHAHAHAHAH WHAT?!?!
     Niko: No. Don't tell me. Tell me in person
     Niko: I need to see ur face when u say it
     <<set $niko_knows_player_banned to true>>
 -> Only in the car.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Car karaoke is still karaoke
     Niko: The car is the stage. The steering wheel is the mic
 -> Only when I'm forced.
@@ -83,6 +90,7 @@ Room 6? #prompt
     Niko: Night shift. Mon to Wed
     Niko: Don't get sick on a Tuesday. It'll be me
 -> What time was it?
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: HAHAHA
     Niko: 1:40. U could've just looked at a clock
 
@@ -95,6 +103,7 @@ Where were you? #prompt
 -> Question three.
     Niko: Right. Very serious one
 -> My turn. I'm interviewing you now.
+    <<set $niko_affection to $niko_affection + 1>>
     <<detour Niko_Chat1_FlipIt>>
     Niko: Ok. Back to me. Final question
 -> Is this your second energy drink tonight?
@@ -116,40 +125,49 @@ Niko: Sorry. Got busy
 Niko: Everyone's alive
 <<wait 3>>
 Niko: Ok. Results are in
-Niko: Congratulations. U got the job
-<<if $niko_knows_player_banned>>
-    Niko: Despite the criminal record
-<<elseif $niko_chat1_song == "ballad">>
-    Niko: Despite the funeral song
-<<endif>>
-// TODO: confirm the grapevine has a karaoke night with iris's lore
-Niko: First shift is Thursday. The Grapevine. Karaoke night
-Niko: I'm off. U come. We sing something terrible
-<<if $niko_chat1_song == "niko_picks">>
-    Niko: I'm bringing the list
-<<endif>>
-
-Accept the position? #prompt
--> I accept.
-    Niko: YES ok
-    Niko: Warm up ur voice. Or don't. Funnier if u don't
-    <<set $niko_chat1_date_spot to "grapevine">>
-    <<set $niko_chat1_said_yes to true>>
--> Only if you go first.
-    Niko: Obviously I go first. I always go first
-    Niko: Full choreography
-    <<set $niko_chat1_date_spot to "grapevine">>
-    <<set $niko_chat1_said_yes to true>>
--> No thanks. I'll pass.
-    Niko: Ok. Application withdrawn
-    Niko: Thanks for letting me know
-    <<set $niko_chat1_said_yes to false>>
-
-<<if $niko_chat1_said_yes>>
-    <<invite niko "Karaoke night" grapevine night thursday>>
-    <<if $niko_invite_day == "">>
-        Niko: Ok Thursday's out. I'll find u another shift
+<<if $niko_affection >= 3>>
+    Niko: Congratulations. U got the job
+    <<if $niko_knows_player_banned>>
+        Niko: Despite the criminal record
+    <<elseif $niko_chat1_song == "ballad">>
+        Niko: Despite the funeral song
     <<endif>>
+    // TODO: confirm the grapevine has a karaoke night with iris's lore
+    Niko: First shift is Thursday. The Grapevine. Karaoke night
+    Niko: I'm off. U come. We sing something terrible
+    <<if $niko_chat1_song == "niko_picks">>
+        Niko: I'm bringing the list
+    <<endif>>
+
+    Accept the position? #prompt
+    -> I accept.
+        Niko: YES ok
+        Niko: Warm up ur voice. Or don't. Funnier if u don't
+        <<set $niko_chat1_date_spot to "grapevine">>
+        <<set $niko_chat1_said_yes to true>>
+    -> Only if you go first.
+        Niko: Obviously I go first. I always go first
+        Niko: Full choreography
+        <<set $niko_chat1_date_spot to "grapevine">>
+        <<set $niko_chat1_said_yes to true>>
+    -> No thanks. I'll pass.
+        Niko: Ok. Application withdrawn
+        Niko: Thanks for letting me know
+        <<set $niko_chat1_said_yes to false>>
+
+    <<if $niko_chat1_said_yes>>
+        <<invite niko "Karaoke night" grapevine night thursday>>
+        <<if $niko_invite_day == "">>
+            Niko: Ok Thursday's out. I'll find u another shift
+        <<endif>>
+    <<endif>>
+<<else>>
+    Niko: U were a strong candidate
+    Niko: But we've decided to go in a different direction
+    <<wait 2>>
+    Niko: Ok real talk. I don't think we'd be a great duet
+    Niko: No offense. Good luck out there
+    <<set $niko_chat1_said_yes to false>>
 <<endif>>
 
 Niko: Ok break's been over for 10 minutes. Gotta go
@@ -188,6 +206,7 @@ Ask him one thing. #prompt
         Niko: Ok don't make it weird
         Niko: ...Thank u
     -> Do the Elvis for me.
+        <<set $niko_affection to $niko_affection + 1>>
         Niko: Thank u. Thank u very much
         Niko: It's better in person. The lip does a thing
 -> What do you do on your nights off?
@@ -200,6 +219,7 @@ Ask him one thing. #prompt
     -> When do you sleep?
         Niko: Afternoons. Like a bat
     -> Take me with you. #risky
+        <<set $niko_affection to $niko_affection + 1>>
         Niko: U can't handle it
         Niko: Kidding. U can come. Ur dancing though
 -> What's your biggest weakness?
@@ -216,6 +236,7 @@ Ask him one thing. #prompt
         Niko: Idk who they r but.
         Niko: Revenge is in progress.
     -> You probably did look distinguished.
+        <<set $niko_affection to $niko_affection + 1>>
         Niko: Thank u. Finally someone gets it
 ===
 
@@ -230,8 +251,10 @@ Tell him something. #prompt
     Niko: Ok cool
     Niko: Do they give u free stuff. That's my only question
 -> I'm a night owl too.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Finally. Someone awake when I am
 -> I'm more of a listener.
+    <<set $niko_affection to $niko_affection + 1>>
     Niko: Perfect. I'm more of a talker
     Niko: This is gonna work out great
 ===

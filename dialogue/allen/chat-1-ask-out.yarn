@@ -1,6 +1,8 @@
 title: Allen_Chat1AskOut
 chat: 2
 slot: evening
+requires: allen_affection >= 3
+otherwise: Allen_Chat1AskOutOtherwise
 ---
 <<declare $allen_chat2_movie = "">>
 <<declare $allen_chat2_said_yes = false>>
@@ -229,4 +231,20 @@ title: Allen_Chat1AskOut_Movies
     <<set $allen_chat2_said_wow to true>>
     Allen: ..
     Allen: ill take that as excitement
+===
+
+title: Allen_Chat1AskOutOtherwise
+---
+Allen: hey {$profile_name_lower}
+Allen: sorry. long week at the store
+<<wait 2>>
+Allen: i don't think i'm up for much right now
+Allen: hope jam city's treating u ok
+
+-> Thanks, Allen. You too.
+    Allen: :-)
+-> Did you finish your movie? <<if $allen_chat1_promised_ending>>
+    Allen: yea
+    Allen: same ending as the other eight times
+-> Okay. Take care.
 ===

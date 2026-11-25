@@ -30,6 +30,7 @@ Iris: you work nights too or are you just up?
 Iris: by the old cinema. been in?
 
 -> No. What's it like?
+    <<set $iris_affection to $iris_affection + 1>>
     Iris: small and dark and a little sticky. i love it
     -> Music any good?
         Iris: there's a piano my friend plays sometimes. otherwise it's usually my phone
@@ -49,6 +50,7 @@ Iris: by the old cinema. been in?
         -> Must've been somewhere else.
             Iris: must've
     -> Actually no. I walk past it a lot.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_grapevine_bluff to "confessed">>
         Iris: big difference. walking past is free
 -> Why? Have you been looking for me?
@@ -63,6 +65,7 @@ Iris: by the old cinema. been in?
 <<if has_interest("vinyl")>>
     Iris: saw vinyl on your profile. what do you actually put on when somebody comes over?
     -> Whatever was already on. Picking something feels too obvious.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "music">>
         Iris: see i'd notice if you got up to change it
         -> Maybe I'd want you to notice. #risky
@@ -70,6 +73,7 @@ Iris: by the old cinema. been in?
         -> This is why I leave it alone.
             Iris: yeah. you've thought about this
     -> I let them pick. I like seeing what they reach for.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "pick">>
         Iris: i'd be there all night. i'm terrible at picking when somebody's watching
     -> Honestly I mostly like the covers.
@@ -83,9 +87,11 @@ Iris: by the old cinema. been in?
         Iris: saw fashion on your profile. do you ever buy something that's already kind of falling apart?
     <<endif>>
     -> Depends. What did you buy?
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "sweater">>
         Iris: black knit sweater. there's a loose bit at the cuff i can't leave alone
         -> Stop pulling on it, Iris.
+            <<set $iris_affection to $iris_affection + 1>>
             Iris: wasn't pulling on it until you said that
         -> How much sleeve have you got left?
             Iris: plenty. ask me again after my shift
@@ -103,11 +109,13 @@ Iris: by the old cinema. been in?
         Iris: you do pottery? can i see something you made?
     <<endif>>
     -> God no. I want people to think I'm good.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "studio">>
         Iris: same. at jisd i used to clear my table every time somebody came over
         Iris: looked like i never did any work
         <<detour Iris_Chat1_JISD>>
     -> Yeah. I'll even show you the messy stuff.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "studio">>
         Iris: you'd love my kitchen. there's half a necklace on the table and the other half's anybody's guess
     -> Maybe when I have something I like.
@@ -115,6 +123,7 @@ Iris: by the old cinema. been in?
 <<elseif has_interest("cinema")>>
     Iris: you put cinema. do you actually go to the one by the bar?
     -> By myself, usually.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "cinema">>
         Iris: same. no one leaning over asking what they missed
         -> Exactly. We can talk after.
@@ -129,9 +138,11 @@ Iris: by the old cinema. been in?
 <<else>>
     Iris: what've you been up to tonight?
     -> Unpacking. Found my speakers before I found my sheets.
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "music">>
         Iris: yeah i'd have opened that box first too
     -> Listening to music. How much say do you get in what plays there?
+        <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "pick">>
         Iris: if i'm closing alone? all of it. sometimes that's the best part of the shift
         -> So the last song's for you.
@@ -155,6 +166,7 @@ Iris: half my rings used to be other rings
 -> Don't you miss the old ones?
     Iris: sometimes. probably should've taken pictures
 -> Is that what you do with people too?
+    <<set $iris_affection to $iris_affection + 1>>
     Iris: only the boring ones
 
 <<wait 2>>
@@ -163,6 +175,7 @@ Iris: back. sorry, had to close a tab
 -> You're fine. How long are you stuck there?
     Iris: half an hour if i get on with it
     -> I'll let you work. Hope the last half hour goes quick.
+        <<set $iris_affection to $iris_affection + 1>>
         Iris: thanks. it's usually the bit that drags
     -> Be honest. Am I holding you up?
         Iris: i know how to put my phone down
@@ -171,6 +184,7 @@ Iris: back. sorry, had to close a tab
             <<set $iris_thread to "phone">>
         <<endif>>
 -> Do you ever wear the stuff you make?
+    <<set $iris_affection to $iris_affection + 1>>
     Iris: most of it. i made a ring too big for my thumb once. it's a keychain now
     <<if $iris_thread == "">>
         <<set $iris_thread to "studio">>
@@ -187,8 +201,10 @@ Iris: back. sorry, had to close a tab
 -> Could come keep you company. #risky
     Iris: please don't. the place is empty. my manager would make me serve you
     -> Fair. Off the clock's better anyway.
+        <<set $iris_affection to $iris_affection + 1>>
         Iris: considerably
     -> I'd tip well.
+        <<set $iris_affection to $iris_affection - 1>>
         Iris: i get paid to be nice to people who tip. i don't think that's what you're after
         <<set $iris_thread to "">>
         <<set $iris_follow_up to false>>

@@ -27,6 +27,7 @@ A local. #prompt
     Allen: some of them
     Allen: the good ones r secret for a reason
 -> Did you miss it while you were gone?
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ..
     Allen: the dumplings. mostly
 
@@ -48,6 +49,7 @@ Allen: my focus is u now
 
 He paused his movie for you. #prompt
 -> What movie?
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: "the burrow". comfort/sad movie
     Allen: ninth watch
 -> Your bio is just computer specs.
@@ -86,10 +88,12 @@ Allen: next one. do u stay for the credits at the end of every movie
 
 Credits? #prompt
 -> Always. It's respectful.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: mm
     Allen: i bet u thank bus drivers too
     Allen: (compliment)
 -> Never. I'm out the door.
+    <<set $allen_affection to $allen_affection - 1>>
     Allen: so u leave parties without saying bye
     Allen: haha sorry jk
 -> Only if there's a scene after.
@@ -101,12 +105,14 @@ Allen: would u rather watch a movie in a theater or on the couch?
 
 Theater or couch? #prompt
 -> Theater. Big screen.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: correct
     Allen: u get the whole room. like the guy who claps alone before the credits
     <<set $allen_chat1_theater to true>>
 -> Couch. Blanket. Snacks.
     Allen: ok fair
 -> Depends who I'm with. <<if $player_charm >= 5>> #approach:charm #sticker:heh
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ..
     Allen: noted
     Allen: very noted
@@ -130,6 +136,7 @@ Thinking about problems? #prompt
     Allen: the kind with an answer
     Allen: those r rare
 -> That's a very you answer.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: :-)
     Allen: i'll take that
 
@@ -173,6 +180,7 @@ Allen: god
 <<wait 1.5>>
 -> So what happened?
 -> You don't have to tell me.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: its ok
     Allen: i want to
 
@@ -192,10 +200,12 @@ He told you a lot. #prompt
     Allen: signed an nda. sorry
     Allen: lets just say it doesn't do what they say it does
 -> That took guts. <<if $player_nerve >= 5>> #approach:nerve
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ..
     Allen: thanks
     Allen: :-)
 -> That sounds lonely. <<if $player_empathy >= 5>> #approach:empathy
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ..
     Allen: a little
     Allen: this helps though
@@ -208,6 +218,7 @@ Allen: and i should finish my movie
 He has to go. #prompt
 
 -> Tell me how it ends tomorrow.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: deal
     Allen: even tho its my ninth time
     <<set $allen_chat1_promised_ending to true>>
@@ -217,6 +228,7 @@ Allen: i'll text u tomorrow, {$profile_name_lower}
 
 Say goodnight. #prompt
 -> I'd like that. Night, Allen.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ok good
     Allen: night {$profile_name_lower}
 -> Sleep well.
@@ -243,10 +255,12 @@ Weird ones? #prompt
     Allen: it doesn't love her back. it just gives her chips
     Allen: its beautiful
 -> Recommend me one.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: i have one in mind
     Allen: ill tell u tomorrow
     <<set $allen_chat1_asked_rec to true>>
 -> I love horror. #sticker:happy
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: oh wow
     Allen: careful. ill remember that
     <<set $allen_chat1_loves_horror to true>>
@@ -265,6 +279,7 @@ What are you weirdly good at? #prompt
     Allen: plz teach me
     Allen: i can't sleep right
 -> Finding the best seat on the bus.
+    <<set $allen_affection to $allen_affection + 1>>
     Allen: ah
     Allen: but doesn't that depend on the direction the bus is going?
     Allen: i like sitting on the right side when i go from my apartment to work in the morning

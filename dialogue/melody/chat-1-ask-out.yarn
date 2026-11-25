@@ -1,6 +1,8 @@
 title: Melody_Chat1AskOut
 chat: 2
 slot: morning
+requires: melody_affection >= 3
+otherwise: Melody_Chat1AskOutOtherwise
 ---
 <<declare $melody_chat2_said_yes = false>>
 <<declare $melody_sent_song = false>>
@@ -210,4 +212,22 @@ Say bye. #prompt
 -> Don't chicken out. <<if $melody_chat2_said_yes>> #sticker:heh
     Melody: i won't, {$profile_name}!!
     Melody: probably
+===
+
+title: Melody_Chat1AskOutOtherwise
+---
+Melody: hiii {$profile_name}
+Melody: sorry i've been kinda quiet!! this week got super busy
+Melody: i'm barely off my computer >.<
+<<wait 2>>
+Melody: i don't think i'm gonna have time to hang out for a while
+Melody: but it was really nice talking to u ^^
+
+-> No worries. Good luck with everything.
+    Melody: ty!! take care okay
+-> Did I say something wrong?
+    Melody: no!! it's not u
+    <<wait 2>>
+    Melody: it's just a lot right now
+-> Okay.
 ===

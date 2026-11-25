@@ -12,12 +12,15 @@ Melody: sorry, i'm really bad at openers!! haha
 
 Say something back to her! #prompt
 -> That was a pretty good opener, actually
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: you're just saying that!!
     Melody: ...but thank u ^\/\/\/^
 -> Hi Melody! #sticker:happy
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: hiii!!
     Melody: ^_^
 -> Don't worry, I'm worse
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: impossible.
     Melody: but thank u for making me feel better hehe
 -> hiii~ ^_^ #sticker:happy
@@ -32,8 +35,10 @@ Melody: i made tea. this felt like a tea convo ^^
 
 She made tea for this. #prompt
 -> What kind?
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: peach oolong! it's my comfort one
 -> I should've made some too.
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: go!! i'll wait
     Melody: ...i'm not going anywhere hehe
 -> I'm honored. #sticker:heh
@@ -62,6 +67,7 @@ Well? How is it? #prompt
     -> Napping. Probably twice.
         Melody: a double nap day. huge W
 -> Better now.
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: okayyy that was smooth!! i'll allow it
     Melody: mine too, for the record >\/\/\/<
     Melody: but wait. what was it before "now"
@@ -126,6 +132,7 @@ Well? How is it? #prompt
         Melody: that's okay, i play enough for both of us haha
         <<set $melody_knows_player_games to false>>
     -> I love gaming! #sticker:nerd
+        <<set $melody_affection to $melody_affection + 1>>
         Melody: yay!
         Melody: okay we're gonna get along
         <<set $melody_knows_player_games to true>>
@@ -198,10 +205,12 @@ Quick quick. Think about your favorite games. #prompt
     Melody: i'm at 80 pity on jamshin impact and i lost my last two 50/50s
     <<set $melody_chat1_genre to "gacha">>
 -> Story games, I like when they make me cry!
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: wait same
     Melody: i play them too!
     <<set $melody_chat1_genre to "story">>
 -> Honestly, anything
+    <<set $melody_affection to $melody_affection - 1>>
     Melody: what a nonanswer you fucking bum
     <<set $melody_chat1_genre to "anything">>
 ===
@@ -217,6 +226,7 @@ Be honest. #prompt
 -> Depends who's on my team.
     Melody: that's somehow worse
 -> ...I'm one of those people
+    <<set $melody_affection to $melody_affection - 1>>
     Melody: thank you for your honesty
     Melody: ur on timeout
 ===
@@ -278,6 +288,7 @@ Melody: especially since you're so cute ^_^
 
 Wow, she flirted with you. #prompt
 -> I'm glad you did!
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: hehe :D
     Melody: me too
 -> Why does waiting feel silly?
@@ -286,6 +297,7 @@ Wow, she flirted with you. #prompt
     Melody: i'm suuuper bold.
     Melody: (im NOT!!!)
 -> You're cute too. #sticker:shy #risky
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: ><
     Melody: ok going afk for a sec
     <<wait 3>>
@@ -306,10 +318,12 @@ Melody: like a collection! ^^
 
 She draws people? #prompt
 -> Why everyone?
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: hmmm >.>
     Melody: i guess just for like, sentimental purposes
     Melody: it's how i remember people. the real them
 -> Can you draw me?
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: hmmmm maybeee :3
     Melody: you gotta earn it though!! i only draw ppl i like
     Melody: and ppl i know a little. so. keep talking to me
@@ -364,6 +378,7 @@ What's something she wouldn't know? #prompt
     Melody: chat that's actually a huge flex
     Melody: i'm putting that on ur profile in my head
 -> I'm actually kind of nervous right now. #sticker:shy
+    <<set $melody_affection to $melody_affection + 1>>
     Melody: oh!!
     Melody: ...okay that makes me feel a lot better actually
     Melody: ur doing really good, {$profile_name}. for the record ^^
@@ -381,6 +396,7 @@ Melody: ooh music!! okay
 
     Soft seams? #prompt
     -> I love that album! #sticker:happy
+        <<set $melody_affection to $melody_affection + 1>>
         Melody: WAIT. no way
         Melody: ok fav song? actually no don't tell me. tell me in person
         // TODO QUEST: find out who is softseams
