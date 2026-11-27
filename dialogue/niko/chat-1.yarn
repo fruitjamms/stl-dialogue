@@ -25,7 +25,7 @@ Applying? #prompt
     Niko: And I buy the first round
 -> I'll need to see some references. <<if $player_wit >= 5>> #approach:wit
     <<set $niko_affection to $niko_affection + 1>>
-    Niko: HAHAHA
+    Niko: HAHAHA #react:xD
     Niko: My mom says I'm a delight. Next
 
 Niko: Question one. What's ur song
@@ -48,7 +48,7 @@ Pick your song. #prompt
     <<set $niko_chat1_song to "rap">>
 -> Whatever you pick for me.
     <<set $niko_affection to $niko_affection + 1>>
-    Niko: Oh u should NOT have said that
+    Niko: Oh u should NOT have said that #react:evil
     Niko: I have a list
     <<set $niko_chat1_song to "niko_picks">>
 
@@ -57,7 +57,7 @@ Niko: Question two. Prior experience
 Any experience? #prompt
 -> I'm banned from a karaoke bar.
     <<set $niko_affection to $niko_affection + 1>>
-    Niko: HAHAHAHAHAH WHAT?!?!
+    Niko: HAHAHAHAHAH WHAT?!?! #react:xD
     Niko: No. Don't tell me. Tell me in person
     Niko: I need to see ur face when u say it
     <<set $niko_knows_player_banned to true>>
@@ -107,7 +107,7 @@ Where were you? #prompt
     <<detour Niko_Chat1_FlipIt>>
     Niko: Ok. Back to me. Final question
 -> Is this your second energy drink tonight?
-    Niko: I'm a medical professional
+    Niko: I'm a medical professional #react:sus
     Niko: Don't do what I do
     Niko: Ok. Question three
 -> What color?
@@ -203,7 +203,7 @@ Ask him one thing. #prompt
     Niko: So. That
     He did Elvis. #prompt
     -> That's really sweet.
-        Niko: Ok don't make it weird
+        Niko: Ok don't make it weird #react:sheepish
         Niko: ...Thank u
     -> Do the Elvis for me.
         <<set $niko_affection to $niko_affection + 1>>
@@ -233,11 +233,11 @@ Ask him one thing. #prompt
         Niko: Not funny
         Niko: (It's very funny)
     -> Did you get them back?
-        Niko: Idk who they r but.
+        Niko: Idk who they r but. #react:evil
         Niko: Revenge is in progress.
     -> You probably did look distinguished.
         <<set $niko_affection to $niko_affection + 1>>
-        Niko: Thank u. Finally someone gets it
+        Niko: Thank u. Finally someone gets it #react:coolguy
 ===
 
 title: Niko_Chat1_AboutYou

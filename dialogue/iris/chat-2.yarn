@@ -40,7 +40,7 @@ otherwise: Iris_Chat2Otherwise
 <<elseif $iris_thread == "cinema">>
     Iris: passed the cinema and thought of you. anything worth seeing this week?
     -> Depends. Are we sitting together?
-        Iris: asked you for a film and you're already assigning seats
+        Iris: asked you for a film and you're already assigning seats #react:sus
     -> Couldn't tell you. What are you in the mood for?
         Iris: something short. i always want to leave about twenty minutes before the end
 <<elseif $iris_thread == "pick" || $iris_thread == "music">>
@@ -55,7 +55,7 @@ otherwise: Iris_Chat2Otherwise
 <<elseif $iris_thread == "limes">>
     Iris: cut the limes early today. thought i'd save you the trouble of asking
     -> And yet here you are.
-        Iris: yeah yeah
+        Iris: yeah yeah #react:bruh
     -> Better things to do tonight?
         Iris: currently? no. don't look too pleased
 <<else>>
@@ -76,7 +76,7 @@ otherwise: Iris_Chat2Otherwise
     Iris: needed evenings. had classes during the day
     Iris: kept meaning to find something else but i like the hour after close. get to hear a whole song without somebody asking me what's in the gin and tonic
     -> Gin? Tonic?
-        Iris: look at you. practically trained
+        Iris: look at you. practically trained #react:coolguy
     -> What do you put on when they've all gone?
         Iris: usually whatever i bought that week. nicer to hear it on the big speakers
 -> Are you easier to talk to in person?
@@ -101,7 +101,7 @@ Iris: i'm going back saturday before work. you could come, if you want
         <<set $iris_chat2_said_yes to true>>
         Iris: okay. meet you by the old cinema
     -> Nah. I just wanted to hear you call it a date.
-        Iris: could've just taken the compliment
+        Iris: could've just taken the compliment #react:bruh
         <<set $iris_chat2_offer_closed to true>>
     -> No thanks.
         Iris: okay. thanks for being upfront
@@ -117,7 +117,7 @@ Iris: i'm going back saturday before work. you could come, if you want
     Iris: you're welcome to ask me somewhere yourself
     -> Coffee after? My treat.
         <<set $iris_chat2_said_yes to true>>
-        Iris: records then coffee. look at you making plans
+        Iris: records then coffee. look at you making plans #react:blush
     -> I kinda liked you doing the asking.
         Iris: yeah i noticed. once was plenty
         <<set $iris_chat2_offer_closed to true>>

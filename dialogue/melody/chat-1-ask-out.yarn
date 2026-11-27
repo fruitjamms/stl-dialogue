@@ -49,7 +49,7 @@ She sounds wrecked. #prompt
         Melody: my brain was still going a million miles an hour
     <<endif>>
 -> You texted me first thing? #sticker:heh
-    Melody: ...maybe
+    Melody: ...maybe #react:sheepish
     Melody: shush. i'm too tired to be embarrassed
 
 Melody: also my voice is kinda gone lol
@@ -119,11 +119,11 @@ Melody: it's a card game with little creatures. have you played?
 
 Blooblets? What a stupid name… #prompt
 -> I'd beat you! #sticker:heh
-    Melody: oh really?
+    Melody: oh really? #react:evil
 -> Never, but I learn fast. #sticker:nerd
     Melody: omgomg i can teach u!!
 -> Isn't that the kids game?
-    Melody: hey!! it's for everyone.
+    Melody: hey!! it's for everyone. #react:angry
     Melody: the little guys have feelings {$profile_name}
 -> Who named it that?
     Melody: a genius. that's who
@@ -165,7 +165,7 @@ She's waiting… #prompt
     Melody: ty for telling me
     <<set $melody_chat2_said_yes to false>>
 -> Only if you let me win.
-    Melody: absolutely not.
+    Melody: absolutely not. #react:evil
     Melody: skill issue
     Melody: ...okay maybe one round
     Melody: it's a date!!
@@ -174,7 +174,7 @@ She's waiting… #prompt
     Melody: ...maybe??
     Melody: is that okay or are we going too fast >.<
     -> It's more than okay. #sticker:happy
-        Melody: okay!! good!! great
+        Melody: okay!! good!! great #react:hearteyes
         Melody: i'm gonna be thinking about this all week
         <<set $melody_chat2_said_yes to true>>
     -> Let's call it a hangout for now.
@@ -208,7 +208,7 @@ Say bye. #prompt
 -> Take a nap after.
     Melody: a post-tart nap. ok that's the plan
 -> Bye bye ^_^ #sticker:happy
-    Melody: omg u used one!! byeee ^_^
+    Melody: omg u used one!! byeee ^_^ #react:blush
 -> Don't chicken out. <<if $melody_chat2_said_yes>> #sticker:heh
     Melody: i won't, {$profile_name}!!
     Melody: probably

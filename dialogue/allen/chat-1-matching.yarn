@@ -113,7 +113,7 @@ Theater or couch? #prompt
     Allen: ok fair
 -> Depends who I'm with. <<if $player_charm >= 5>> #approach:charm #sticker:heh
     <<set $allen_affection to $allen_affection + 1>>
-    Allen: ..
+    Allen: .. #react:blush
     Allen: noted
     Allen: very noted
 
@@ -201,7 +201,7 @@ He told you a lot. #prompt
     Allen: lets just say it doesn't do what they say it does
 -> That took guts. <<if $player_nerve >= 5>> #approach:nerve
     <<set $allen_affection to $allen_affection + 1>>
-    Allen: ..
+    Allen: .. #react:sheepish
     Allen: thanks
     Allen: :-)
 -> That sounds lonely. <<if $player_empathy >= 5>> #approach:empathy
@@ -289,7 +289,7 @@ What are you weirdly good at? #prompt
     <<wait 2>>
     Allen: ...sorry for that
 -> Picking the ripest fruit.
-    Allen: ..
+    Allen: .. #react:sus
     Allen: dont say that to a grocery guy unless u mean it
     Allen: ill quiz u
 -> My actual job, honestly. And they pay me. <<if $profile_job != "">>

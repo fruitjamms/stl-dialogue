@@ -43,7 +43,7 @@ Iris: by the old cinema. been in?
         Iris: huh. next time say hi then
     -> By the stage.
         <<set $iris_grapevine_bluff to "stage">>
-        Iris: we don't have a stage
+        Iris: we don't have a stage #react:sus
         -> Okay, never been. I wanted it to sound like I go places.
             <<set $iris_grapevine_bluff to "confessed">>
             Iris: you could've just said no. i was gonna tell you about the place
@@ -92,7 +92,7 @@ Iris: by the old cinema. been in?
         Iris: black knit sweater. there's a loose bit at the cuff i can't leave alone
         -> Stop pulling on it, Iris.
             <<set $iris_affection to $iris_affection + 1>>
-            Iris: wasn't pulling on it until you said that
+            Iris: wasn't pulling on it until you said that #react:evil
         -> How much sleeve have you got left?
             Iris: plenty. ask me again after my shift
     -> Send me a picture of the damage.
@@ -111,7 +111,7 @@ Iris: by the old cinema. been in?
     -> God no. I want people to think I'm good.
         <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_thread to "studio">>
-        Iris: same. at jisd i used to clear my table every time somebody came over
+        Iris: same. at jisd i used to clear my table every time somebody came over #react:sheepish
         Iris: looked like i never did any work
         <<detour Iris_Chat1_JISD>>
     -> Yeah. I'll even show you the messy stuff.
@@ -192,7 +192,7 @@ Iris: back. sorry, had to close a tab
 -> Do you usually text people from behind the bar?
     Iris: usually get as far as hey and go back to cutting limes
     -> How are the limes looking?
-        Iris: still whole
+        Iris: still whole #react:bruh
         <<if $iris_thread == "">>
             <<set $iris_thread to "limes">>
         <<endif>>

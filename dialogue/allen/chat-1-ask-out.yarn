@@ -50,7 +50,7 @@ The grumpy grocery guy? #prompt
 
     The rats won. #prompt
     -> Good for the rats.
-        Allen: they earned it
+        Allen: they earned it #react:coolguy
     -> Ninth time and you're still invested?
         Allen: more every time
 <<endif>>
@@ -127,7 +127,7 @@ He's asking you out. #prompt
     Allen: cool. ok.
     <<set $allen_chat2_said_yes to true>>
 -> Only if I can grab your arm at the scary parts. #sticker:shy
-    Allen: ..
+    Allen: .. #react:blush
     Allen: that can be arranged
     <<set $allen_chat2_said_yes to true>>
 -> Is this a date? <<if $player_nerve >= 5>> #approach:nerve #risky
@@ -192,7 +192,7 @@ Say bye. #prompt
 -> Go save the soft ones.
     Allen: on it.
 -> Bye, grumpy grocery guy. #sticker:heh
-    Allen: neutral grocery guy.
+    Allen: neutral grocery guy. #react:bruh
     Allen: bye {$profile_name_lower}
 -> Don't dream about frogs. <<if $allen_chat2_said_yes && $allen_chat2_movie == "frown">> #sticker:heh
     Allen: i'm at work. i'll dream about frogs later

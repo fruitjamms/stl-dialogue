@@ -13,7 +13,7 @@ Melody: sorry, i'm really bad at openers!! haha
 Say something back to her! #prompt
 -> That was a pretty good opener, actually
     <<set $melody_affection to $melody_affection + 1>>
-    Melody: you're just saying that!!
+    Melody: you're just saying that!! #react:blush
     Melody: ...but thank u ^\/\/\/^
 -> Hi Melody! #sticker:happy
     <<set $melody_affection to $melody_affection + 1>>
@@ -65,7 +65,7 @@ Well? How is it? #prompt
         Melody: that's so nice!! ^_^
         Melody: my room is... not like that rn
     -> Napping. Probably twice.
-        Melody: a double nap day. huge W
+        Melody: a double nap day. huge W #react:coolguy
 -> Better now.
     <<set $melody_affection to $melody_affection + 1>>
     Melody: okayyy that was smooth!! i'll allow it
@@ -93,7 +93,7 @@ Well? How is it? #prompt
     Melody: what's your least fav box to unpack
     What box is the most annoying? #prompt
     -> The kitchen box. So many forks.
-        Melody: why does everyone own 40 forks
+        Melody: why does everyone own 40 forks #react:xD
     -> I can't find my bed frame.
         Melody: so i guess ur on a floor mattress rn?
         Melody: or air bed?
@@ -199,7 +199,7 @@ Quick quick. Think about your favorite games. #prompt
     Melody: i got to the first boss and then just stopped playing
     <<set $melody_chat1_genre to "hard">>
 -> Gacha games.
-    Melody: oh… ew. this might not work after all!
+    Melody: oh… ew. this might not work after all! #react:disgust
     Melody: just kidding… HAHAHA
     Melody: i play them too!
     Melody: i'm at 80 pity on jamshin impact and i lost my last two 50/50s
@@ -222,7 +222,7 @@ Melody: are you nice on the mic? or are you one of those people
 
 Be honest. #prompt
 -> I'm nice!
-    Melody: that's what they all say.
+    Melody: that's what they all say. #react:sus
 -> Depends who's on my team.
     Melody: that's somehow worse
 -> ...I'm one of those people
@@ -298,7 +298,7 @@ Wow, she flirted with you. #prompt
     Melody: (im NOT!!!)
 -> You're cute too. #sticker:shy #risky
     <<set $melody_affection to $melody_affection + 1>>
-    Melody: ><
+    Melody: >< #react:blush
     Melody: ok going afk for a sec
     <<wait 3>>
     Melody: ok i'm back
@@ -359,7 +359,7 @@ What's something she wouldn't know? #prompt
 -> I can't whistle.
     Melody: wait try rn
     -> I'm trying. Nothing's happening.
-        Melody: HAHAHA
+        Melody: HAHAHA #react:xD
         Melody: i'm imagining it and it's very cute ^_^
     -> I refuse.
         Melody: ok fair. i'll make u do it in person ^_^
@@ -368,7 +368,7 @@ What's something she wouldn't know? #prompt
 -> I talk to my plants.
     Melody: what do u say to them??
     -> Mostly encouragement.
-        Melody: awww that's so sweet!! T_T
+        Melody: awww that's so sweet!! T_T #react:hearteyes
     -> I tell them about my day.
         Melody: so they know more about u than i do. rude!!
         Melody: i'm gonna catch up. watch
@@ -397,7 +397,7 @@ Melody: ooh music!! okay
     Soft seams? #prompt
     -> I love that album! #sticker:happy
         <<set $melody_affection to $melody_affection + 1>>
-        Melody: WAIT. no way
+        Melody: WAIT. no way #react:hearteyes
         Melody: ok fav song? actually no don't tell me. tell me in person
         // TODO QUEST: find out who is softseams
     -> Never heard of them.
