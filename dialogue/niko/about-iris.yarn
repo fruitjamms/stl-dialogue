@@ -1,0 +1,22 @@
+title: Niko_AboutIris
+---
+Niko: Ok so
+Niko: My brother's friend Iris. Bartends at the Grapevine
+Niko: Did u go out with her
+
+How does he know? #prompt
+-> I did. How do you know that?
+    Niko: Jam City is like nine people and a bus
+    Niko: Taso tells me everything. He thinks it's a fun fact
+    -> Is that weird for you?
+        <<set $niko_affection to $niko_affection + 1>>
+        Niko: Nah she's cool. She made Taso a ring once
+        Niko: He wears it to work
+        Niko: Just know I'm better at karaoke
+    -> Are you jealous?
+        Niko: Of Iris?? She has never once sung at work
+        Niko: ...a little jealous
+-> Maybe. Why?
+    Niko: No reason
+    Niko: Just that I'm better at karaoke
+===

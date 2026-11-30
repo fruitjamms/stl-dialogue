@@ -1,0 +1,24 @@
+title: Melody_AfterStream
+---
+Melody: ok random question
+Melody: someone named {$profile_name} said hi on my stream
+Melody: was that u?? (o_o)
+
+She noticed. #prompt
+-> That was me.
+    <<set $melody_affection to $melody_affection + 1>>
+    Melody: omg!!
+    Melody: i almost spat out my tea
+    Melody: did u stay for the whole thing??
+    -> Most of it. You're good at that.
+        <<set $melody_affection to $melody_affection + 1>>
+        Melody: stoppp #react:blush
+        Melody: chat was kinda quiet tho. i think the algorithm hates me this week
+    -> A bit. I had to sleep.
+        Melody: fair!! it went pretty late
+        Melody: chat was kinda quiet anyway. i think the algorithm hates me this week
+-> Lots of people have that name.
+    Melody: hmm. suspicious
+    Melody: well if u see them tell them thank u
+    Melody: chat was kinda quiet. they made my night
+===

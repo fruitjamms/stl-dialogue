@@ -1,0 +1,18 @@
+title: Iris_AboutNiko
+---
+Iris: so you were at the grapevine
+Iris: i was the one pouring
+Iris: you and taso's little brother did a whole duet
+
+She saw. #prompt
+-> You saw that?
+    Iris: everyone saw that. it was very loud
+    -> Was it bad?
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: it was terrible. i liked it
+    -> I didn't see you there.
+        Iris: nobody sees the bartender. that's the job
+-> Are you mad?
+    Iris: no. we've been on one date. sing with whoever you want
+    Iris: just tip next time
+===
