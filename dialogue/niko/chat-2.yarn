@@ -1,8 +1,200 @@
 title: Niko_Chat2
 chat: 2
-slot: evening
-requires: niko_chat1_said_yes
+slot: morning
 ---
-// TODO: Replace this placeholder with dialogue.
-<<stop>>
+<<declare $niko_chat2_just_listening = false>>
+<<declare $niko_chat2_prefers_listening = false>>
+Niko: Off shift. As promised
+Niko: Room 6 wanted to know what time it was
+Niko: Twice?!
+Niko: Second time he told me about his grandson first
+Niko: I'm home now tho
+Niko: Taking my shoes off as I type
+
+Text him back. #prompt
+-> You actually remembered.
+    Niko: I said I would #react:xd
+-> Did you tell him what time it was?
+    Niko: It was 5:13 by the time he finished telling me about the grandson #react:xd
+    Niko: He plays the drum really well apparently
+-> You sound exhausted. We can talk later.
+    <<set $niko_trust to $niko_trust + 1>>
+    Niko: I am. But I didn't want u thinking I disappeared #react:xd
+    Niko: I wanna chat mpre
+    Niko: Then i'll sleep zzz
+-> You still have a question for me?
+    Niko: Yup #react:xd
+
+Niko: Anyway, q three:
+Niko: Imagine this
+Niko: We're onstage and I forget every word in the second verse
+Niko: What do u do?
+
+What do you do? #prompt
+-> I sing the next line until you catch up.
+    <<set $niko_trust to $niko_trust + 1>>
+    <<set $niko_affection to $niko_affection + 1>>
+    Niko: U'd cover for me? #react:evil
+-> I make up new words and hope you join in.
+    <<set $niko_affection to $niko_affection + 1>>
+    Niko: Oh I'd join in
+-> You keep the mic and I start dancing  <<if $player_wit >= 5>> #approach:wit
+    <<set $niko_affection to $niko_affection + 1>>
+    Niko: Wtf LOL #react:xD
+    Niko: Actually I want to see that
+-> I freeze too. We're going down together.
+    Niko: Nah not u boutta pretend for me #react:xD
+    Niko: Two people forgetting the words looks intentional, right?
+    Niko: Toooootally
+
+Niko: Well
+Niko: That was the last question
+Niko: Interviews go both ways so
+Niko: Ask me one before I fall asleep. Im already falling asleep zzz
+
+Ask Niko something. #prompt
+-> Why did you become a nurse?
+    Niko: The free scrubs
+    Niko: And the energy drinks are tax deductible
+    Niko: (They're not)
+    <<wait 3>>
+    Niko: Lady last week was terrified before surgery. Like shaking
+    Niko: So I did my Elvis impression while I put her IV in
+    Niko: She laughed so hard her monitor started beeping
+    Niko: She asked for me on her way out
+    Niko: So. That's a pretty big part of it
+    He did Elvis. #prompt
+    -> That's a pretty good answer.
+        <<set $niko_trust to $niko_trust + 1>>
+        Niko: Don't tell anyone I gave a serious answer #react:sheepish
+        Niko: She was singing Elvis back at me by the end
+    -> I need to hear the Elvis impression.
+        <<set $niko_affection to $niko_affection + 1>>
+        Niko: Hahaha..... Maybe #react:sheepish
+        Niko: Hard to demonstrate over text
+-> Why karaoke?
+    Niko: Well. My family really liked karaoke. I grew up in a karaoke household.
+    Niko: But first time I went out on my own was right after my first day working 3 nights in a row
+    Niko: I was still wearing my work shoes
+    Niko: I sang with strangers and forgot what time it was
+    Niko: I love forgetting what time it is and just havin fun
+    Niko: And what better time to forget than in this day and age?!!!!
+    -> Are you still wearing those work shoes rn?
+        Niko: ...Yes
+        Niko: Ok NOW they're off
+    -> Sounds like you needed that night.
+        <<set $niko_trust to $niko_trust + 1>>
+        Niko: Yeah #react:sheepish
+        Niko: Think I could use another one
+-> What do you do when you're not working?
+    Niko: Thursdays and Sundays I'm free
+    Niko: Fridays and Saturdays I'm out
+    Niko: Like OUT out. Home when the sun's up
+    His days off. #prompt
+    -> What does "OUT out" mean?
+        Niko: Yk
+        Niko: Music too loud to talk over
+        Niko: Getting fried chicken at 2AM cus its the only place open and ur starving
+        Niko: Whatever
+    -> When do you sleep?
+        Niko: Afternoons
+        Niko: Speaking of which, I am doing that very soon bae
+    -> Take me with you sometime. #risky
+        <<set $niko_affection to $niko_affection + 1>>
+        Niko: U can't handle it #react:evil
+        Niko: Kidding
+        Niko: I'm gonna take u up for that
+
+Niko: Another last question from me:
+<<wait 2>>
+Niko: What's something I should know about u before we share a mic?
+
+Tell him something. #prompt
+-> I just moved here.
+    Niko: Oh ur new new. How's it been?
+    How's the move? #prompt
+    -> I'm still figuring out where to go.
+        Niko: I know a place u might like
+        Niko: I can introduce u to people if u want
+    -> A little lonely, honestly.
+        <<set $niko_trust to $niko_trust + 1>>
+        Niko: Yeah I get it
+        Niko: A new place can be like that
+        Niko: I know somewhere u can hang out without having to meet the whole room
+    -> Good so far. I could use a night out.
+        Niko: Good
+        Niko: I know exactly where to take u
+-> I stay up way too late too.
+    <<set $niko_affection to $niko_affection + 1>>
+    Niko: Mmm night owl too. Gotcha
+-> I'd rather listen than be onstage.
+    Niko: Then we can start with a table near the stage
+    Niko: No mic unless u want one
+    <<set $niko_chat2_prefers_listening to true>>
+    <<set $niko_trust to $niko_trust + 1>>
+
+Niko: Okay. I think I've got my answer
+<<if $niko_chat2_prefers_listening>>
+    Niko: No audition needed. I still want u there
+<<elseif $niko_affection >= 3>>
+    Niko: Congratulations. U got the job
+<<else>>
+    Niko: I think the final round should be in person
+<<endif>>
+<<if !$niko_chat2_prefers_listening>>
+    <<if $niko_knows_player_banned>>
+        Niko: Even with the criminal record
+    <<elseif $niko_chat1_song == "ballad">>
+        Niko: Even with the ballad
+    <<endif>>
+<<endif>>
+// TODO: confirm the grapevine has a karaoke night with iris's lore
+Niko: Thursday. The Grapevine. Karaoke night
+Niko: I'll go first if u want. Or we can just listen
+<<if $niko_chat1_song == "niko_picks">>
+    Niko: I'm still bringing the list
+<<endif>>
+
+Go with him? #prompt
+-> I'm in. Save me a mic.
+    Niko: YES ok
+    Niko: I'll warn the room
+    <<set $niko_chat1_date_spot to "grapevine">>
+    <<set $niko_chat1_said_yes to true>>
+-> Only if you go first.
+    Niko: Obviously
+    Niko: U can join me when you're ready
+    <<set $niko_chat1_date_spot to "grapevine">>
+    <<set $niko_chat1_said_yes to true>>
+-> I could come, but I'm not singing.
+    Niko: Deal. No ambush duets
+    Niko: I still get to show u my chair choreography
+    <<set $niko_chat2_just_listening to true>>
+    <<set $niko_chat1_date_spot to "grapevine">>
+    <<set $niko_chat1_said_yes to true>>
+-> No thanks. I'll pass.
+    Niko: Ok. Thanks for telling me
+    Niko: I'll retire ur application
+    <<set $niko_chat1_said_yes to false>>
+
+<<if $niko_chat1_said_yes>>
+    <<invite niko "Karaoke night" grapevine night thursday>>
+    <<if $niko_invite_day == "">>
+        Niko: Thursday's out? Ok. I'll find u another night
+    <<else>>
+        Niko: Good. I'll see u there
+    <<endif>>
+<<endif>>
+
+Niko: I'm going to sleep before I text room 6 by accident
+
+Say bye. #prompt
+-> Sleep well, Niko.
+    Niko: Night {$profile_name}
+-> I hope you dream of clocks.
+    Niko: If room 6 is in the dream I'm sending u the bill
+-> See you Thursday. <<if $niko_chat1_said_yes && $niko_invite_day != "">>
+    Niko: Don't be late. I'll dock ur pay
+-> We'll talk later.
+    Niko: Yeah. We will
 ===
