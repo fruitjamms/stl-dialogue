@@ -51,7 +51,7 @@ otherwise: Iris_Chat2Otherwise
 
 - `chat:` is the chat's place in that character's chats. Number them 1, 2, 3... with no gaps. The node name doesn't matter, so `Melody_Chat1AskOut` can be chat 2.
 - `slot:` is when it's planned: `morning`, `afternoon`, `evening` or `night`. Each chat waits for the next free day in its slot.
-- `requires:` is optional. The chat is planned only when everything listed holds. That can be a bool that must be true, or a number check with `>=`, `<=`, `>`, `<`, `==` or `!=`: `requires: iris_follow_up allen_affection >= 3`. It's checked when the chat before it ends, so set the variables in that chat.
+- `requires:` is optional. The chat is planned only when everything listed holds. That can be a bool that must be true, or a number check with `>=`, `<=`, `>`, `<`, `==` or `!=`: `requires: iris_follow_up allen_affection >= 3`. `allen_affection >= ask_out` checks the number in Allen's profile. Inside a chat, use `<<if $allen_affection >= ask_out("allen")>>`. It's checked when the chat before it ends, so set the variables in that chat.
 - `otherwise:` is optional and goes with `requires:`. When the checks fail, that node plays in the chat's place and slot, and it's the last chat that character sends. Without one, the character goes quiet.
 - Supporting nodes like `Melody_Chat1Matching_Work` get no headers.
 - The game's `EveryMatchHasOrderedChats` test checks the numbering and slots. It also checks that each `requires:` variable is declared with the right type, and that each `otherwise:` node exists.

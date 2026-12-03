@@ -1,7 +1,11 @@
 title: Niko_DateReminder
 ---
-Niko: Reminder. First shift is tonight
-Niko: I've been warming up since 4
+Niko: Reminder. Grapevine tonight
+<<if $niko_chat2_just_listening>>
+    Niko: I saved u a seat. No mic anywhere near it
+<<else>>
+    Niko: I've been warming up since 4
+<<endif>>
 
 Still on? #prompt
 -> I'll be there.
@@ -9,6 +13,8 @@ Still on? #prompt
 -> Can I still back out?
     Niko: No. Contract's signed
     Niko: (U can. But don't)
--> Go easy on me.
+-> Go easy on me. <<if !$niko_chat2_just_listening>>
     Niko: Absolutely not #react:evil
+-> Save me the good seat. <<if $niko_chat2_just_listening>>
+    Niko: Already did. Best view of me embarrassing myself
 ===
