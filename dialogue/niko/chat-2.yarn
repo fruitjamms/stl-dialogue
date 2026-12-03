@@ -4,6 +4,9 @@ slot: morning
 ---
 <<declare $niko_chat2_just_listening = false>>
 <<declare $niko_chat2_prefers_listening = false>>
+<<declare $niko_chat2_rejected = false>>
+<<set $niko_chat2_rejected to false>>
+<<set $niko_chat1_said_yes to false>>
 Niko: Off shift. As promised
 Niko: Room 6 wanted to know what time it was
 Niko: Twice?!
@@ -134,56 +137,63 @@ Tell him something. #prompt
     <<set $niko_trust to $niko_trust + 1>>
 
 Niko: Okay. I think I've got my answer
-<<if $niko_chat2_prefers_listening>>
-    Niko: No audition needed. I still want u there
-<<elseif $niko_affection >= 3>>
-    Niko: Congratulations. U got the job
-<<else>>
-    Niko: I think the final round should be in person
-<<endif>>
-<<if !$niko_chat2_prefers_listening>>
-    <<if $niko_knows_player_banned>>
-        Niko: Even with the criminal record
-    <<elseif $niko_chat1_song == "ballad">>
-        Niko: Even with the ballad
-    <<endif>>
-<<endif>>
-// TODO: confirm the grapevine has a karaoke night with iris's lore
-Niko: Thursday. The Grapevine. Karaoke night
-Niko: I'll go first if u want. Or we can just listen
-<<if $niko_chat1_song == "niko_picks">>
-    Niko: I'm still bringing the list
-<<endif>>
-
-Go with him? #prompt
--> I'm in. Save me a mic.
-    Niko: YES ok
-    Niko: I'll warn the room
-    <<set $niko_chat1_date_spot to "grapevine">>
-    <<set $niko_chat1_said_yes to true>>
--> Only if you go first.
-    Niko: Obviously
-    Niko: U can join me when you're ready
-    <<set $niko_chat1_date_spot to "grapevine">>
-    <<set $niko_chat1_said_yes to true>>
--> I could come, but I'm not singing.
-    Niko: Deal. No ambush duets
-    Niko: I still get to show u my chair choreography
-    <<set $niko_chat2_just_listening to true>>
-    <<set $niko_chat1_date_spot to "grapevine">>
-    <<set $niko_chat1_said_yes to true>>
--> No thanks. I'll pass.
-    Niko: Ok. Thanks for telling me
-    Niko: I'll retire ur application
-    <<set $niko_chat1_said_yes to false>>
-
-<<if $niko_chat1_said_yes>>
-    <<invite niko "Karaoke night" grapevine night thursday>>
-    <<if $niko_invite_day == "">>
-        Niko: Thursday's out? Ok. I'll find u another night
+<<if $niko_affection >= 3>>
+    <<if $niko_chat2_prefers_listening>>
+        Niko: No audition needed. I still want u there
     <<else>>
-        Niko: Good. I'll see u there
+        Niko: Congratulations. U got the job
     <<endif>>
+    <<if !$niko_chat2_prefers_listening>>
+        <<if $niko_knows_player_banned>>
+            Niko: Even with the criminal record
+        <<elseif $niko_chat1_song == "ballad">>
+            Niko: Even with the ballad
+        <<endif>>
+    <<endif>>
+    // TODO: confirm the grapevine has a karaoke night with iris's lore
+    Niko: Thursday. The Grapevine. Karaoke night
+    Niko: I'll go first if u want. Or we can just listen
+    <<if $niko_chat1_song == "niko_picks">>
+        Niko: I'm still bringing the list
+    <<endif>>
+
+    Go with him? #prompt
+    -> I'm in. Save me a mic.
+        Niko: YES ok
+        Niko: I'll warn the room
+        <<set $niko_chat1_date_spot to "grapevine">>
+        <<set $niko_chat1_said_yes to true>>
+    -> Only if you go first.
+        Niko: Obviously
+        Niko: U can join me when you're ready
+        <<set $niko_chat1_date_spot to "grapevine">>
+        <<set $niko_chat1_said_yes to true>>
+    -> I could come, but I'm not singing.
+        Niko: Deal. No ambush duets
+        Niko: I still get to show u my chair choreography
+        <<set $niko_chat2_just_listening to true>>
+        <<set $niko_chat1_date_spot to "grapevine">>
+        <<set $niko_chat1_said_yes to true>>
+    -> No thanks. I'll pass.
+        Niko: Ok. Thanks for telling me
+        Niko: I'll retire ur application
+        <<set $niko_chat1_said_yes to false>>
+
+    <<if $niko_chat1_said_yes>>
+        <<invite niko "Karaoke night" grapevine night thursday>>
+        <<if $niko_invite_day == "">>
+            Niko: Thursday's out? Ok. I'll find u another night
+        <<else>>
+            Niko: Good. I'll see u there
+        <<endif>>
+    <<endif>>
+<<else>>
+    Niko: U were a strong candidate
+    Niko: But we've decided to go in a different direction
+    <<wait 2>>
+    Niko: Ok real talk. I don't think we'd be a great duet
+    Niko: No offense. Good luck out there
+    <<set $niko_chat2_rejected to true>>
 <<endif>>
 
 Niko: I'm going to sleep before I text room 6 by accident
@@ -195,6 +205,6 @@ Say bye. #prompt
     Niko: If room 6 is in the dream I'm sending u the bill
 -> See you Thursday. <<if $niko_chat1_said_yes && $niko_invite_day != "">>
     Niko: Don't be late. I'll dock ur pay
--> We'll talk later.
+-> We'll talk later. <<if !$niko_chat2_rejected>>
     Niko: Yeah. We will
 ===
