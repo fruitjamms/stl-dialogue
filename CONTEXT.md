@@ -200,6 +200,37 @@ Allen: So this is officially a date?
     <<set $allen_trust to $allen_trust + 1>>
 ```
 
+## Timed replies and cut-ins (VN scenes)
+
+These work in VN scenes (dates), not in chats. Both need a `-> ... #timeout` reply. The player never sees it, and it plays when they wait. Write what happens when the player says nothing, because silence is a real answer.
+
+**Timed replies.** Put `#timer:<seconds>` on any reply in the group. A bar under the replies runs down, and if it empties, the `#timeout` reply plays.
+
+```yarn
+Iris: Do you actually like it here or are you just being nice?
+-> I like it here. #timer:4
+    Iris: Okay. Good.
+-> I like it because you're here.
+    Iris: Smooth.
+-> ... #timeout
+    Iris: Wow. Okay. Noted.
+```
+
+**Cut-ins.** Tag a line `#interruptible` and put `#interrupt` on the reply that cuts them off. The cut-in shows while the line is still typing. If the player takes it, the line stops mid-word (the log gets a dash) and the `#interrupt` reply plays. If they let it finish, or press continue, the `#timeout` reply plays. Write the line so it's worth cutting off early.
+
+```yarn
+Iris: So the thing about my ex is that he never once asked what I #interruptible
+-> Do you still talk to him? #interrupt
+    Iris: ...No. Why would you ask that.
+-> ... #timeout
+    Iris: Anyway. Sorry. That's a lot for a record store.
+```
+
+Rules:
+- Use them sparingly: a few per date, where a fast answer or a held tongue says something.
+- Give 3 to 6 seconds for a timed reply. Cut-ins stay open for about a second after the line finishes.
+- Timers will get an accessibility setting to slow them down or switch them off, so a scene must not depend on the timer running out.
+
 ## Chat images
 
 In chats, a line tagged `#image:<character>/<name>` sends a picture with the line's text as its caption, both in one bubble. Write the caption the way the character would text it.

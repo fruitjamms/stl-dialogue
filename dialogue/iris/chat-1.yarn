@@ -2,11 +2,16 @@ title: Iris_Chat1
 chat: 1
 slot: night
 ---
-<<declare $iris_follow_up = false>>
+<<declare $iris_follow_up = true>>
 <<declare $iris_thread = "">>
+
 <<declare $iris_heard_jisd = false>>
+<<declare $iris_tip_line = false>>
+<<set $iris_tip_line to false>>
 <<set $iris_heard_jisd to false>>
 <<declare $iris_grapevine_bluff = "">>
+<<declare $iris_heard_piano = false>>
+<<set $iris_heard_piano to false>>
 <<set $iris_follow_up to true>>
 <<set $iris_thread to "">>
 <<set $iris_grapevine_bluff to "">>
@@ -17,15 +22,17 @@ Iris: you work nights too or are you just up?
 -> Just up. Where do you work?
     Iris: the grapevine. i bartend
 -> Can't sleep. What's your excuse?
-    Iris: closing. i don't usually get out till two
+    Iris: closing. don't usually get out till two
     Iris: i'm at the grapevine
--> I was about to put my phone down and then you messaged.
+-> I was about to put my phone down. Then you messaged.
+    <<set $iris_affection to $iris_affection + 1>>
+    <<set $iris_attraction to $iris_attraction + 1>>
     Iris: so you were just gonna leave me sitting in your matches?
     -> I was figuring out what to say.
         Iris: take your time. i'm here till two
     -> You got there first.
         Iris: yeah. you're welcome
-    Iris: i'm closing at the grapevine
+    Iris: i'm closing at the grapevine. got a few minutes
 
 Iris: by the old cinema. been in?
 
@@ -33,6 +40,7 @@ Iris: by the old cinema. been in?
     <<set $iris_affection to $iris_affection + 1>>
     Iris: small and dark and a little sticky. i love it
     -> Music any good?
+        <<set $iris_heard_piano to true>>
         Iris: there's a piano my friend plays sometimes. otherwise it's usually my phone
     -> You go there on your days off?
         Iris: sometimes. drinks are cheap when you know who's pouring
@@ -58,49 +66,57 @@ Iris: by the old cinema. been in?
     -> And?
         Iris: i'm still looking
     -> Would you remember me?
-        Iris: if you come in twice i start making yours before you sit down
+        Iris: depends what you order. i'm better with drinks than faces
     -> I'd remember.
-        Iris: you'd be surprised how many people tell me that twice
+        Iris: most people don't. they remember the drink, not me
 
 <<if has_interest("vinyl")>>
-    Iris: saw vinyl on your profile. what do you actually put on when somebody comes over?
-    -> Whatever was already on. Picking something feels too obvious.
+    <<set $iris_thread to "music">>
+    Iris: saw vinyl on your profile. what's the last thing you bought?
+    -> A reissue. Paid way too much for it.
         <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "music">>
-        Iris: see i'd notice if you got up to change it
-        -> Maybe I'd want you to notice. #risky
-            Iris: then i'd make you tell me what was wrong with the first one
-        -> This is why I leave it alone.
-            Iris: yeah. you've thought about this
-    -> I let them pick. I like seeing what they reach for.
-        <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "pick">>
-        Iris: i'd be there all night. i'm terrible at picking when somebody's watching
-    -> Honestly I mostly like the covers.
-        Iris: yeah some of mine could stand to stay in the sleeve
-<<elseif has_interest("thrifting") || has_interest("fashion") || has_interest("knitting")>>
-    <<if has_interest("knitting")>>
-        Iris: saw knitting on your profile. can i cut a loose thread off a sweater or will it get worse?
-    <<elseif has_interest("thrifting")>>
-        Iris: you thrift. do you actually fix the stuff you buy, or just tell yourself you will?
-    <<else>>
-        Iris: saw fashion on your profile. do you ever buy something that's already kind of falling apart?
-    <<endif>>
-    -> Depends. What did you buy?
-        <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "sweater">>
-        Iris: black knit sweater. there's a loose bit at the cuff i can't leave alone
-        -> Stop pulling on it, Iris.
+        Iris: everyone does that once. dollar bin's where the good stuff is
+    -> Something embarrassing. Not telling you.
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: okay now i need to know
+        -> Fine. A movie soundtrack.
             <<set $iris_affection to $iris_affection + 1>>
-            Iris: wasn't pulling on it until you said that #react:evil
-        -> How much sleeve have you got left?
-            Iris: plenty. ask me again after my shift
-    -> Send me a picture of the damage.
+            Iris: depends which movie. some of those go hard
+        -> Come over and look. #risky
+            <<set $iris_attraction to $iris_attraction + 1>>
+            Iris: bold. i'd judge every single one #react:evil
+        -> Nope.
+            Iris: i'll get it out of you
+    -> Honestly, I mostly like the covers.
+        Iris: you'd miss a lot that way though
+        Iris: all of the good stuff has an awful cover
+<<elseif has_interest("thrifting") || has_interest("fashion") || has_interest("knitting")>>
+    <<set $iris_thread to "style">>
+    <<if has_interest("thrifting")>>
+        Iris: you thrift? what's the best thing you ever found?
+    <<elseif has_interest("fashion")>>
+        Iris: saw fashion on your profile. what's the best thing you own?
+    <<else>>
+        Iris: you knit? what's the best thing you've made?
+    <<endif>>
+    -> A sweater. I'm wearing it right now.
         <<set $iris_thread to "sweater">>
-        Iris: it's the cuff of this knit sweater. hold on. every picture i take of it looks like a black square
-    -> I'd leave it alone.
-        Iris: sensible. unfortunately i already paid
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: okay describe it
+        -> Way too big. Softest thing I own.
+            <<set $iris_affection to $iris_affection + 1>>
+            Iris: that's the kind people steal
+            Iris: just so you know
+        -> You'll see it. #risky
+            <<set $iris_attraction to $iris_attraction + 1>>
+            Iris: confident. okay #react:evil
+    -> Honestly, nothing special. I just like looking.
+        Iris: same. half the fun is touching everything and buying nothing
+    -> Can't pick. What's yours?
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: a ring i made out of a spoon. it's ugly. i love it
 <<elseif has_interest("sketching") || has_interest("photography") || has_interest("pottery")>>
+    <<set $iris_thread to "studio">>
     <<if has_interest("sketching")>>
         Iris: do you ever let people see your sketchbook?
     <<elseif has_interest("photography")>>
@@ -110,49 +126,55 @@ Iris: by the old cinema. been in?
     <<endif>>
     -> God no. I want people to think I'm good.
         <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "studio">>
-        Iris: same. at jisd i used to clear my table every time somebody came over #react:sheepish
-        Iris: looked like i never did any work
+        Iris: same. at jisd i always clear my table when somebody comes over #react:sheepish
+        Iris: looks like i never do any work
         <<detour Iris_Chat1_JISD>>
     -> Yeah. I'll even show you the messy stuff.
         <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "studio">>
-        Iris: you'd love my kitchen. there's half a necklace on the table and the other half's anybody's guess
+        Iris: careful. i'll take you up on that
     -> Maybe when I have something I like.
-        Iris: fair. i've taken things apart before anyone's had a chance to see them
+        Iris: so no
+        Iris: that's fine. i'll ask again
 <<elseif has_interest("cinema")>>
-    Iris: you put cinema. do you actually go to the one by the bar?
+    <<set $iris_thread to "cinema">>
+    Iris: you put cinema. do you go to the movies a lot?
     -> By myself, usually.
         <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "cinema">>
-        Iris: same. no one leaning over asking what they missed
-        -> Exactly. We can talk after.
-            Iris: right. let me watch it before we decide it was bad
-        -> I wouldn't mind if it was with you.
-            Iris: you can sit next to me. if you ask what you missed i'm making it up
-    -> Yeah. Pick something good and I'll see it.
-        <<set $iris_thread to "cinema">>
-        Iris: how about you pick. i spend half my shift answering "what's good here"
-    -> Haven't been yet.
-        Iris: go on a weekday. cheaper
+        Iris: same. no one asking what they missed while i'm also missing it
+    -> I'd go with you.
+        <<set $iris_affection to $iris_affection + 1>>
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: i'd like that. no talking till the credits though
+    -> Not as much as I'd like.
+        Iris: i know. stuff keeps closing around here
+        Iris: the old one by the grapevine's still open. cheap on weekdays
+        Iris: i go when i've got an afternoon free
 <<else>>
-    Iris: what've you been up to tonight?
-    -> Unpacking. Found my speakers before I found my sheets.
-        <<set $iris_affection to $iris_affection + 1>>
-        <<set $iris_thread to "music">>
-        Iris: yeah i'd have opened that box first too
-    -> Listening to music. How much say do you get in what plays there?
-        <<set $iris_affection to $iris_affection + 1>>
+    Iris: what've you been doing tonight?
+    -> Unpacking. I just moved here.
+        <<if $iris_grapevine_bluff == "bar" || $iris_grapevine_bluff == "stage">>
+            Iris: you just moved here
+            Iris: and you've already been in a few times? #react:sus
+            -> Okay. I've never been.
+                <<set $iris_grapevine_bluff to "confessed">>
+                <<set $iris_trust to $iris_trust + 1>>
+                Iris: thank you. was that so hard
+            -> I move fast.
+                Iris: clearly
+        <<else>>
+            <<set $iris_affection to $iris_affection + 1>>
+            Iris: oh welcome! leave the boxes for tomorrow
+        <<endif>>
+    -> Listening to music. Do you get aux at work?
         <<set $iris_thread to "pick">>
-        Iris: if i'm closing alone? all of it. sometimes that's the best part of the shift
-        -> So the last song's for you.
-            Iris: yeah. takes me about three songs to pick it though
+        Iris: only after close. it's the only time i get to hear a whole song
+        -> So the last one's for you.
+            <<set $iris_affection to $iris_affection + 1>>
+            Iris: yeah. sometimes i finish mopping and stay for the end
         -> I want that job.
-            Iris: sure. mop's yours too
-    -> Nothing much. What do you do when you get out?
-        Iris: straight home. i've got an early class at jisd
-        Iris: already slept through it once
-        <<detour Iris_Chat1_JISD>>
+            Iris: then you're closing with me. mopping included
+    -> Very little. It's been nice.
+        Iris: jealous. been busy here
 <<endif>>
 
 <<if $iris_heard_jisd>>
@@ -161,63 +183,99 @@ Iris: by the old cinema. been in?
     Iris: i study jewelry at jisd
     <<detour Iris_Chat1_JISD>>
 <<endif>>
-Iris: i take pieces apart when i get bored of them
-Iris: half my rings used to be other rings
--> Don't you miss the old ones?
-    Iris: sometimes. probably should've taken pictures
--> Is that what you do with people too?
+Iris: got a class at nine tomorrow
+-> Do you wear the stuff you make?
     <<set $iris_affection to $iris_affection + 1>>
-    Iris: only the boring ones
-
-<<wait 2>>
-Iris: back. sorry, had to close a tab
-
--> You're fine. How long are you stuck there?
-    Iris: half an hour if i get on with it
-    -> I'll let you work. Hope the last half hour goes quick.
-        <<set $iris_affection to $iris_affection + 1>>
-        Iris: thanks. it's usually the bit that drags
-    -> Be honest. Am I holding you up?
-        Iris: i know how to put my phone down
-        Iris: haven't yet, have i
-        <<if $iris_thread == "">>
-            <<set $iris_thread to "phone">>
-        <<endif>>
--> Do you ever wear the stuff you make?
-    <<set $iris_affection to $iris_affection + 1>>
-    Iris: most of it. i made a ring too big for my thumb once. it's a keychain now
-    <<if $iris_thread == "">>
+    Iris: most of it. made a ring too big for my thumb once. it's a keychain now
+    <<if $iris_thread == "music" || $iris_thread == "">>
         <<set $iris_thread to "studio">>
     <<endif>>
--> Do you usually text people from behind the bar?
-    Iris: usually get as far as hey and go back to cutting limes
-    -> How are the limes looking?
-        Iris: still whole #react:bruh
-        <<if $iris_thread == "">>
-            <<set $iris_thread to "limes">>
-        <<endif>>
-    -> So I get special treatment?
-        Iris: you get a reply. slow down
--> Could come keep you company. #risky
-    Iris: please don't. the place is empty. my manager would make me serve you
-    -> Fair. Off the clock's better anyway.
+-> What's the studio like?
+    <<set $iris_thread to "studio">>
+    Iris: do you actually want to know or are you just being nice
+    -> I actually want to know.
         <<set $iris_affection to $iris_affection + 1>>
-        Iris: considerably
+        Iris: okay. it's loud. everyone's sawing or hammering something
+        Iris: i put my headphones in and don't look up for four hours
+    -> Bit of both, honestly.
+        <<set $iris_trust to $iris_trust + 1>>
+        Iris: fair. easier to show you than explain it anyway
+-> That's a lot on top of bartending.
+    <<set $iris_trust to $iris_trust + 1>>
+    Iris: yeah. keep telling myself i'll switch jobs
+    Iris: then somebody leaves a good tip and i forget to look
+
+<<wait 2>>
+Iris: back. had to close a tab
+-> Am I holding you up?
+    <<set $iris_affection to $iris_affection + 1>>
+    <<set $iris_attraction to $iris_attraction + 1>>
+    Iris: i know how to put my phone down
+    Iris: haven't yet, have i
+-> Do you usually text people behind the bar?
+    Iris: usually get as far as hey and go back to restocking the fridge
+    -> How's the fridge looking?
+        <<set $iris_thread to "fridge">>
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: half empty #react:bruh
+    -> So I get special treatment?
+        <<set $iris_affection to $iris_affection + 1>>
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: yes. don't make me regret telling you
+-> Could come keep you company. #risky
+    Iris: please don't. i'd have to serve you and i'd rather actually talk to you
+    -> Off the clock, then.
+        <<set $iris_trust to $iris_trust + 1>>
+        Iris: much better
+    -> Fair. I meant it as company, not another customer.
+        <<set $iris_trust to $iris_trust + 1>>
+        Iris: i know. still want to meet you when i can sit down
     -> I'd tip well.
+        <<set $iris_tip_line to true>>
         <<set $iris_affection to $iris_affection - 1>>
-        Iris: i get paid to be nice to people who tip. i don't think that's what you're after
-        <<set $iris_thread to "">>
+        <<set $iris_trust to $iris_trust - 1>>
+        Iris: i get paid to be nice to people who tip
+        Iris: i don't think that's what you're after #react:disgust
+        <<jump Iris_Chat1_Cold>>
+    -> I'm coming anyway. You can ignore me.
         <<set $iris_follow_up to false>>
+        <<set $iris_trust to $iris_trust - 2>>
+        Iris: i just asked you not to. i'm going back to work
+        <<jump Iris_Chat1_End>>
 
-Iris: okay. putting the phone down for real. night {$profile_name}
-<<if $iris_grapevine_bluff == "stage">>
-    <<set $iris_follow_up to false>>
-<<endif>>
+Iris: guy at the end of the bar just left me his number on a napkin
+Iris: wrote "call me" under it. in case i didn't know what numbers were for
+-> Are you going to?
+    <<set $iris_attraction to $iris_attraction + 1>>
+    Iris: haven't decided
+    Iris: you'd have to give me a reason not to
+    -> I'll give you one in person.
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: big talk #react:evil
+    -> Call him, then.
+        Iris: wow. okay. maybe i will #react:sus
+-> Did you keep it?
+    Iris: it's in my apron. i keep all of them
+    -> All of them?
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: i don't call them. i just like having them
+-> Should I be jealous?
+    <<set $iris_affection to $iris_affection + 1>>
+    <<set $iris_attraction to $iris_attraction + 1>>
+    Iris: you're the one i'm texting. figure it out
 
--> Night, Iris.
--> Hope you get out on time.
--> Go cut your limes. <<if $iris_thread == "limes">>
--> Get some sleep when you can.
+Iris: okay. last table's gone. putting the phone down for real
+Iris: glad you were up
+-> Me too. Get home safe.
+    <<set $iris_trust to $iris_trust + 1>>
+    Iris: will do. night {$profile_name}
+-> Worth staying awake for.
+    <<set $iris_attraction to $iris_attraction + 1>>
+    Iris: ha. glad i said hey
+    Iris: night
+-> Go finish your fridge. <<if $iris_thread == "fridge">>
+    Iris: yeah alright #react:bruh
+    Iris: night {$profile_name}
 ===
 
 title: Iris_Chat1_JISD
@@ -225,5 +283,22 @@ title: Iris_Chat1_JISD
 <<set $iris_heard_jisd to true>>
 -> What's JISD?
     Iris: jam island school of design
--> Oh, okay.
+    Iris: it's not even on an island
+-> Oh nice. What year are you?
+    Iris: third. finally got my own bench
+===
+
+title: Iris_Chat1_Cold
+---
+Iris: anyway. i've got tables
+-> Night, Iris.
+-> Sorry. That came out wrong.
+    Iris: yeah it did. night
+===
+
+title: Iris_Chat1_End
+---
+-> Okay. I'll leave you to it.
+-> Sorry. I pushed it.
+    Iris: thanks for saying that. night
 ===

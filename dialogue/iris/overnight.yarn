@@ -1,10 +1,53 @@
 title: Iris_Overnight
 ---
-You fell asleep on her. #prompt
--> Sorry, I fell asleep!
--> Omg, I passed out on you.
--> I'm so sorry, I was out cold.
-<<wait_until afternoon>>
-Iris: it's fine. i figured
-Iris: sorry, i got work soon
+// if you said you'd come to her work anyway, she stays done with you even if you fell asleep
+<<if !$iris_follow_up>>
+    You fell asleep before the conversation ended. #prompt
+    -> I won't come to your work. Sorry I pushed it.
+        <<wait_until afternoon>>
+        Iris: thanks. still don't want to meet though
+    -> Okay. I'll leave it.
+        <<wait_until afternoon>>
+        Iris: cool. take care
+<<elseif $iris_date_pending && $iris_invite_day == "">>
+    // you said yes to the record shop but fell asleep before picking a day
+    You fell asleep before picking a day. #prompt
+    -> Sorry! Still want to go. What days work?
+        <<wait_until afternoon>>
+        Iris: you passed out on me mid plan
+        Iris: lucky for you i still want to go. pick one
+        <<detour Iris_Chat2_OtherDay>>
+    -> Can we leave the date for now?
+        <<set $iris_chat2_said_yes to false>>
+        <<set $iris_date_pending to false>>
+        <<wait_until afternoon>>
+        Iris: sure. whatever
+<<else>>
+    // if a day got picked right before you fell asleep, the date's booked, so clear the pending flag
+    <<if $iris_invite_day != "">>
+        <<set $iris_date_pending to false>>
+    <<endif>>
+    You fell asleep on her. #prompt
+    -> Sorry, I fell asleep!
+        <<wait_until afternoon>>
+        Iris: i noticed #react:bruh
+    -> I woke up with my phone on my face.
+        <<wait_until afternoon>>
+        Iris: good. that's what you get
+    -> Hey. How's your day going?
+        <<wait_until afternoon>>
+        Iris: so we're just not mentioning it
+        Iris: fine. on my way to class
+    // fell asleep in chat 2 before answering the record shop: she picks it back up here
+    <<if $iris_chat2_started && !$iris_chat2_finished && !$iris_chat2_invite_answered && $iris_affection >= ask_out("iris")>>
+        Iris: anyway. where were we
+        <<detour Iris_Chat2_AskOut>>
+        <<set $iris_chat2_finished to true>>
+        Iris: bus is here. talk later
+    <<elseif $iris_chat2_said_yes && $iris_invite_day != "">>
+        Iris: still on for {$iris_invite_day} btw
+    <<else>>
+        Iris: bus is here. talk later
+    <<endif>>
+<<endif>>
 ===
