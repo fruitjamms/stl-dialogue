@@ -137,7 +137,7 @@ Tell him something. #prompt
     <<set $niko_trust to $niko_trust + 1>>
 
 Niko: Okay. I think I've got my answer
-<<if $niko_affection >= 3>>
+<<if $niko_affection >= ask_out("niko")>>
     <<if $niko_chat2_prefers_listening>>
         Niko: No audition needed. I still want u there
     <<else>>

@@ -1,7 +1,7 @@
 title: Allen_Chat1AskOut
 chat: 2
 slot: evening
-requires: allen_affection >= 3
+requires: allen_affection >= ask_out
 otherwise: Allen_Chat1AskOutOtherwise
 ---
 <<declare $allen_chat2_movie = "">>

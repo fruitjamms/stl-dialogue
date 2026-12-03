@@ -1,7 +1,7 @@
 title: Melody_Chat1AskOut
 chat: 2
 slot: morning
-requires: melody_affection >= 3
+requires: melody_affection >= ask_out
 otherwise: Melody_Chat1AskOutOtherwise
 ---
 <<declare $melody_chat2_said_yes = false>>

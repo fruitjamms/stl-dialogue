@@ -1,7 +1,7 @@
 title: Iris_Chat2
 chat: 2
 slot: night
-requires: iris_follow_up iris_affection >= 3
+requires: iris_follow_up iris_affection >= ask_out
 otherwise: Iris_Chat2Otherwise
 ---
 <<declare $iris_chat2_said_yes = false>>
