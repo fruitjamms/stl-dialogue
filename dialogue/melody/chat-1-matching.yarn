@@ -5,6 +5,7 @@ slot: afternoon
 <<declare $melody_knows_player_games = false>>
 <<declare $melody_chat1_genre = "">>
 <<declare $melody_promised_song = false>>
+<<declare $melody_claimed_soft_seams = false>>
 
 Melody: hey {$profile_name}!!
 Melody: a doodle of me waving #image:melody/test
@@ -397,6 +398,7 @@ Melody: ooh music!! okay
     Soft seams? #prompt
     -> I love that album! #sticker:happy
         <<set $melody_affection to $melody_affection + 1>>
+        <<set $melody_claimed_soft_seams to true>>
         Melody: WAIT. no way #react:hearteyes
         Melody: ok fav song? actually no don't tell me. tell me in person
         // TODO QUEST: find out who is softseams

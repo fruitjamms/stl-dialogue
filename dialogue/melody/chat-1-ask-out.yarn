@@ -96,8 +96,16 @@ She sent you a song. #prompt
 -> You remembered! <<if $melody_promised_song>>
     Melody: of course!! i said i would ^^
 -> Who is this? <<if !$melody_promised_song>>
-    Melody: soft seams!! my fav artist ever
-    Melody: their first album is perfect. no notes
+    <<if $melody_claimed_soft_seams>>
+        Melody: huh?? it's soft seams!! #react:sus
+        Melody: u said u loved that album
+        <<wait 2>>
+        Melody: ...have u actually heard it >.>
+        <<set $melody_trust to $melody_trust - 1>>
+    <<else>>
+        Melody: soft seams!! my fav artist ever
+        Melody: their first album is perfect. no notes
+    <<endif>>
 
 Melody: okay i'm awake now. mostly
 Melody: talk to me!! keep me awake {$profile_name}
