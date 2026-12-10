@@ -11,6 +11,7 @@ title: Shared_Relationships
 <<declare $melody_slept_on = false>>
 <<declare $melody_invite_day = "">>
 <<declare $melody_reaction = "">>
+<<declare $melody_mood = "">>
 <<declare $niko_affection = 0>>
 <<declare $niko_trust = 0>>
 <<declare $niko_attraction = 0>>
@@ -18,6 +19,7 @@ title: Shared_Relationships
 <<declare $niko_slept_on = false>>
 <<declare $niko_invite_day = "">>
 <<declare $niko_reaction = "">>
+<<declare $niko_mood = "">>
 <<declare $iris_affection = 0>>
 <<declare $iris_trust = 0>>
 <<declare $iris_attraction = 0>>
@@ -25,6 +27,7 @@ title: Shared_Relationships
 <<declare $iris_slept_on = false>>
 <<declare $iris_invite_day = "">>
 <<declare $iris_reaction = "">>
+<<declare $iris_mood = "">>
 <<declare $allen_affection = 0>>
 <<declare $allen_trust = 0>>
 <<declare $allen_attraction = 0>>
@@ -32,6 +35,7 @@ title: Shared_Relationships
 <<declare $allen_slept_on = false>>
 <<declare $allen_invite_day = "">>
 <<declare $allen_reaction = "">>
+<<declare $allen_mood = "">>
 <<declare $ben_affection = 0>>
 <<declare $ben_trust = 0>>
 <<declare $ben_attraction = 0>>
@@ -39,6 +43,7 @@ title: Shared_Relationships
 <<declare $ben_slept_on = false>>
 <<declare $ben_invite_day = "">>
 <<declare $ben_reaction = "">>
+<<declare $ben_mood = "">>
 <<declare $cher_affection = 0>>
 <<declare $cher_trust = 0>>
 <<declare $cher_attraction = 0>>
@@ -46,6 +51,7 @@ title: Shared_Relationships
 <<declare $cher_slept_on = false>>
 <<declare $cher_invite_day = "">>
 <<declare $cher_reaction = "">>
+<<declare $cher_mood = "">>
 <<declare $jet_affection = 0>>
 <<declare $jet_trust = 0>>
 <<declare $jet_attraction = 0>>
@@ -53,6 +59,7 @@ title: Shared_Relationships
 <<declare $jet_slept_on = false>>
 <<declare $jet_invite_day = "">>
 <<declare $jet_reaction = "">>
+<<declare $jet_mood = "">>
 <<declare $milli_affection = 0>>
 <<declare $milli_trust = 0>>
 <<declare $milli_attraction = 0>>
@@ -60,6 +67,7 @@ title: Shared_Relationships
 <<declare $milli_slept_on = false>>
 <<declare $milli_invite_day = "">>
 <<declare $milli_reaction = "">>
+<<declare $milli_mood = "">>
 <<declare $oliver_affection = 0>>
 <<declare $oliver_trust = 0>>
 <<declare $oliver_attraction = 0>>
@@ -67,6 +75,7 @@ title: Shared_Relationships
 <<declare $oliver_slept_on = false>>
 <<declare $oliver_invite_day = "">>
 <<declare $oliver_reaction = "">>
+<<declare $oliver_mood = "">>
 <<declare $stella_affection = 0>>
 <<declare $stella_trust = 0>>
 <<declare $stella_attraction = 0>>
@@ -74,6 +83,7 @@ title: Shared_Relationships
 <<declare $stella_slept_on = false>>
 <<declare $stella_invite_day = "">>
 <<declare $stella_reaction = "">>
+<<declare $stella_mood = "">>
 <<declare $taso_affection = 0>>
 <<declare $taso_trust = 0>>
 <<declare $taso_attraction = 0>>
@@ -81,6 +91,7 @@ title: Shared_Relationships
 <<declare $taso_slept_on = false>>
 <<declare $taso_invite_day = "">>
 <<declare $taso_reaction = "">>
+<<declare $taso_mood = "">>
 <<declare $thea_affection = 0>>
 <<declare $thea_trust = 0>>
 <<declare $thea_attraction = 0>>
@@ -88,5 +99,6 @@ title: Shared_Relationships
 <<declare $thea_slept_on = false>>
 <<declare $thea_invite_day = "">>
 <<declare $thea_reaction = "">>
+<<declare $thea_mood = "">>
 <<stop>>
 ===

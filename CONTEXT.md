@@ -261,6 +261,67 @@ Melody: here is my fav soft seams song!! it's hype girl! #song:melody/hype_girl
 
 Each song needs an audio file in the game repo (see "Chat songs" in its `DESIGN.md`). Until that exists, the chat sends just the caption.
 
+## Authored chat pacing and private drafts
+
+These opt-in controls work in chats. Ordinary lines and other characters keep their existing pacing.
+
+- `#read_after:1.5` on a player reply controls the Delivered-to-Read delay, in seconds.
+- `#risky #hesitate:8` sets the silence after Read before the next typing attempt. Without `hesitate`, risky replies use the existing default.
+- `#typing_pause:4` on a character line shows typing, stops for four seconds, then types and sends the line.
+- `#unsent #typing_pause:4` shows an abandoned typing attempt. The line's text is private: no bubble, notification, or history entry. Use it for a draft the player never gets to read.
+- `#if_quiet:8` on a reply hides it from the tray. If the player has the chat open for eight seconds and sends nothing, that branch plays and nothing is sent. Time with the chat closed or another window in front doesn't count. Use it for moments where saying nothing is the answer, instead of a "Say nothing" button. Write the label for the reader, like `(says nothing)`; the player never sees it. One per choice.
+- `<<idle_text 25 "went back to work">>` queues an extra incoming text while the **next** reply tray is open. Seconds count from the tray opening. Multiple commands can queue updates. The options stay available; replying or stopping cancels all remaining updates, including one still typing. Use plain text, not attachment tags. Idle timers follow the debug pace and do not fire in Instant mode.
+- `#remember:iris_liked_talking` on a player reply stores a stable key on that bubble. `<<react_to iris_liked_talking hearteyes>>` later reacts to the newest outgoing bubble with that key. Keys survive saves and typing-voice changes. Missing keys safely do nothing. Use the existing Sketchi reaction IDs, not arbitrary emoji.
+
+Timing tag values accept decimal seconds, clamped to 0–60. All pacing follows the presenter's pace setting; ordinary receipt/typing waits can still be skipped as before. Typos are authored, not generated.
+
+## Typos, edits and unsends
+
+- `#typo:tomorrow` on a character line lets that word come out misspelled. Whether it does is a roll against their profile's `typoChance`, fixed per save. The game swaps two letters, or use `#typo_as:tomorow` to pick the typo yourself. Only mark words where a typo can't change what the line means. Never on the player's replies.
+- How they fix it is their profile's `typoFix`: `Asterisk` sends "*tomorrow" after it, `Edit` fixes the bubble and shows "Edited", `Unsend` takes it back ("Allen unsent a message") and sends it again, `Leave` doesn't bother.
+- `#unsend:3` on a character line takes it back after three seconds. The player only reads it if they're looking at that chat when it lands. Otherwise they just get "Iris unsent a message". The text isn't saved.
+- `<<edit "the new text">>` changes their last bubble and marks it Edited. `<<unsend>>` takes their last bubble back.
+- `#reply_to:iris_jealous` on a character line shows `Replying to you: "Should I be jealous?"` above it, quoting the player's newest reply tagged `#remember:iris_jealous`. Good for answering something from days ago. A missing key just sends the line.
+- `<<idle_typing 14 4>>` before a reply tray: fourteen seconds into it they type for four seconds and stop, sending nothing. Mix it with `<<idle_text>>` for someone who starts to say something and thinks better of it.
+- `<<double_text "Wait, one more thing." iris_one_more 4>>` before a character line: while they type it, the reply tray offers that one text for at least four seconds. Send it and they stop, pause, and type the line again; `$iris_one_more` turns true so the lines after can react. Wait and the chance is gone, `$iris_one_more` stays false. All three arguments are needed.
+
+## How each character texts
+
+Set per character in the game's profiles, under Texting:
+
+- `typingRate`: 1 is normal, under 1 types faster.
+- `replyStyle`: `Eager` gets back to you faster the more they like you, `Nonchalant` leaves you on Read longer the more they like you (up to 5 seconds), `Steady` doesn't change. `#risky` replies still use their own silence.
+- `typoChance` and `typoFix`: see above.
+- `ambientChance` and `ambientPerAffection`: the odds an ambient chat starts in a slot, plus that much per point of affection. 1 and 0 means every eligible slot.
+- `reopenAt`: the affection they need to answer after a chat closed on read. `reopen_at("iris")` in Yarn.
+- `moods`: one per weekday, Monday first: `tired`, `good`, `bored` or empty. Each morning `$<id>_mood` is set from it. Tired types slower and sits on Read longer, good is quicker, bored sits on Read a bit. Branch on it (`<<if $iris_mood == "tired">>`) or `<<set>>` it mid chat when something changes their day.
+
+Every wait, typing time and pause lands up to 15% either side of what's written, so replies don't feel timed.
+
+## Optional ambient chats
+
+An ambient node has no `chat:` header, takes no action slot, and never advances the ordered chat count:
+
+```yarn
+title: Iris_Ambient01_Solder
+ambient: morning
+after_chat: 1
+before_chat: 3
+requires: iris_follow_up
+---
+Iris: do you know anything about soldering
+-> Not really. Why?
+    Iris: ring has become two rings
+===
+```
+
+- `ambient:` accepts morning, afternoon, evening, or night. `after_chat:` is the minimum completed chat count (default 1); optional `before_chat:` is an exclusive upper bound. `requires:` uses the existing bool/number checks.
+- Once per node per save, at most one ambient starts per character per slot. Eligible nodes run in ordinal title order; numbered names let writers control priority. Conditions are checked when starting, so the next eligible node can wait for another day.
+- Planned conversations, overnight recoveries, and date reminders take priority. Unanswered ambient replies expire after their slot, or get replaced by the next planned chat. No ignoring penalty applies to ambient messages.
+- Starting consumes the ambient node even if the player skips it or reloads. Its existing transcript remains. A partially played ambient does not resume after reload.
+- Ended routes and sleeping players receive no new ambient chats. Command-only nodes are allowed, including a delayed reaction with no text bubble.
+- Currently only Iris opts in. Use actual profile interest IDs (`gaming`, `vinyl`, `poetry`, `cinema`, etc.); generic Music, Reading, and Technology are not selectable profile interests.
+
 ## Date invites
 
 `<<invite <character> "<title>" <place> <time of day>>>` sends a date invite card from the character. The player picks a day from the reply tray: up to three free days in that time slot, starting tomorrow. The pick goes on their calendar and shows up in Feta Maps. A day that already has a date with someone else is still offered. Picking it pops up "You already have a date with Allen on Thursday night." and the player picks again.
@@ -298,6 +359,8 @@ Melody: did i talk too much
 - Both nodes are optional. Skip `_Nudge` for characters who wouldn't double-text.
 - They're read as plain lines: no choices, commands or `{$variables}`.
 - Affection lives in `$<id>_affection` (declared in `shared/relationships.yarn`). The costs are per character in the game's profiles.
+
+After the chat closes, a `<Name>_Reopen` node lets the player text first, from the next time slot until their next chat. Start it with a `#prompt` line and choices, like `_Overnight`. Whether they answer is up to the node, usually `<<if $iris_affection >= reopen_at("iris")>>`; with no lines after the player's reply, it just sits on Read. Don't add a reply for ignoring them: not texting is ignoring them, and their next chat takes over. Set `$<id>_left_on_read` back to false when they make up, so the next chat doesn't bring it up again.
 
 ## Sleeping on a night chat
 
