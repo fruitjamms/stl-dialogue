@@ -103,7 +103,9 @@ Only tag moments that matter:
 - `<<edit "text">>`, `<<unsend>>` change their last bubble.
 - `<<idle_text <s> "text">>`, `<<idle_typing <s> <dur>>>`, `<<double_text "text" flag <s>>>` for waiting games.
 
-Not built yet: `#eager`, `#hesitant`, `#followup`. Don't use them.
+- `#eager` (their line): no wait after Read, types fast, skips the `#risky` retry. Best on a nonchalant person's slip.
+- `#hesitant` (their line): typing dots for ages, then something short.
+- `#followup` (their lines right before replies): held back. If the player ignores the slot, these go out instead of `_Nudge`. If no replies come after, they just send. Nonchalant people never send them.
 
 ## Dates and calls
 
