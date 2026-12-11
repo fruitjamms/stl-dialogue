@@ -10,7 +10,7 @@ slot: night
 
 Allen: hi {$profile_name_lower}
 <<wait 2>>
-Allen: saw ur new in town
+Allen: saw you're new in town
 
 Say hi! #prompt
 -> Yep, just moved here!
@@ -25,19 +25,19 @@ Allen: except for college
 A local. #prompt
 -> So you know all the secret spots.
     Allen: some of them
-    Allen: the good ones r secret for a reason
+    Allen: the good ones are secret for a reason
 -> Did you miss it while you were gone?
     <<set $allen_affection to $allen_affection + 1>>
     Allen: ..
     Allen: the dumplings. mostly
 
 <<wait 2>>
-Allen: so if u ever have q's about jam city, hmu
+Allen: so if you ever have q's about jam city, hmu
 
 Say hi back. #prompt
 -> Why'd you come back?
     Allen: long story
-    Allen: i'll tell u later. maybe
+    Allen: i'll tell you later. maybe
 -> Okay, where's the best food?
     Allen: the dumpling place on 5th
     Allen: ask for the chili oil they keep in the back
@@ -45,7 +45,7 @@ Say hi back. #prompt
 
 <<wait 6>>
 Allen: sorry just paused my movie
-Allen: my focus is u now
+Allen: my focus is you now
 
 He paused his movie for you. #prompt
 -> What movie?
@@ -54,16 +54,16 @@ He paused his movie for you. #prompt
     Allen: ninth watch
 -> Your bio is just computer specs.
     Allen: someone told me to put something real in my bio
-    Allen: thats the oldest thing i own
+    Allen: that's the oldest thing i own
 
 <<wait 3>>
 <<if has_interest("cinema")>>
-    Allen: wait u put cinema on ur profile
+    Allen: wait you put cinema on your profile
     Allen: :-) i take that very seriously
 <<endif>>
 <<wait 1>>
 Allen: ok important question
-Allen: what's the last movie that stuck with u
+Allen: what's the last movie that stuck with you
 
 What stuck with you? #prompt
 -> A horror movie. I couldn't sleep.
@@ -81,33 +81,33 @@ What stuck with you? #prompt
 -> I don't really watch movies.
     Allen: oh
     <<wait 2>>
-    Allen: ok. ur a blank slate :-)
+    Allen: ok. you're a blank slate :-)
     <<set $allen_chat1_player_movie to "none">>
 
-Allen: next one. do u stay for the credits at the end of every movie
+Allen: next one. do you stay for the credits at the end of every movie
 
 Credits? #prompt
 -> Always. It's respectful.
     <<set $allen_affection to $allen_affection + 1>>
     Allen: mm
-    Allen: i bet u thank bus drivers too
+    Allen: i bet you thank bus drivers too
     Allen: (compliment)
 -> Never. I'm out the door.
     <<set $allen_affection to $allen_affection - 1>>
-    Allen: so u leave parties without saying bye
+    Allen: so you leave parties without saying bye
     Allen: haha sorry jk
 -> Only if there's a scene after.
     Allen: smart. no wasted time
 
 <<wait 2>>
 Allen: hooow about
-Allen: would u rather watch a movie in a theater or on the couch?
+Allen: would you rather watch a movie in a theater or on the couch?
 
 Theater or couch? #prompt
 -> Theater. Big screen.
     <<set $allen_affection to $allen_affection + 1>>
     Allen: correct
-    Allen: u get the whole room. like the guy who claps alone before the credits
+    Allen: you get the whole room. like the guy who claps alone before the credits
     <<set $allen_chat1_theater to true>>
 -> Couch. Blanket. Snacks.
     Allen: ok fair
@@ -134,7 +134,7 @@ Allen: idk i like computers and movies and thinking about problems
 Thinking about problems? #prompt
 -> What kind of problems?
     Allen: the kind with an answer
-    Allen: those r rare
+    Allen: those are rare
 -> That's a very you answer.
     <<set $allen_affection to $allen_affection + 1>>
     Allen: :-)
@@ -157,7 +157,7 @@ Allen: i worked at feta the summer before i graduated
 Feta? #prompt
 -> Feta?? Like, THE Feta?
     Allen: yea
-    Allen: they prob made the computer ur using rn
+    Allen: they prob made the computer you're using rn
 -> Fancy.
     Allen: they had a ball pit. and a treehouse for meetings
 -> Oh no.
@@ -173,7 +173,7 @@ Let me guess. #prompt
 -> You said no.
     Allen: yea
 
-Allen: didnt like what they were doing
+Allen: didn't like what they were doing
 Allen: still feels off
 Allen: god
 
@@ -181,7 +181,7 @@ Allen: god
 -> So what happened?
 -> You don't have to tell me.
     <<set $allen_affection to $allen_affection + 1>>
-    Allen: its ok
+    Allen: it's ok
     Allen: i want to
 
 Allen: figured someone else would hire me
@@ -198,7 +198,7 @@ He told you a lot. #prompt
     Allen: lately it doesn't feel like it matters much either way
 -> What were they building?
     Allen: signed an nda. sorry
-    Allen: lets just say it doesn't do what they say it does
+    Allen: let's just say it doesn't do what they say it does
 -> That took guts. <<if $player_nerve >= 5>> #approach:nerve
     <<set $allen_affection to $allen_affection + 1>>
     Allen: .. #react:sheepish
@@ -212,7 +212,7 @@ He told you a lot. #prompt
     Allen: :-)
 
 <<wait 4>>
-Allen: mm its getting late
+Allen: mm it's getting late
 Allen: and i should finish my movie
 
 He has to go. #prompt
@@ -220,11 +220,16 @@ He has to go. #prompt
 -> Tell me how it ends tomorrow.
     <<set $allen_affection to $allen_affection + 1>>
     Allen: deal
-    Allen: even tho its my ninth time
+    Allen: even tho it's my ninth time
     <<set $allen_chat1_promised_ending to true>>
+-> Ninth time? You know how it ends.
+    Allen: yea. i still like getting there
+-> Why that one?
+    Allen: ..
+    Allen: it's the one i put on when i can't sleep
 
 <<wait 2>>
-Allen: i'll text u tomorrow, {$profile_name_lower}
+Allen: i'll text you tomorrow, {$profile_name_lower}
 
 Say goodnight. #prompt
 -> I'd like that. Night, Allen.
@@ -238,42 +243,42 @@ Say goodnight. #prompt
 
 title: Allen_Chat1Matching_Movies
 ---
-Allen: weird ones. stuff that makes u feel a little wrong after
+Allen: weird ones. stuff that makes you feel a little wrong after
 Allen: psych horror, uncomfy romcoms
 <<if $allen_chat1_player_movie == "romcom">>
     Allen: so we overlap a little :-)
 <<elseif $allen_chat1_player_movie == "none">>
-    Allen: if u do end up wanting to watch movies w me
-    Allen: i'll start u easy
+    Allen: if you do end up wanting to watch movies w me
+    Allen: i'll start you easy
 <<endif>>
 
 Weird ones? #prompt
 -> What's your favorite?
-    Allen: the one i paused for u. obviously
+    Allen: the one i paused for you. obviously
 -> Uncomfy rom-coms?
     Allen: there's one where a woman falls in love with a vending machine
     Allen: it doesn't love her back. it just gives her chips
-    Allen: its beautiful
+    Allen: it's beautiful
 -> Recommend me one.
     <<set $allen_affection to $allen_affection + 1>>
     Allen: i have one in mind
-    Allen: ill tell u tomorrow
+    Allen: i'll tell you tomorrow
     <<set $allen_chat1_asked_rec to true>>
 -> I love horror. #sticker:happy
     <<set $allen_affection to $allen_affection + 1>>
     Allen: oh wow
-    Allen: careful. ill remember that
+    Allen: careful. i'll remember that
     <<set $allen_chat1_loves_horror to true>>
 ===
 
 title: Allen_Chat1Matching_AboutYou
 ---
-Allen: ok ur turn
-Allen: what's something ur weirdly good at that nobody pays u for
+Allen: ok your turn
+Allen: what's something you're weirdly good at that nobody pays you for
 
 What are you weirdly good at? #prompt
 -> Remembering everyone's birthday.
-    Allen: thats a lot of cake to keep track of
+    Allen: that's a lot of cake to keep track of
     Allen: i'd forget mine if my mom didn't call
 -> Falling asleep anywhere.
     Allen: plz teach me
@@ -290,8 +295,8 @@ What are you weirdly good at? #prompt
     Allen: ...sorry for that
 -> Picking the ripest fruit.
     Allen: .. #react:sus
-    Allen: dont say that to a grocery guy unless u mean it
-    Allen: ill quiz u
+    Allen: don't say that to a grocery guy unless you mean it
+    Allen: i'll quiz you
 -> My actual job, honestly. And they pay me. <<if $profile_job != "">>
     Allen: {$profile_job}. huh
     Allen: one of the lucky ones. hold onto that

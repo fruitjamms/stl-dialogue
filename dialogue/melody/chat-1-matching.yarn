@@ -14,7 +14,7 @@ Melody: sorry, i'm really bad at openers!! haha
 Say something back to her! #prompt
 -> That was a pretty good opener, actually
     <<set $melody_affection to $melody_affection + 1>>
-    Melody: you're just saying that!! #react:blush
+    Melody: ur just saying that!! #react:blush
     Melody: ...but thank u ^\/\/\/^
 -> Hi Melody! #sticker:happy
     <<set $melody_affection to $melody_affection + 1>>
@@ -43,7 +43,7 @@ She made tea for this. #prompt
     Melody: go!! i'll wait
     Melody: ...i'm not going anywhere hehe
 -> I'm honored. #sticker:heh
-    Melody: you should be!! i don't make tea for just anyone
+    Melody: u should be!! i don't make tea for just anyone
     Melody: (i make tea for everyone. but still)
 -> Afternoon tea? Fancy.
     Melody: i'm very fancy
@@ -51,7 +51,7 @@ She made tea for this. #prompt
 -> What makes it a tea convo?
     Melody: a good one. obviously ^^
 
-Melody: anyway!! how's your day going, {$profile_name}?
+Melody: anyway!! how's ur day going, {$profile_name}?
 
 Well? How is it? #prompt
 -> Quiet. I needed a quiet one
@@ -89,9 +89,9 @@ Well? How is it? #prompt
     -> Honestly? I already forgot.
         Melody: perfect. we're starting fresh then ^^
 -> Long. I'm still unpacking.
-    Melody: ohh, you just moved here? welcome. it's a good city, mostly
+    Melody: ohh, u just moved here? welcome. it's a good city, mostly
     Melody: i can show u all the best places! the quiet ones especially
-    Melody: what's your least fav box to unpack
+    Melody: what's ur least fav box to unpack
     What box is the most annoying? #prompt
     -> The kitchen box. So many forks.
         Melody: why does everyone own 40 forks #react:xD
@@ -112,7 +112,7 @@ Well? How is it? #prompt
     Melody: i got so excited when i saw that on ur profile
     <<set $melody_knows_player_games to true>>
 <<else>>
-    Melody: random question, are you into games?
+    Melody: random question, are u into games?
     Do you like games? #prompt
     -> A little, here and there
         Melody: yay! that counts!!
@@ -182,15 +182,15 @@ Say bye. #prompt
 
 title: Melody_Chat1Matching_Genre
 ---
-Melody: so what's your fav genre of games?
+Melody: so what's ur fav genre of games?
 
 Quick quick. Think about your favorite games. #prompt
 -> Cozy stuff! Farming, decorating, that kind of thing
-    Melody: omg do you play critter crossing?
+    Melody: omg do u play critter crossing?
     Melody: i've had it for four years and i still owe the raccoon like two million berries
     <<set $melody_chat1_genre to "cozy">>
 -> Anything that scares me
-    Melody: i'm scared just by your answer
+    Melody: i'm scared just by ur answer
     <<set $melody_chat1_genre to "horror">>
 -> Competitive stuff. I like winning
     <<set $melody_chat1_genre to "competitive">>
@@ -200,8 +200,8 @@ Quick quick. Think about your favorite games. #prompt
     Melody: i got to the first boss and then just stopped playing
     <<set $melody_chat1_genre to "hard">>
 -> Gacha games.
-    Melody: oh… ew. this might not work after all! #react:disgust
-    Melody: just kidding… HAHAHA
+    Melody: oh... ew. this might not work after all! #react:disgust
+    Melody: just kidding... HAHAHA
     Melody: i play them too!
     Melody: i'm at 80 pity on jamshin impact and i lost my last two 50/50s
     <<set $melody_chat1_genre to "gacha">>
@@ -212,14 +212,14 @@ Quick quick. Think about your favorite games. #prompt
     <<set $melody_chat1_genre to "story">>
 -> Honestly, anything
     <<set $melody_affection to $melody_affection - 1>>
-    Melody: what a nonanswer you fucking bum
+    Melody: what a nonanswer u fucking bum
     <<set $melody_chat1_genre to "anything">>
 ===
 
 title: Melody_Chat1Matching_Mic
 ---
 Melody: oh no
-Melody: are you nice on the mic? or are you one of those people
+Melody: are u nice on the mic? or are u one of those people
 
 Be honest. #prompt
 -> I'm nice!
@@ -228,7 +228,7 @@ Be honest. #prompt
     Melody: that's somehow worse
 -> ...I'm one of those people
     <<set $melody_affection to $melody_affection - 1>>
-    Melody: thank you for your honesty
+    Melody: thank u for ur honesty
     Melody: ur on timeout
 ===
 
@@ -244,12 +244,12 @@ Is she deflecting? #prompt
     Melody: i could say the same
 -> I asked first!
     Melody: yeahh..
-    Melody: you did >.>
+    Melody: u did >.>
 -> I actually don't know
     Melody: ? LOL
 -> Actually, I work at {$profile_job} <<if $profile_job != "">>
     Melody: oh nice!!
-    Melody: that sounds so cool, you have to tell me about it sometime
+    Melody: that sounds so cool, u have to tell me about it sometime
 
 
 <<wait 2.4>>
@@ -257,7 +257,7 @@ Is she deflecting? #prompt
 
 Melody: >.> well
 <<wait 2.4>>
-Melody: about games…
+Melody: about games...
 Melody: i play a lot of them!
 
 What does she mean? #prompt
@@ -272,8 +272,8 @@ What does she mean? #prompt
     Melody: some days, not so much
 
 Melody: it's a little odd
-Melody: but i'd tell you more in person!!
-Melody: i kinda want you to get to know me first
+Melody: but i'd tell u more in person!!
+Melody: i kinda want u to get to know me first
 ===
 
 title: Melody_Chat1Matching_WhyMe
@@ -285,7 +285,7 @@ Melody: honestly i really wasn't planning on it
 
 Melody: but recently with everything going on i was like,
 Melody: why wait? waiting feels especially silly
-Melody: especially since you're so cute ^_^
+Melody: especially since ur so cute ^_^
 
 Wow, she flirted with you. #prompt
 -> I'm glad you did!
@@ -296,7 +296,7 @@ Wow, she flirted with you. #prompt
     Melody: ya knoww >.> i just want to do stuff instead of just thinking about it
 -> Bold move.
     Melody: i'm suuuper bold.
-    Melody: (im NOT!!!)
+    Melody: (i'm NOT!!!)
 -> You're cute too. #sticker:shy #risky
     <<set $melody_affection to $melody_affection + 1>>
     Melody: >< #react:blush
@@ -305,9 +305,6 @@ Wow, she flirted with you. #prompt
     Melody: ok i'm back
 -> Wait, I'm cute? #sticker:shy
     Melody: u know what u did with those profile pics
-
-Melody: also this way when we meet, i'll already know ur voice
-Melody: well. ur typing voice
 ===
 
 title: Melody_Chat1Matching_Drawing
@@ -326,7 +323,7 @@ She draws people? #prompt
 -> Can you draw me?
     <<set $melody_affection to $melody_affection + 1>>
     Melody: hmmmm maybeee :3
-    Melody: you gotta earn it though!! i only draw ppl i like
+    Melody: u gotta earn it though!! i only draw ppl i like
     Melody: and ppl i know a little. so. keep talking to me
 -> Can I see your art?
     Melody: NOT yet!!!!! it's a lil embarrassing
@@ -393,7 +390,7 @@ Melody: ooh music!! okay
     Melody: the song i sent u is my fav one on it ^^
 <<else>>
     Melody: i've had soft seams' first album on repeat lately
-    Melody: i love and miss them sm!!! theyre my fav artist
+    Melody: i love and miss them sm!!! they're my fav artist
 
     Soft seams? #prompt
     -> I love that album! #sticker:happy

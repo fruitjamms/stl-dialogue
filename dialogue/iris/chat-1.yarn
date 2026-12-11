@@ -203,7 +203,9 @@ Iris: got a class at nine tomorrow
         <<set $iris_thread to "studio">>
     <<endif>>
 -> What's the studio like?
-    <<set $iris_thread to "studio">>
+    <<if $iris_thread == "music" || $iris_thread == "">>
+        <<set $iris_thread to "studio">>
+    <<endif>>
     Iris: do you actually want to know or are you just being nice
     -> I actually want to know.
         <<set $iris_affection to $iris_affection + 1>>
@@ -227,7 +229,9 @@ Iris: back. had to close a tab
 -> Do you usually text people behind the bar?
     Iris: usually get as far as hey and go back to restocking the fridge
     -> How's the fridge looking?
-        <<set $iris_thread to "fridge">>
+        <<if $iris_thread == "music" || $iris_thread == "">>
+            <<set $iris_thread to "fridge">>
+        <<endif>>
         <<set $iris_affection to $iris_affection + 1>>
         Iris: half empty #react:bruh
     -> So I get special treatment?

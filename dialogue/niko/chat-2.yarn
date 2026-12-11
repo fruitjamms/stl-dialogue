@@ -12,7 +12,6 @@ Niko: Room 6 wanted to know what time it was
 Niko: Twice?!
 Niko: Second time he told me about his grandson first
 Niko: I'm home now tho
-Niko: Taking my shoes off as I type
 
 Text him back. #prompt
 -> You actually remembered.
@@ -24,7 +23,7 @@ Text him back. #prompt
     <<set $niko_trust to $niko_trust + 1>>
     Niko: I am. But I didn't want u thinking I disappeared #react:xd
     Niko: I wanna chat mpre
-    Niko: Then i'll sleep zzz
+    Niko: Then I'll sleep zzz
 -> You still have a question for me?
     Niko: Yup #react:xd
 
@@ -136,7 +135,7 @@ Tell him something. #prompt
     <<set $niko_chat2_prefers_listening to true>>
     <<set $niko_trust to $niko_trust + 1>>
 
-Niko: Okay. I think I've got my answer
+Niko: Ok. I think I've got my answer
 <<if $niko_affection >= ask_out("niko")>>
     <<if $niko_chat2_prefers_listening>>
         Niko: No audition needed. I still want u there
@@ -165,7 +164,7 @@ Niko: Okay. I think I've got my answer
         <<set $niko_chat1_said_yes to true>>
     -> Only if you go first.
         Niko: Obviously
-        Niko: U can join me when you're ready
+        Niko: U can join me when ur ready
         <<set $niko_chat1_date_spot to "grapevine">>
         <<set $niko_chat1_said_yes to true>>
     -> I could come, but I'm not singing.

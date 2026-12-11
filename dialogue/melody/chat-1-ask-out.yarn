@@ -70,9 +70,6 @@ Six hours of talking? #prompt
     Melody: ...
     Melody: nice try!!!
     Melody: i'm not telling u yet
--> I like your typing voice anyway.
-    Melody: hehe
-    Melody: that's good bc it's the only one i have today
 
 <<wait 2>>
 <<if $melody_promised_song>>
@@ -123,7 +120,7 @@ What do you want to talk about? #prompt
 <<wait 5>>
 Melody: anyway!!!
 Melody: i've been playing a lot of blooblets recently!!
-Melody: it's a card game with little creatures. have you played?
+Melody: it's a card game with little creatures. have u played?
 
 Blooblets? What a stupid name… #prompt
 -> I'd beat you! #sticker:heh
@@ -159,14 +156,14 @@ Melody: i'm gonna go to bordeaux. it's this tiny bakery near me
 Melody: it's never crowded AND the egg tarts are so good
 <<wait 3>>
 Melody: ...
-Melody: would you want to meet there sometime? >.<
+Melody: would u want to meet there sometime? >.<
 <<wait 4>>
 Melody: i'll bring my blooblets deck & we can play!
 
 She's waiting… #prompt
 -> Yes. I'd like that. #sticker:shy
     Melody: okay, great!! i'm a bit nervous haha
-    Melody: can't wait to meet you!
+    Melody: can't wait to meet u!
     <<set $melody_chat2_said_yes to true>>
 -> No thanks. I don't want to meet up.
     Melody: oh. okay!

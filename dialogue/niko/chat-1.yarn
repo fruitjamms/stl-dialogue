@@ -8,7 +8,7 @@ slot: evening
 <<declare $niko_knows_player_banned = false>>
 
 <<if has_interest("karaoke")>>
-    Niko: Heard you do karaoke
+    Niko: Heard u do karaoke
     Niko: Ur profile snitched
 <<endif>>
 Niko: Ok. Thank u for applying to be my karaoke duet partner

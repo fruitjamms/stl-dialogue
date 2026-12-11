@@ -4,6 +4,7 @@ title: Shared_Relationships
 // slept_on: their last chat was slept on, until their next one ends.
 // invite_day: the weekday picked on their last <<invite>>, empty with none
 // reaction: the Sketchi emote the player last stuck on their newest message, empty with none
+// mood: today's mood from their profile ("tired", "bored", "good"), empty with none. set it to change it mid chat
 <<declare $melody_affection = 0>>
 <<declare $melody_trust = 0>>
 <<declare $melody_attraction = 0>>

@@ -16,10 +16,10 @@ otherwise: Allen_Chat1AskOutOtherwise
 
 Allen: hi
 <<if $allen_left_on_read>>
-    Allen: u kinda disappeared yesterday
-    Allen: thats ok. i get it
+    Allen: you kinda disappeared yesterday
+    Allen: that's ok. i get it
 <<endif>>
-Allen: im on break
+Allen: i'm on break
 
 He's on break. #prompt
 -> Hi! How's work?
@@ -42,7 +42,7 @@ The grumpy grocery guy? #prompt
     Allen: he wasn't that wrong though.
 -> You texted! #sticker:happy
     Allen: i said i would
-    Allen: ur the first person i'm telling
+    Allen: you're the first person i'm telling
 
 <<if $allen_chat1_promised_ending>>
     Allen: also. i finished the burrow
@@ -75,7 +75,7 @@ Rough shift. #prompt
     Allen: eh
     Allen: ppl buying it
 -> Thirty cans? What for?
-    Allen: dont know
+    Allen: don't know
     Allen: maybe a hummus party?
 -> How's the store otherwise?
     Allen: quiet. i like it
@@ -102,13 +102,13 @@ Allen: vine st cinema does a late show
 
 A late show? #prompt
 -> Ooh, what's playing?
-    Allen: glad u asked
+    Allen: glad you asked
 -> Are you asking me something?
     Allen: ..
     Allen: let me finish
 
 <<if $allen_chat1_asked_rec>>
-    Allen: and u asked for a rec yesterday
+    Allen: and you asked for a rec yesterday
 <<endif>>
 Allen: they're playing two things
 Allen: frown and the wokening
@@ -132,7 +132,7 @@ He's asking you out. #prompt
     <<set $allen_chat2_said_yes to true>>
 -> Is this a date? <<if $player_nerve >= 5>> #approach:nerve #risky
     Allen: ..
-    Allen: i was hoping u wouldn't make me say it
+    Allen: i was hoping you wouldn't make me say it
     Allen: yes. it's a date
     <<set $allen_chat2_said_yes to true>>
 -> No thanks. I'll pass.
@@ -140,23 +140,23 @@ He's asking you out. #prompt
     <<set $allen_chat2_said_yes to false>>
 
 <<if $allen_chat2_said_yes>>
-    Allen: ill send u an invite
+    Allen: i'll send you an invite
     <<invite allen "Late show" cinema night>>
     <<if $allen_invite_day != "">>
         Allen: ok. {$allen_invite_day} it is
         <<wait 1>>
         <<if $allen_chat1_player_movie == "horror">>
-            Allen: u said horror keeps u up. frown will
+            Allen: you said horror keeps you up. frown will
         <<elseif $allen_chat1_loves_horror>>
-            Allen: u said u love horror. so. i remembered
+            Allen: you said you love horror. so. i remembered
         <<elseif $allen_chat1_player_movie == "romcom">>
-            Allen: u said rom-coms. the wokening's a comedy. close enough
+            Allen: you said rom-coms. the wokening's a comedy. close enough
         <<elseif $allen_chat1_player_movie == "none">>
-            Allen: ur first movie. no pressure
+            Allen: your first movie. no pressure
         <<elseif $allen_chat1_theater>>
-            Allen: and u said theater. so. ur on the record
+            Allen: and you said theater. so. you're on the record
         <<endif>>
-        Allen: u pick. frown or the wokening?
+        Allen: you pick. frown or the wokening?
 
         Pick a movie. #prompt
         -> Frown.
@@ -180,8 +180,8 @@ He's asking you out. #prompt
     <<endif>>
     <<wait 2>>
     Allen: huh
-    Allen: im looking forward to something
-    Allen: thats new
+    Allen: i'm looking forward to something
+    Allen: that's new
 <<endif>>
 
 <<wait 3>>
@@ -215,14 +215,14 @@ title: Allen_Chat1AskOut_Movies
 <<endif>>
 -> What's Frown? <<if !$allen_chat2_asked_frown>>
     <<set $allen_chat2_asked_frown to true>>
-    Allen: u haven't heard of frown?
+    Allen: you haven't heard of frown?
     <<if has_interest("cinema")>>
-        Allen: u put cinema on ur profile
+        Allen: you put cinema on your profile
     <<endif>>
-    Allen: its a remake of the emotional horror classic. frown
+    Allen: it's a remake of the emotional horror classic. frown
     Allen: a girl and her pet frog
-    Allen: the frog is cgi now. its upsetting
-    Allen: but its quiet. kind of off-putting. the sound design is amazing
+    Allen: the frog is cgi now. it's upsetting
+    Allen: but it's quiet. kind of off-putting. the sound design is amazing
 -> What's The Wokening? <<if !$allen_chat2_asked_wokening>>
     <<set $allen_chat2_asked_wokening to true>>
     Allen: something about a wok and helicopters
@@ -230,7 +230,7 @@ title: Allen_Chat1AskOut_Movies
 -> Oh wow. <<if !$allen_chat2_said_wow>>
     <<set $allen_chat2_said_wow to true>>
     Allen: ..
-    Allen: ill take that as excitement
+    Allen: i'll take that as excitement
 ===
 
 title: Allen_Chat1AskOutOtherwise
@@ -239,7 +239,7 @@ Allen: hey {$profile_name_lower}
 Allen: sorry. long week at the store
 <<wait 2>>
 Allen: i don't think i'm up for much right now
-Allen: hope jam city's treating u ok
+Allen: hope jam city's treating you ok
 
 -> Thanks, Allen. You too.
     Allen: :-)

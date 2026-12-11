@@ -1,6 +1,7 @@
 title: Allen_Chat2
 chat: 3
 slot: night
+requires: allen_chat2_said_yes
 ---
 // TODO: Replace this placeholder with dialogue.
 <<stop>>
