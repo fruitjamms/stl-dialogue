@@ -1,0 +1,122 @@
+title: Iris_Ambient01_Solder
+ambient: morning
+after_chat: 1
+requires: iris_follow_up
+---
+Iris: do you know anything about soldering
+Iris: good morning btw
+<<idle_text 25 "nvm i'm asking the guy next to me">>
+-> Not really. Why?
+    Iris: ring has become two rings
+    Iris: technically productive
+-> Enough to know you shouldn't text while you're doing it.
+    Iris: heat is off. i'm reckless not stupid
+-> I trust you to make it worse.
+    Iris: thank you for believing in me
+<<wait 3>>
+Iris: update. made it significantly worse
+Iris: instructor is coming over. putting this away
+===
+
+title: Iris_Ambient02_Profile
+ambient: afternoon
+after_chat: 1
+requires: iris_follow_up
+---
+<<if has_interest("gaming")>>
+    Iris: do you enjoy ranked or do you just not know how to stop
+    -> I can stop whenever I want.
+        Iris: said with the game open i assume
+    -> Do you want the honest answer?
+        Iris: already got it
+    -> I mostly play with friends.
+        Iris: okay that's less bleak. carry on
+<<else>>
+    Iris: found a spoon behind the bar
+    Iris: thought of you
+    -> Why would a spoon make you think of me?
+        Iris: idk
+        Iris: forget i said that
+    -> Is this another ring in progress?
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: maybe. handles got a nice pattern
+    -> Honored.
+        Iris: don't be. it's sticky
+<<endif>>
+===
+
+title: Iris_Ambient03_Shift
+ambient: evening
+after_chat: 1
+before_chat: 3
+requires: iris_follow_up
+---
+<<if $iris_grapevine_bluff != "">>
+    Iris: working tonight
+    Iris: you know the place
+    <<wait 2>>
+    Iris: allegedly
+    -> I deserve that.
+        Iris: a little
+    -> I told you the truth eventually.
+        <<if $iris_grapevine_bluff == "confessed">>
+            Iris: yes. that's why i'm still talking to you
+        <<else>>
+            Iris: did you though
+            -> Okay. I've never been. Sorry.
+                <<set $iris_grapevine_bluff to "confessed">>
+                <<set $iris_trust to $iris_trust + 1>>
+                Iris: there we go
+            -> Maybe I've been to the wrong Grapevine.
+                <<set $iris_lie_repeated to true>>
+                <<set $iris_trust to $iris_trust - 1>>
+                Iris: sure. the one with the stage
+        <<endif>>
+<<else>>
+    <<if $iris_heard_taso>>
+        Iris: taso's here
+    <<else>>
+        <<set $iris_heard_taso to true>>
+        Iris: my friend taso's on tonight
+    <<endif>>
+    Iris: same thing on the piano for twenty minutes
+    -> Request something else.
+        Iris: did. he's playing it slower now
+    -> Sounds like he's practicing.
+        Iris: on paying customers. brave
+<<endif>>
+===
+
+title: Iris_Ambient05_Draft
+ambient: evening
+after_chat: 2
+requires: iris_follow_up
+---
+Iris: did you ever want to come sit with me while i solder #unsend:3
+Iris: ignore that
+Iris: unrelated. are you doing anything fun
+-> What were you going to ask?
+    Iris: genuinely forgot this time
+    -> This time?
+        Iris: don't investigate
+    -> Let me know if it comes back.
+        <<set $iris_trust to $iris_trust + 1>>
+        Iris: will do
+-> Unpacking. Still. <<if $iris_knows_player_moving>>
+    Iris: how many boxes left
+    -> Too many.
+        Iris: ugh. good luck
+    -> Two. Almost done.
+        Iris: proud of you
+-> Nothing that couldn't be improved by you.
+    Iris: wow. workshop that one all afternoon? #react:bruh
+    -> Most of the morning too.
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: sorry to waste a whole day of work
+    -> You caught me.
+        <<if $iris_knows_player_nervous>>
+            Iris: preferred it when you were nervous
+        <<else>>
+            Iris: at least you're honest about it
+        <<endif>>
+===

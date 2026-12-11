@@ -3,7 +3,14 @@ chat: 1
 slot: night
 ---
 <<declare $iris_follow_up = true>>
+<<declare $iris_knows_player_moving = false>>
+<<declare $iris_knows_player_nervous = false>>
+<<declare $iris_lie_repeated = false>>
+<<declare $iris_liked_talking = false>>
 <<declare $iris_thread = "">>
+<<declare $iris_asked_jealous = false>>
+<<declare $iris_asked_tonight = false>>
+<<set $iris_asked_tonight to false>>
 
 <<declare $iris_heard_jisd = false>>
 <<declare $iris_tip_line = false>>
@@ -56,19 +63,22 @@ Iris: by the old cinema. been in?
             <<set $iris_grapevine_bluff to "confessed">>
             Iris: you could've just said no. i was gonna tell you about the place
         -> Must've been somewhere else.
+            <<set $iris_lie_repeated to true>>
             Iris: must've
     -> Actually no. I walk past it a lot.
         <<set $iris_affection to $iris_affection + 1>>
         <<set $iris_grapevine_bluff to "confessed">>
         Iris: big difference. walking past is free
 -> Why? Have you been looking for me?
-    Iris: looking at your picture, yeah. trying to work out if i've served you
+    Iris: looking at your picture, yeah. trying to figure out if i've served you
     -> And?
         Iris: i'm still looking
     -> Would you remember me?
         Iris: depends what you order. i'm better with drinks than faces
     -> I'd remember.
         Iris: most people don't. they remember the drink, not me
+
+<<detour Iris_Chat1_USB>>
 
 <<if has_interest("vinyl")>>
     <<set $iris_thread to "music">>
@@ -150,8 +160,10 @@ Iris: by the old cinema. been in?
         Iris: the old one by the grapevine's still open. cheap on weekdays
         Iris: i go when i've got an afternoon free
 <<else>>
+    <<set $iris_asked_tonight to true>>
     Iris: what've you been doing tonight?
     -> Unpacking. I just moved here.
+        <<set $iris_knows_player_moving to true>>
         <<if $iris_grapevine_bluff == "bar" || $iris_grapevine_bluff == "stage">>
             Iris: you just moved here
             Iris: and you've already been in a few times? #react:sus
@@ -243,6 +255,10 @@ Iris: back. had to close a tab
         Iris: i just asked you not to. i'm going back to work
         <<jump Iris_Chat1_End>>
 
+<<if !$iris_asked_tonight>>
+    <<detour Iris_Chat1_Late>>
+<<endif>>
+
 Iris: guy at the end of the bar just left me his number on a napkin
 Iris: wrote "call me" under it. in case i didn't know what numbers were for
 -> Are you going to?
@@ -259,7 +275,8 @@ Iris: wrote "call me" under it. in case i didn't know what numbers were for
     -> All of them?
         <<set $iris_affection to $iris_affection + 1>>
         Iris: i don't call them. i just like having them
--> Should I be jealous?
+-> Should I be jealous? #remember:iris_jealous
+    <<set $iris_asked_jealous to true>>
     <<set $iris_affection to $iris_affection + 1>>
     <<set $iris_attraction to $iris_attraction + 1>>
     Iris: you're the one i'm texting. figure it out
@@ -269,6 +286,11 @@ Iris: glad you were up
 -> Me too. Get home safe.
     <<set $iris_trust to $iris_trust + 1>>
     Iris: will do. night {$profile_name}
+-> I like talking to you. #remember:iris_liked_talking
+    <<set $iris_liked_talking to true>>
+    <<set $iris_affection to $iris_affection + 1>>
+    <<wait 2>>
+    Iris: night {$profile_name}
 -> Worth staying awake for.
     <<set $iris_attraction to $iris_attraction + 1>>
     Iris: ha. glad i said hey
@@ -302,3 +324,65 @@ title: Iris_Chat1_End
 -> Sorry. I pushed it.
     Iris: thanks for saying that. night
 ===
+
+
+title: Iris_Chat1_USB
+---
+Iris: hang on
+<<wait 7>>
+Iris: sorry. guy at the bar asked if we take requests
+Iris: i said sure
+Iris: then he pulled out a usb
+-> Is it any good?
+    Iris: haven't heard it. i'm defending the aux
+-> Support local artists.
+    Iris: support local bartenders
+    Iris: get this man away from me
+-> Tell him you're busy flirting. #risky #hesitate:2
+    Iris: busy doing what now #typing_pause:1
+    -> Flirting.
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: with the usb guy? i'll let him know
+    -> You heard me.
+        <<set $iris_affection to $iris_affection + 1>>
+        Iris: i did. okay
+    -> Never mind.
+        <<set $iris_knows_player_nervous to true>>
+        Iris: hahaha
+        Iris: too late. i saw it
+Iris: he's gone. we survived
+===
+title: Iris_Chat1_Late
+---
+Iris: what do you usually do this late
+-> Watch something until I fall asleep.
+    Iris: same. something i've already seen so i don't have to pay attention
+    -> Comfort shows only.
+        Iris: exactly
+    -> Tonight's going differently.
+        <<set $iris_attraction to $iris_attraction + 1>>
+        Iris: sorry about your show
+-> Listen to music.
+    Iris: same. it's the only time it's quiet enough
+-> Normally? Not much.
+    Iris: same. work, sleep, repeat
+-> Pretty girls keep me up. <<if $player_nerve >= 5>> #approach:nerve #risky #read_after:1.5 #hesitate:8
+    <<set $iris_knows_player_nervous to true>>
+    Iris: ... #unsent #typing_pause:2
+    -> That sounded better in my head.
+        Iris: it was fine. kind of cute
+    -> Sorry. Lmao.
+        Iris: don't apologize silly
+    -> (says nothing) #if_quiet:8
+        Iris: how many
+        -> Just you tonight.
+            <<set $iris_attraction to $iris_attraction + 2>>
+            Iris: hm
+            <<wait 3>>
+            Iris: okay. keep going
+        -> Depends on the night.
+            Iris: wow okay
+        -> Wouldn't you like to know.
+            Iris: asked didn't i
+===
+

@@ -31,6 +31,9 @@ title: Iris_Overnight
     -> Sorry, I fell asleep!
         <<wait_until afternoon>>
         Iris: i noticed #react:bruh
+        <<if $iris_affection >= 8 && $iris_trust >= 3>>
+            Iris: hope you were comfortable
+        <<endif>>
     -> I woke up with my phone on my face.
         <<wait_until afternoon>>
         Iris: good. that's what you get

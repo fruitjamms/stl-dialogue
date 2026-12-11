@@ -1,0 +1,33 @@
+title: Iris_Nudge
+---
+Iris: you there?
+===
+
+title: Iris_LeftOnRead
+---
+Iris: okay
+Iris: text me when you've got a minute
+===
+
+title: Iris_Reopen
+---
+You never answered her. #prompt
+-> Hey, sorry. I got caught up.
+    <<if $iris_affection >= reopen_at("iris")>>
+        Iris: it happens #typing_pause:3
+        Iris: glad you're back
+        <<set $iris_left_on_read to false>>
+    <<endif>>
+-> You still mad at me?
+    <<if $iris_affection >= reopen_at("iris")>>
+        Iris: i wasn't mad. i was busy
+        Iris: you're the one who disappeared
+        <<set $iris_left_on_read to false>>
+    <<endif>>
+-> Hey.
+    <<if $iris_affection >= reopen_at("iris")>>
+        Iris: oh hey #typing_pause:3
+        Iris: thought you forgot about me
+        <<set $iris_left_on_read to false>>
+    <<endif>>
+===

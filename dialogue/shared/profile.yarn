@@ -9,5 +9,11 @@ title: Shared_Profile
 <<declare $profile_job = "">>
 <<declare $profile_album_title = "">>
 <<declare $profile_album_artist = "">>
+// what's in their profile picture, in plain words. "" when it's not something people would name
+<<declare $profile_hair_color = "">>
+<<declare $profile_eye_color = "">>
+<<declare $profile_accessory = "">>
+<<declare $profile_glasses = false>>
+<<declare $profile_facial_hair = false>>
 <<stop>>
 ===

@@ -11,11 +11,17 @@ otherwise: Iris_Chat2Otherwise
 <<declare $iris_chat2_other_day = false>>
 // true after you say yes but before a day is picked. if you fall asleep in between, overnight picks it back up
 <<declare $iris_date_pending = false>>
+<<declare $iris_heard_taso = false>>
+<<declare $iris_askout_opened = false>>
+<<declare $iris_askout_pitched = false>>
+<<declare $iris_flirting = true>>
 <<set $iris_chat2_said_yes to false>>
 <<set $iris_chat2_started to true>>
 <<set $iris_chat2_finished to false>>
 <<set $iris_chat2_invite_answered to false>>
 <<set $iris_date_pending to false>>
+<<set $iris_askout_opened to false>>
+<<set $iris_askout_pitched to false>>
 
 <<if $iris_tip_line>>
     Iris: hey. you were weird last night
@@ -24,6 +30,20 @@ otherwise: Iris_Chat2Otherwise
         Iris: it was. okay. clean slate
     -> It was a joke.
         Iris: sure
+    -> You need to lighten up.
+        <<set $iris_affection to $iris_affection - 1>>
+        <<set $iris_trust to $iris_trust - 1>>
+        Iris: okay
+        Iris: noted
+<<elseif $iris_left_on_read>>
+    Iris: hey. you kind of disappeared on me
+    -> Yeah. Sorry about that.
+        Iris: it's fine. just let me know next time
+    -> You could've texted again.
+        Iris: i did. you didn't answer
+    -> I had better things to do.
+        <<set $iris_affection to $iris_affection - 1>>
+        Iris: cool
 <<elseif $iris_slept_on>>
     Iris: you awake this time?
     -> Wide awake. Try me.
@@ -127,6 +147,7 @@ otherwise: Iris_Chat2Otherwise
         Iris: it is. don't ruin it
 <<endif>>
 
+<<set $iris_left_on_read to false>>
 Iris: weird being home this early. usually i just walk in and pass out
 -> How'd you end up bartending anyway?
     Iris: needed something that worked around class. a friend was quitting and put me in for it
@@ -192,6 +213,7 @@ Iris: so far i have "iris"
     Iris: i've been staring at it for an hour
 
 <<wait 2>>
+<<set $iris_heard_taso to true>>
 Iris: ugh. taso saw my phone last night
 <<if $iris_heard_piano>>
     Iris: my friend with the piano. told you about him
@@ -224,20 +246,59 @@ Iris: now he won't shut up about you
 title: Iris_Chat2_AskOut
 ---
 <<if $iris_follow_up && $iris_affection >= ask_out("iris")>>
-    <<set $iris_chat2_other_day to false>>
-    Iris: i'm kind of over texting you
-    -> Wow. Okay.
-        Iris: not like that #react:evil
-    -> Did I do something?
-        Iris: not like that #react:evil
-    -> Oh... I'm sorry.
-        Iris: i'm joking. calm down #react:evil
-    Iris: i want to actually see you
-    Iris: there's a record shop by the old cinema
-    Iris: i go through their dollar bin like every week
-    Iris: going back saturday before work. come with me?
+    <<if !$iris_askout_opened>>
+        <<set $iris_askout_opened to true>>
+        <<set $iris_chat2_other_day to false>>
+        Iris: are you busy saturday
+        -> No. Why?
+            Iris: okay good
+        -> Yeah, unfortunately.
+            <<set $iris_chat2_other_day to true>>
+            Iris: another day then. hear me out first
+        Iris: i'm kind of over texting you
+        -> Wow. Okay.
+            Iris: not like that #react:evil
+        -> Did I do something?
+            Iris: not like that #react:evil
+        -> Oh... I'm sorry.
+            Iris: i'm joking. calm down #react:evil
+        Iris: i want to actually see you
+    <<endif>>
+    <<if !$iris_askout_pitched>>
+        <<set $iris_askout_pitched to true>>
+        Iris: there's a record shop by the old cinema
+        Iris: i go through their dollar bin like every week
+        <<if $iris_chat2_other_day>>
+            Iris: i usually go saturdays. i'll go another day if you're coming
+        <<else>>
+            Iris: going back saturday before work. come with me?
+        <<endif>>
+    <<elseif $iris_chat2_other_day>>
+        Iris: so. record shop. some day that isn't saturday
+    <<else>>
+        Iris: so. record shop saturday. you coming
+    <<endif>>
     -> Is this a date? #risky
-        Iris: do you want it to be?
+        Iris: i'm asking you to go somewhere with me
+        Iris: alone
+        -> You can say it.
+            <<wait 5>>
+            Iris: do you wanna go on a date with me
+            -> Yes.
+                <<set $iris_chat2_invite_answered to true>>
+                <<set $iris_chat2_said_yes to true>>
+                <<set $iris_date_pending to true>>
+                <<set $iris_attraction to $iris_attraction + 1>>
+                Iris: okay. good
+            -> See? Was that so hard?
+                <<set $iris_chat2_invite_answered to true>>
+                <<set $iris_chat2_said_yes to true>>
+                <<set $iris_date_pending to true>>
+                Iris: don't push it
+            -> Actually, I'd rather keep it friendly.
+                <<set $iris_chat2_invite_answered to true>>
+                <<set $iris_flirting to false>>
+                Iris: okay. thanks for telling me
         -> Yeah.
             <<set $iris_chat2_invite_answered to true>>
             <<set $iris_chat2_said_yes to true>>
@@ -246,6 +307,7 @@ title: Iris_Chat2_AskOut
             Iris: then it is
         -> Honestly, I'd rather keep this friendly.
             <<set $iris_chat2_invite_answered to true>>
+            <<set $iris_flirting to false>>
             Iris: oh
             Iris: okay. good to know
     -> Yes. What should I wear?
@@ -262,7 +324,7 @@ title: Iris_Chat2_AskOut
         -> What are you wearing?
             <<set $iris_attraction to $iris_attraction + 1>>
             Iris: you'll see
-    -> I can't do Saturday. Another day?
+    -> I can't do Saturday. Another day? <<if !$iris_chat2_other_day>>
         <<set $iris_chat2_invite_answered to true>>
         <<set $iris_chat2_said_yes to true>>
         <<set $iris_date_pending to true>>
@@ -281,6 +343,8 @@ title: Iris_Chat2_AskOut
             <<if $iris_invite_day != "">>
                 <<set $iris_date_pending to false>>
                 Iris: okay. saturday. by the old cinema
+                <<wait 4>>
+                Iris: bring a dollar
             <<else>>
                 Iris: oh. another afternoon then?
                 -> Yeah. Let's find one.
@@ -311,6 +375,10 @@ title: Iris_Chat2_OtherDay
 title: Iris_Chat2_Goodnight
 ---
 <<set $iris_chat2_finished to true>>
+<<if $iris_chat2_said_yes && $iris_invite_day != "">>
+    Iris: btw don't feel like you have to know anything about records
+    Iris: i just wanted somewhere to go with you
+<<endif>>
 Iris: i'm gonna go to sleep
 <<if $iris_chat2_said_yes && $iris_invite_day != "">>
     -> See you {$iris_invite_day}.

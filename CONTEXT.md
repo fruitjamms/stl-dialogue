@@ -167,6 +167,22 @@ Keep complex profile data in the game. Expose pure Yarn functions using stable I
 <<endif>>
 ```
 
+Matches have seen the player's profile picture, so they can bring it up. The game fills these from the character creator:
+
+| Variable | Values |
+| --- | --- |
+| `$profile_hair_color`, `$profile_eye_color` | plain color words: black, dark brown, brown, light brown, blonde, gray, silver, white, red, orange, yellow, green, blue, purple, pink |
+| `$profile_accessory` | bow, bandage, heart, headphones, glasses, sunglasses, cat ears, or "" |
+| `$profile_glasses`, `$profile_facial_hair` | true or false |
+
+```yarn
+<<if $profile_accessory == "headphones">>
+    Niko: what are you listening to in your picture
+<<endif>>
+```
+
+The player can change their look whenever they like, so don't treat a look as permanent across days.
+
 Use memories for facts learned during play:
 
 ```yarn
@@ -202,7 +218,7 @@ Allen: So this is officially a date?
 
 ## Timed replies and cut-ins (VN scenes)
 
-These work in VN scenes (dates), not in chats. Both need a `-> ... #timeout` reply. The player never sees it, and it plays when they wait. Write what happens when the player says nothing, because silence is a real answer.
+These work in VN scenes (dates) and Facejam calls. Both need a `-> ... #timeout` reply. The player never sees it, and it plays when they wait. Write what happens when the player says nothing, because silence is a real answer.
 
 **Timed replies.** Put `#timer:<seconds>` on any reply in the group. A bar under the replies runs down, and if it empties, the `#timeout` reply plays.
 
@@ -230,6 +246,17 @@ Rules:
 - Use them sparingly: a few per date, where a fast answer or a held tongue says something.
 - Give 3 to 6 seconds for a timed reply. Cut-ins stay open for about a second after the line finishes.
 - Timers will get an accessibility setting to slow them down or switch them off, so a scene must not depend on the timer running out.
+
+## Facejam calls
+
+Calling a match in Facejam plays `<Name>_FacejamCall1` once it has lines, otherwise `<Name>_FacejamTest`. With neither, nobody picks up. Lines appear word by word over the feed using the character's existing voice blips. Replies appear above the player's camera. Use normal capitals and punctuation for calls. Affection changes save when the call ends.
+
+- Use `<<cam tilt>>`, `<<cam drop>>`, `<<cam close>>`, `<<cam far>>`, `<<cam shake>>` and `<<cam steady>>` to reframe a character's portrait. The shot stays in place through subsequent lines until another camera cue. `<<cam freeze>>` holds the frame and shows a connection warning until `<<cam resume>>`.
+- For a cut-in, put `#interruptible` on the line, then immediately follow it with `#interrupt` replies and an unconditional `#timeout` reply. The timer starts during the line and leaves a brief chance to answer once it ends. A cut-in stops the caption and plays the selected reply. **Let them finish** plays the rest of the line and takes the silent fallback. The timer reaches the same fallback if it runs out.
+- For a timed pause, use `#if_quiet:5` on one unconditional fallback reply to branch after five seconds without a response or when the player selects **Stay quiet**. The VN form also works in Facejam. Set `#timer:5` on a displayed reply and mark the fallback `#timeout`. Players can turn the reply timer off in Facejam and take the quiet branch manually.
+- If the player hangs up mid-call, `<Name>_FacejamCallBack` rings them back a few seconds later. If they decline, let it ring out, or hang up on the callback too, the plain lines in `<Name>_FacejamDeclined` arrive as texts. Leave either node out and nothing happens.
+- Tag a line `#funny` and the player's camera cracks a :3 as the line lands.
+- Use `<<text_from_call "message">>` to send a regular text in the caller’s STL thread while the call stays connected. It arrives with the usual desktop notification and nothing on the call screen. The call waits up to 8 seconds for the player to open the thread, and while they read it. Branch on `$facejam_opened_text` to acknowledge whether they opened the thread.
 
 ## Chat images
 

@@ -1,0 +1,80 @@
+title: Iris_FacejamTest
+---
+<<declare $facejam_opened_text = false>>
+<<cam tilt>>
+Iris: Hi. Hold on, I'm propping you up.
+<<cam drop>>
+Iris: No. Come back. Can you see me?
+-> Mostly your ceiling.
+    Iris: Great. Very romantic. #funny
+    <<cam steady>>
+    Iris: There. Better?
+-> I can see you.
+    <<cam steady>>
+    Iris: Liar. Okay, now you can. #funny
+-> Are you okay over there?
+    <<cam steady>>
+    Iris: Yeah. It keeps sliding off my bench.
+Iris: So. Yesterday.
+Iris: I had a really good time.
+-> Me too.
+    <<set $iris_affection to $iris_affection + 1>>
+    Iris: Okay, good. I was scared I talked your ear off in the jazz section.
+-> Yeah? I couldn't tell.
+    Iris: You could tell. You were very smug about it. #funny
+-> What was your favorite part?
+    <<set $iris_affection to $iris_affection + 1>>
+    Iris: When they started turning the lights off on us and we were still in the dollar bin.
+Iris: I'm at the studio. I'm supposed to be finishing this ring, and I've redone the same part three times. #interruptible
+-> Thinking about me? #interrupt
+    Iris: You wish.
+    Iris: I mean, a little. Mostly I'm just bad at this part.
+-> (Let her finish.) #timeout
+    Iris: Anyway. It's your fault this ring looks like a paperclip. #funny
+<<cam far>>
+Iris: Hold on, I have to put this down before I drop it.
+Iris: That record I almost bought yesterday. I'm sending you a song off it.
+<<text_from_call "track 4. trust me">>
+<<if $facejam_opened_text>>
+    Iris: Track four. Not the whole album.
+<<else>>
+    Iris: It's in your texts. Listen later.
+<<endif>>
+<<cam close>>
+Iris: Okay, I really have to get back to this.
+-> Five more minutes.
+    Iris: No. You're distracting. Talk tomorrow?
+-> Go finish your ring.
+    <<set $iris_affection to $iris_affection + 1>>
+    Iris: Bossy. Okay. Bye. #funny
+===
+
+title: Iris_FacejamCallBack
+---
+<<cam close>>
+Iris: Did you just hang up on me?
+-> My hand slipped.
+    Iris: Your hand slipped.
+    Iris: Okay. I'll allow it once.
+-> Sorry. Something came up.
+    <<set $iris_affection to $iris_affection + 1>>
+    Iris: It's fine. I thought the call dropped.
+-> Yeah.
+    <<set $iris_affection to $iris_affection - 1>>
+    <<cam far>>
+    Iris: Okay. Wow.
+    Iris: Bye then.
+    <<stop>>
+<<cam steady>>
+Iris: I have to get back to this ring anyway. I just didn't want to leave it like that.
+-> Talk tomorrow?
+    Iris: Yeah. Talk tomorrow.
+-> Go finish your ring.
+    Iris: Bossy. Okay. Bye.
+===
+
+title: Iris_FacejamDeclined
+---
+Iris: okay
+Iris: guess you're busy
+===
